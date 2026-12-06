@@ -71,7 +71,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       const label = dropdown.querySelector('.pl-c-dropdown__label');
       const menu = dropdown.querySelector('.pl-c-dropdown__menu');
       if (!(trigger instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) continue;
-      let requestedInitialFocus: number | undefined;
 
       const items = () => Array.from(menu.querySelectorAll<HTMLElement>('[role^="menuitem"]'))
         .filter((item) => !item.hasAttribute('disabled'));
@@ -82,27 +81,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         available[(index + available.length) % available.length].focus();
       };
 
+      const focusSelection = () => {
+        const available = items();
+        (available.find(item => item.getAttribute('aria-checked') === 'true') ?? available[0])?.focus();
+      };
+
       menu.addEventListener('toggle', () => {
         const open = menu.matches(':popover-open');
         trigger.setAttribute('aria-expanded', String(open));
-        if (open) {
-          if (requestedInitialFocus !== undefined) {
-            focusItem(requestedInitialFocus);
-            requestedInitialFocus = undefined;
-          } else {
-            const checked = menu.querySelector<HTMLElement>('[role="menuitemradio"][aria-checked="true"]');
-            (checked ?? items()[0])?.focus();
-          }
+        if (open && !menu.contains(document.activeElement)) {
+          focusSelection();
         }
       });
 
       trigger.addEventListener('keydown', (event) => {
-        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        if (!['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) return;
         event.preventDefault();
-        requestedInitialFocus = event.key === 'ArrowDown' ? 0 : -1;
-        // DOM typings lag the Popover API's source option.
-        const showWithSource = menu.showPopover as (options: { source: HTMLElement }) => void;
-        showWithSource.call(menu, { source: trigger });
+        if (!menu.matches(':popover-open')) trigger.click();
+        // Move focus before the next key can scroll the page while toggle is queued.
+        if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+          focusItem(event.key === 'ArrowUp' ? -1 : 0);
+        } else {
+          focusSelection();
+        }
       });
 
       menu.addEventListener('keydown', (event) => {

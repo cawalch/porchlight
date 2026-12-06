@@ -444,6 +444,19 @@
         color var(--pl-duration-1) var(--pl-ease-standard);
     }
 
+    /* The rounded group clips outlines outside its individual controls. */
+    .pl-c-input-group__action:focus-visible {
+      outline: var(--pl-focus-size) solid var(--pl-focus-color);
+      outline-offset: calc(-1 * var(--pl-focus-size));
+    }
+
+    @media (forced-colors: active) {
+      .pl-c-field__control:focus-visible {
+        outline: var(--pl-focus-size) solid Highlight;
+        outline-offset: calc(-1 * var(--pl-focus-size));
+      }
+    }
+
     .pl-c-input-group__action:hover {
       background: color-mix(in oklab, var(--pl-color-accent), transparent 90%);
       color: var(--pl-color-accent);

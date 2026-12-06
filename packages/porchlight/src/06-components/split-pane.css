@@ -176,6 +176,8 @@
       inset-block-start: 0;
       z-index: var(--pl-z-raised);
       display: flex;
+      flex-wrap: wrap;
+      overflow-wrap: anywhere;
       align-items: center;
       justify-content: space-between;
       gap: var(--pl-space-3);

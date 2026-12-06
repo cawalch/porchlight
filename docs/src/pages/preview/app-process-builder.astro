@@ -777,22 +777,22 @@ const steps: ProcessLane[] = [
                                 >Review SOC 2 Type II packet and third-party data handling scope before triggering finance approval gate.</textarea>
                               </label>
 
-                              <label class="pl-c-field">
-                                <span class="pl-c-field__label">Agent tool capabilities</span>
+                              <div class="pl-c-field">
+                                <label class="pl-c-field__label" for="step-tools">Agent tool capabilities</label>
                                 <div class="pl-c-tag-input">
                                   <span class="pl-c-chip" data-tone="success">tools: sec_audit <button type="button" class="pl-c-chip__remove" aria-label="Remove sec_audit">x</button></span>
                                   <span class="pl-c-chip" data-tone="success">tools: search <button type="button" class="pl-c-chip__remove" aria-label="Remove search">x</button></span>
                                   <span class="pl-c-chip" data-tone="accent">temp: 0.2 <button type="button" class="pl-c-chip__remove" aria-label="Remove temp">x</button></span>
-                                  <input class="pl-c-tag-input__field" placeholder="Add tool or parameter..." />
+                                  <input id="step-tools" class="pl-c-tag-input__field" placeholder="Add tool…" />
                                 </div>
-                              </label>
+                              </div>
                             </div>
                           </section>
                           <div class="pl-c-form__actions">
                             <button
                               class="pl-c-button"
                               data-variant="ghost"
-                              type="button"
+                              type="reset"
                             >
                               Revert
                             </button>
@@ -1059,4 +1059,5 @@ const steps: ProcessLane[] = [
 
 <script>
   import '../../scripts/preview-tabs';
+  import '../../scripts/preview-tags';
 </script>

@@ -93,6 +93,23 @@
       }
     }
 
+    /* Only structured dialogs split scrolling between the body and shell.
+       Leave the outer scroll container available at extreme zoom. */
+    :scope[open]:has(> .pl-c-dialog__body) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    :scope > :is(.pl-c-dialog__header, .pl-c-dialog__footer) {
+      flex: none;
+    }
+
+    :scope > .pl-c-dialog__body {
+      min-block-size: min(6rem, 35dvb);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
     .pl-c-dialog__header {
       display: flex;
       align-items: center;
@@ -110,6 +127,7 @@
       font-weight: var(--pl-font-weight-bold);
       line-height: var(--pl-leading-tight);
       text-wrap: balance;
+      overflow-wrap: anywhere;
     }
 
     /* Close button  -  a ghost-icon button top-right. */
@@ -138,17 +156,22 @@
     .pl-c-dialog__close::after {
       content: "";
       position: absolute;
-      inset-block-start: 50%;
-      inset-inline-start: 50%;
+      inset: 0;
+      margin: auto;
       inline-size: 1rem;
       block-size: 0.0938rem;
-      border-radius: var(--pl-radius-pill);
       background: currentColor;
-      transform: translate(-50%, -50%) rotate(45deg);
+      border-radius: var(--pl-radius-pill);
+      transform: rotate(45deg);
+
+      @media (forced-colors: active) {
+        background: ButtonText;
+        forced-color-adjust: none;
+      }
     }
 
     .pl-c-dialog__close::after {
-      transform: translate(-50%, -50%) rotate(-45deg);
+      transform: rotate(-45deg);
     }
 
     .pl-c-dialog__close:hover {
@@ -167,16 +190,28 @@
       /* Prevent orphans in dialog prose / descriptions. Degrades gracefully
          in browsers without text-wrap: pretty support. */
       text-wrap: pretty;
+      overflow-wrap: anywhere;
     }
 
     .pl-c-dialog__footer {
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: var(--pl-space-3);
       padding: var(--pl-space-5);
       border-block-start: 1px solid
         color-mix(in oklab, var(--pl-color-border), transparent 40%);
+    }
+
+    @media (height < 32rem) {
+      :scope {
+        max-block-size: calc(100dvb - 2 * var(--pl-space-2));
+      }
+
+      :is(.pl-c-dialog__header, .pl-c-dialog__body, .pl-c-dialog__footer) {
+        padding: var(--pl-space-3);
+      }
     }
 
     @media (forced-colors: active) {

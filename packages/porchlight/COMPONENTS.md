@@ -26,8 +26,8 @@ Porchlight is engineered for modular efficiency. Instead of shipping a monolithi
 | `utilities.min.css`                   | 3.0 KB   | 950 B   | 809 B   | Accessibility, typography, tabular nums, flow                       |
 | `enhancements.min.css`                | 10.0 KB  | 2.0 KB  | 1.8 KB  | Opt-in Progressive Enhancements (@supports)                         |
 | `experimental.min.css`                | 2.4 KB   | 689 B   | 574 B   | Bleeding-edge Chrome 133+ scroll-state queries                      |
-| `compat.min.css`                      | 269.0 KB | 37.8 KB | 29.9 KB | Complete framework without experimental enhancement syntax          |
-| `porchlight.min.css` / `full.min.css` | 278.9 KB | 39.0 KB | 30.7 KB | Full framework (all 68 components, layout, utilities, enhancements) |
+| `compat.min.css`                      | 273.2 KB | 38.5 KB | 30.4 KB | Complete framework without experimental enhancement syntax          |
+| `porchlight.min.css` / `full.min.css` | 283.1 KB | 39.7 KB | 31.3 KB | Full framework (all 68 components, layout, utilities, enhancements) |
 
 ### "Core + N Components" Real-World Recipes
 
@@ -35,10 +35,10 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 
 | Recipe / Use Case             | Modules & Components Included                                              | Raw     | Gzip       | Brotli     | vs 14 KB Monolith |
 | :---------------------------- | :------------------------------------------------------------------------- | :------ | :--------- | :--------- | :---------------- |
-| **Minimal Controls**          | `core` + `button` + `field`                                                | 31.9 KB | **6.4 KB** | **5.4 KB** | **-55% smaller**  |
-| **SaaS CRUD / Form Admin**    | `core` + `layout` + `button` + `field` + `card` + `badge` + `alert`        | 46.2 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
-| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 46.7 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
-| **Docs & Marketing Content**  | `core` + `layout` + `card` + `tabs` + `accordion` + `alert` + `code-block` | 44.1 KB | **8.5 KB** | **7.4 KB** | **-39% smaller**  |
+| **Minimal Controls**          | `core` + `button` + `field`                                                | 32.4 KB | **6.4 KB** | **5.5 KB** | **-54% smaller**  |
+| **SaaS CRUD / Form Admin**    | `core` + `layout` + `button` + `field` + `card` + `badge` + `alert`        | 46.7 KB | **8.9 KB** | **7.8 KB** | **-36% smaller**  |
+| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 47.1 KB | **8.9 KB** | **7.7 KB** | **-36% smaller**  |
+| **Docs & Marketing Content**  | `core` + `layout` + `card` + `tabs` + `accordion` + `alert` + `code-block` | 44.2 KB | **8.5 KB** | **7.4 KB** | **-39% smaller**  |
 
 ```css
 /* Example: SaaS CRUD / Form Admin stylesheet (only ~6.8 KB gzip!) */
@@ -71,24 +71,24 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [card](#card)                         | `.pl-c-card`            | 5.7 KB   | 1.4 KB | 1.3 KB | None         | A bordered surface grouping related content - the workhorse of SaaS dashboards (KPI tiles, list items, settings sections, detail panels). Header + body slots; the header adapts to the card's OWN width via a container query (not the viewport), so a card in a narrow split pane stacks its header even on a wide screen.                                                                                                             |
 | [chart](#chart)                       | `.pl-c-chart`           | 5.3 KB   | 1.4 KB | 1.2 KB | None         | An accessible frame for app-owned charts. Porchlight provides metric headers, legends, plotting slots, loading/empty/error states, and a table fallback container. It does not draw charts or prescribe a charting engine.                                                                                                                                                                                                               |
 | [checklist](#checklist)               | `.pl-c-checklist`       | 2.3 KB   | 770 B  | 623 B  | None         | A persistent setup checklist for SaaS activation: native checkboxes, a progress summary, and optional current-step emphasis. The application owns completion state and persistence; the CSS owns the layout and affordances.                                                                                                                                                                                                             |
-| [chip](#chip)                         | `.pl-c-chip`            | 2.9 KB   | 938 B  | 769 B  | None         | A compact tag/pill with an optional remove button. Uses relative color syntax (oklch(from ...)) to derive tinted backgrounds from the accent token.                                                                                                                                                                                                                                                                                      |
+| [chip](#chip)                         | `.pl-c-chip`            | 2.9 KB   | 945 B  | 775 B  | None         | A compact tag/pill with an optional remove button. Uses relative color syntax (oklch(from ...)) to derive tinted backgrounds from the accent token.                                                                                                                                                                                                                                                                                      |
 | [choice](#choice)                     | `.pl-c-choice`          | 2.7 KB   | 797 B  | 667 B  | None         | Standalone checkbox/radio rows and selectable choice cards for onboarding, plan pickers, settings, and permission matrices.                                                                                                                                                                                                                                                                                                              |
 | [code-block](#code-block)             | `.pl-c-code-block`      | 3.9 KB   | 1.1 KB | 996 B  | None         | A developer-grade code and diff viewer shell for API payloads, CLI terminal commands, config files, and audit changes. Distinct from bare <pre><code>: .pl-c-code-block provides an architectural header, integrated CSS-counter line numbers, unified diff highlights, and accessible copy actions.                                                                                                                                     |
-| [combobox](#combobox)                 | `.pl-c-combobox`        | 7.7 KB   | 1.8 KB | 1.6 KB | None         | A framework-neutral combobox/autocomplete contract for entity lookup, async search, select-only triggers, and optional multi-select chips.                                                                                                                                                                                                                                                                                               |
-| [command-palette](#command-palette)   | `.pl-c-command-palette` | 6.6 KB   | 1.5 KB | 1.3 KB | None         | A Cmd+K quick-action search overlay. Search input at top, grouped action list below, keyboard navigation (JS responsibility). Supports both declarative Popover API (<div popover class="pl-c-command">) and native modal dialogs (<dialog class="pl-c-command-palette" closedby="any">) with zero-JS Invoker Commands:                                                                                                                  |
-| [data-table](#data-table)             | `.pl-c-table-wrap`      | 10.7 KB  | 2.3 KB | 2.0 KB | None         | An enterprise data table: sticky headers, horizontal scroll with a stable scrollbar gutter, container-query padding, hover/selection affordances, sortable columns, row selection (checkbox column), expandable detail rows, sticky first column, and density modes.                                                                                                                                                                     |
+| [combobox](#combobox)                 | `.pl-c-combobox`        | 7.8 KB   | 1.8 KB | 1.6 KB | None         | A framework-neutral combobox/autocomplete contract for entity lookup, async search, select-only triggers, and optional multi-select chips.                                                                                                                                                                                                                                                                                               |
+| [command-palette](#command-palette)   | `.pl-c-command-palette` | 6.8 KB   | 1.6 KB | 1.3 KB | None         | A Cmd+K quick-action search overlay. Search input at top, grouped action list below, keyboard navigation (JS responsibility). Supports both declarative Popover API (<div popover class="pl-c-command">) and native modal dialogs (<dialog class="pl-c-command-palette" closedby="any">) with zero-JS Invoker Commands:                                                                                                                  |
+| [data-table](#data-table)             | `.pl-c-table-wrap`      | 11.1 KB  | 2.3 KB | 2.1 KB | None         | An enterprise data table: sticky headers, horizontal scroll with a stable scrollbar gutter, container-query padding, hover/selection affordances, sortable columns, row selection (checkbox column), expandable detail rows, sticky first column, and density modes.                                                                                                                                                                     |
 | [data-viz](#data-viz)                 | `.pl-c-sparkline`       | 2.5 KB   | 827 B  | 706 B  | None         | Small, CSS-only chart primitives for dashboards. The application supplies the values; Porchlight supplies the geometry, tokens, and accessible fallback contract. This is not a charting engine: no axes, tooltips, zoom, or large dataset layout. Use a dedicated chart library when those are required.                                                                                                                                |
 | [description-list](#description-list) | `.pl-c-description`     | 1.9 KB   | 632 B  | 548 B  | None         | A label + value grid for detail panels, metadata displays, and summary cards. Wraps the native <dl> element so semantics and accessibility come for free. The #1 most-rebuilt pattern in SaaS apps after page headers.                                                                                                                                                                                                                   |
-| [dialog](#dialog)                     | `.pl-c-dialog`          | 3.3 KB   | 1.0 KB | 858 B  | None         | A modal dialog for confirmations, forms, and detail views. Uses the native <dialog> element (top-layer, modal focus trap, Esc to close). The ::backdrop pseudo-element provides the scrim.                                                                                                                                                                                                                                               |
+| [dialog](#dialog)                     | `.pl-c-dialog`          | 3.7 KB   | 1.1 KB | 968 B  | None         | A modal dialog for confirmations, forms, and detail views. Uses the native <dialog> element (top-layer, modal focus trap, Esc to close). The ::backdrop pseudo-element provides the scrim.                                                                                                                                                                                                                                               |
 | [diff](#diff)                         | `.pl-c-diff`            | 2.8 KB   | 862 B  | 710 B  | None         | Unified diff viewer for config, policy, and code-review surfaces. The application supplies the line data and syntax highlighting; the CSS provides the hunk, line-number, sign, and add/remove geometry.                                                                                                                                                                                                                                 |
-| [drawer](#drawer)                     | `.pl-c-drawer`          | 3.7 KB   | 1.1 KB | 939 B  | None         | An off-canvas panel that slides in from a viewport edge. Supports both declarative Popover API (<aside popover="auto"> or <div popover>) and native modal dialogs (<dialog closedby="any">) with zero-JS Invoker Commands:                                                                                                                                                                                                               |
-| [dropdown](#dropdown)                 | `.pl-c-dropdown`        | 3.6 KB   | 1.1 KB | 940 B  | None         | A button-triggered option menu using the Popover API + anchor positioning. Use it for sort/filter/action choices that need richer rendering than a native select. For form submission, keep a native select or sync a hidden input in app JavaScript.                                                                                                                                                                                    |
+| [drawer](#drawer)                     | `.pl-c-drawer`          | 4.0 KB   | 1.2 KB | 1.0 KB | None         | An off-canvas panel that slides in from a viewport edge. Supports both declarative Popover API (<aside popover="auto"> or <div popover>) and native modal dialogs (<dialog closedby="any">) with zero-JS Invoker Commands:                                                                                                                                                                                                               |
+| [dropdown](#dropdown)                 | `.pl-c-dropdown`        | 4.1 KB   | 1.2 KB | 1.0 KB | None         | A button-triggered option menu using the Popover API + anchor positioning. Use it for sort/filter/action choices that need richer rendering than a native select. For form submission, keep a native select or sync a hidden input in app JavaScript.                                                                                                                                                                                    |
 | [empty-state](#empty-state)           | `.pl-c-empty`           | 2.4 KB   | 793 B  | 663 B  | None         | The "no data yet" placeholder - what users see in a table, list, or chart before there is anything to show. A centered illustration or icon, a title, a description, and an optional call-to-action. The psychological anchor that turns a blank screen into an invitation.                                                                                                                                                              |
 | [entity-inspector](#entity-inspector) | `.pl-c-inspector`       | 1.9 KB   | 671 B  | 552 B  | None         | A native non-modal record popover. popovertarget provides the implicit anchor; repeated instances need unique HTML ids, never per-instance CSS anchor names.                                                                                                                                                                                                                                                                             |
-| [field](#field)                       | `.pl-c-field`           | 9.2 KB   | 2.0 KB | 1.7 KB | None         | A labeled form control: label, native input, hint/messages, and zero-JS anchor-positioned validation balloons (.pl-c-field__balloon). Wraps native <input>/<select>/<textarea> so we inherit all their behavior (constraint validation, autofill, IME, spellcheck). No JS, no custom widgets.                                                                                                                                            |
+| [field](#field)                       | `.pl-c-field`           | 9.7 KB   | 2.1 KB | 1.8 KB | None         | A labeled form control: label, native input, hint/messages, and zero-JS anchor-positioned validation balloons (.pl-c-field__balloon). Wraps native <input>/<select>/<textarea> so we inherit all their behavior (constraint validation, autofill, IME, spellcheck). No JS, no custom widgets.                                                                                                                                            |
 | [file-upload](#file-upload)           | `.pl-c-file-upload`     | 1.7 KB   | 680 B  | 536 B  | None         | A drag-and-drop file upload zone. The native <input type="file"> is visually hidden; the zone is the click target. Uses :has() for the drag-over state (set [data-dragging] via JS) and disabled state.                                                                                                                                                                                                                                  |
 | [filter-builder](#filter-builder)     | `.pl-c-filter-builder`  | 10.3 KB  | 2.0 KB | 1.7 KB | None         | CSS-only UI contracts for query builders, query chips, and saved views. Apps own query grammar, validation, persistence, and execution.                                                                                                                                                                                                                                                                                                  |
-| [form](#form)                         | `.pl-c-form`            | 10.8 KB  | 2.1 KB | 1.8 KB | None         | SaaS form composition helpers built on native controls: sections, grids, subgrid alignment, pure-CSS conditional field disclosures (.pl-c-form__conditional), and reactive validation summary banners (.pl-c-form__summary) driven by form:has(:user-invalid). These classes do not replace semantic HTML: use real <form>, <fieldset>, <legend>, <label>, <input>, <select>, and <textarea>; Porchlight only handles layout and chrome. |
+| [form](#form)                         | `.pl-c-form`            | 11.1 KB  | 2.1 KB | 1.9 KB | None         | SaaS form composition helpers built on native controls: sections, grids, subgrid alignment, pure-CSS conditional field disclosures (.pl-c-form__conditional), and reactive validation summary banners (.pl-c-form__summary) driven by form:has(:user-invalid). These classes do not replace semantic HTML: use real <form>, <fieldset>, <legend>, <label>, <input>, <select>, and <textarea>; Porchlight only handles layout and chrome. |
 | [gauge](#gauge)                       | `.pl-c-gauge`           | 4.6 KB   | 1.3 KB | 1.0 KB | None         | A pure-CSS radial KPI dial and progress gauge for executive dashboards, capacity meters, system telemetry, and SLA uptime indicators.                                                                                                                                                                                                                                                                                                    |
 | [inline-loading](#inline-loading)     | `.pl-c-inline-loading`  | 1.0 KB   | 470 B  | 400 B  | None         | Local, indeterminate progress for actions and compact application regions.                                                                                                                                                                                                                                                                                                                                                               |
 | [kbd](#kbd)                           | `.pl-c-kbd`             | 1.2 KB   | 558 B  | 457 B  | None         | Realistic 3D tactile mechanical keycaps for hotkeys, shortcuts, and command menus. Designed with subtle physical bevels, monospaced centering, and active press translation.                                                                                                                                                                                                                                                             |
@@ -105,7 +105,7 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [scroll-progress](#scroll-progress)   | `.pl-c-scroll-progress` | 1.0 KB   | 426 B  | 329 B  | None         | A fixed bar at the viewport top that fills as the user scrolls the page. Uses scroll-driven animations (animation-timeline: scroll()) - zero JavaScript for the progress tracking.                                                                                                                                                                                                                                                       |
 | [scroll-region](#scroll-region)       | `.pl-c-scroll-region`   | 924 B    | 404 B  | 333 B  | None         | Bounded, keyboard-operable scrollport. State indicators live in enhancements so compat.css and this component remain consumable by older CSS parsers.                                                                                                                                                                                                                                                                                    |
 | [section-nav](#section-nav)           | `.pl-c-section-nav`     | 1.3 KB   | 544 B  | 414 B  | None         | In-page navigation stays ordinary fragment links without scroll-target-group. Applications own sticky positioning and scroll offsets for their headers.                                                                                                                                                                                                                                                                                  |
-| [segmented](#segmented)               | `.pl-c-segmented`       | 2.0 KB   | 749 B  | 596 B  | None         | A compact inline switcher for binary/ternary toggles (list/grid/table view, day/week/month). Built on native radio inputs - CSS-only, keyboard accessible, no JavaScript.                                                                                                                                                                                                                                                                |
+| [segmented](#segmented)               | `.pl-c-segmented`       | 2.2 KB   | 790 B  | 637 B  | None         | A compact inline switcher for binary/ternary toggles (list/grid/table view, day/week/month). Built on native radio inputs - CSS-only, keyboard accessible, no JavaScript.                                                                                                                                                                                                                                                                |
 | [shortcut-sheet](#shortcut-sheet)     | `.pl-c-shortcut-sheet`  | 2.5 KB   | 814 B  | 677 B  | None         | A native <dialog> reference for keyboard shortcuts. Grouped rows, real <dl> semantics, and the existing .pl-c-kbd keycaps. The application owns the `?` binding, focus return, and platform-specific modifier labels.                                                                                                                                                                                                                    |
 | [skeleton](#skeleton)                 | `.pl-c-skeleton`        | 961 B    | 427 B  | 355 B  | None         | Loading placeholders that mimic the shape of real content. A pulsing shimmer communicates "something is loading" without a spinner (which implies an indeterminate wait). Used in cards, lists, and tables while data fetches.                                                                                                                                                                                                           |
 | [split-button](#split-button)         | `.pl-c-split`           | 3.7 KB   | 1.1 KB | 963 B  | `button`     | A composite action control: a primary button (the default action) paired with a dropdown toggle that opens a menu of alternative actions. The canonical "Save ▼" pattern - click the label to do the default, click the chevron to pick a variant.                                                                                                                                                                                       |
@@ -113,15 +113,15 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [stat](#stat)                         | `.pl-c-stat`            | 2.5 KB   | 742 B  | 629 B  | None         | A KPI / metric tile - the workhorse of SaaS dashboards. Displays a single number with a label, an optional unit, a trend indicator (up/down/flat), and an optional sparkline slot. Designed to sit inside .pl-l-grid (auto-fitting dashboard widgets) or inside .pl-c-card bodies.                                                                                                                                                       |
 | [stepper](#stepper)                   | `.pl-c-stepper`         | 2.9 KB   | 906 B  | 739 B  | None         | A horizontal (default) or vertical (container-query collapse) multi-step indicator. Each step has a visual marker (circle with number or check) and a label. Connectors between steps are CSS-only (no SVG).                                                                                                                                                                                                                             |
 | [swatch](#swatch)                     | `.pl-c-swatch`          | 409 B    | 236 B  | 167 B  | None         | Static color chip. Base geometry and token-derived fallback live here so .pl-c-swatch renders a visible box in all browsers; 08-enhancements upgrades the fill via typed attr(data-color type(<color>)) where supported.                                                                                                                                                                                                                 |
-| [switch](#switch)                     | `.pl-c-switch`          | 2.5 KB   | 795 B  | 650 B  | None         | A CSS-only toggle switch built on a native checkbox. No JavaScript for the toggle itself: <input type="checkbox" role="switch"> + <label>.                                                                                                                                                                                                                                                                                               |
-| [tabs](#tabs)                         | `.pl-c-tabs`            | 5.0 KB   | 1.4 KB | 1.1 KB | None         | A tabbed region: a [role="tablist"] of [role="tab"] controls that switch between [role="tabpanel"]s. The canonical master-detail / settings / dashboard-sectioning primitive. Wraps real <button> tabs.                                                                                                                                                                                                                                  |
-| [tag-input](#tag-input)               | `.pl-c-tag-input`       | 1.3 KB   | 563 B  | 465 B  | None         | A text input that accepts multiple values as removable chips. The CSS handles the layout (wrapping chips + inline input); JS handles tokenization (enter/comma to add, backspace to remove).                                                                                                                                                                                                                                             |
+| [switch](#switch)                     | `.pl-c-switch`          | 2.9 KB   | 865 B  | 712 B  | None         | A CSS-only toggle switch built on a native checkbox. No JavaScript for the toggle itself: <input type="checkbox" role="switch"> + <label>.                                                                                                                                                                                                                                                                                               |
+| [tabs](#tabs)                         | `.pl-c-tabs`            | 5.2 KB   | 1.4 KB | 1.2 KB | None         | A tabbed region: a [role="tablist"] of [role="tab"] controls that switch between [role="tabpanel"]s. The canonical master-detail / settings / dashboard-sectioning primitive. Wraps real <button> tabs.                                                                                                                                                                                                                                  |
+| [tag-input](#tag-input)               | `.pl-c-tag-input`       | 1.6 KB   | 662 B  | 546 B  | None         | A text input that accepts multiple values as removable chips. The CSS handles the layout (wrapping chips + inline input); JS handles tokenization (enter/comma to add, backspace to remove).                                                                                                                                                                                                                                             |
 | [textarea-auto](#textarea-auto)       | `.pl-c-textarea-auto`   | 1.5 KB   | 597 B  | 459 B  | None         | A textarea that grows to fit its content automatically using field-sizing: content (Chrome 123+). No JavaScript auto-resize needed.                                                                                                                                                                                                                                                                                                      |
 | [thread](#thread)                     | `.pl-c-thread`          | 3.5 KB   | 1013 B | 837 B  | None         | Threaded collaboration for records, incidents, approvals, and AI reasoning. Native lists and articles carry the semantics; the application owns replies, edits, mentions, reactions, and resolved state.                                                                                                                                                                                                                                 |
 | [timeline](#timeline)                 | `.pl-c-timeline`        | 2.4 KB   | 820 B  | 675 B  | None         | A vertical activity feed with markers, connector lines, and per-item content. Each item has a dot/marker on a vertical line, with the content to the side.                                                                                                                                                                                                                                                                               |
-| [toast](#toast)                       | `.pl-c-toast`           | 3.6 KB   | 1.1 KB | 974 B  | None         | A transient notification that slides in from a screen edge. Unlike alerts (inline), toasts are overlay-level and auto-dismiss (via JS timer; the CSS handles the visual entrance/exit).                                                                                                                                                                                                                                                  |
+| [toast](#toast)                       | `.pl-c-toast`           | 3.7 KB   | 1.2 KB | 1.0 KB | None         | A transient notification that slides in from a screen edge. Unlike alerts (inline), toasts are overlay-level and auto-dismiss (via JS timer; the CSS handles the visual entrance/exit).                                                                                                                                                                                                                                                  |
 | [toolbar](#toolbar)                   | `.pl-c-toolbar`         | 2.2 KB   | 702 B  | 592 B  | None         | A horizontal bar grouping actions above a data region - the SaaS "action bar" on top of tables, lists, and canvases. Pairs a leading cluster (search, filters, bulk actions) with a trailing cluster (primary actions, overflow menu). On narrow containers the two halves wrap independently.                                                                                                                                           |
-| [tooltip](#tooltip)                   | `.pl-c-tooltip`         | 3.4 KB   | 824 B  | 685 B  | None         | A hover/focus tooltip anchored to its trigger using CSS Anchor Positioning. Zero JavaScript for positioning. Auto-flips when near viewport edges via position-try-fallbacks.                                                                                                                                                                                                                                                             |
+| [tooltip](#tooltip)                   | `.pl-c-tooltip`         | 3.6 KB   | 910 B  | 764 B  | None         | A hover/focus tooltip anchored to its trigger using CSS Anchor Positioning. Zero JavaScript for positioning. Auto-flips when near viewport edges via position-try-fallbacks.                                                                                                                                                                                                                                                             |
 | [tree](#tree)                         | `.pl-c-tree`            | 6.5 KB   | 1.5 KB | 1.3 KB | None         | A CSS-only tree view for app navigation, object explorers, process folders, rule libraries, and other nested SaaS/BPM structures.                                                                                                                                                                                                                                                                                                        |
 | [undo](#undo)                         | `.pl-c-undo`            | 1.8 KB   | 709 B  | 594 B  | None         | Reversible action feedback for destructive changes, bulk edits, and AI applies. Use inline after the affected region, or floating at the bottom of the viewport when the action has no natural anchor.                                                                                                                                                                                                                                   |
 | [workflow-board](#workflow-board)     | `.pl-c-workflow-board`  | 7.8 KB   | 1.7 KB | 1.5 KB | None         | A CSS-only board shell for BPM/SaaS work queues: lanes, cards, swimlanes, WIP/count metadata, and visual state hooks for app-owned drag/drop.                                                                                                                                                                                                                                                                                            |
@@ -361,7 +361,7 @@ A compact tag/pill with an optional remove button. Uses relative color syntax (o
 - **Minified Import**: `@cawalch/porchlight/components/chip.min.css`
 - **Dist File**: `dist/components/chip.css`
 - **Minified Dist File**: `dist/components/chip.min.css`
-- **Sizes**: 2.9 KB minified, 938 B gzip, 769 B brotli
+- **Sizes**: 2.9 KB minified, 945 B gzip, 775 B brotli
 - **Dependencies**: None
 
 ```css
@@ -409,7 +409,7 @@ A framework-neutral combobox/autocomplete contract for entity lookup, async sear
 - **Minified Import**: `@cawalch/porchlight/components/combobox.min.css`
 - **Dist File**: `dist/components/combobox.css`
 - **Minified Dist File**: `dist/components/combobox.min.css`
-- **Sizes**: 7.7 KB minified, 1.8 KB gzip, 1.6 KB brotli
+- **Sizes**: 7.8 KB minified, 1.8 KB gzip, 1.6 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -425,7 +425,7 @@ A Cmd+K quick-action search overlay. Search input at top, grouped action list be
 - **Minified Import**: `@cawalch/porchlight/components/command-palette.min.css`
 - **Dist File**: `dist/components/command-palette.css`
 - **Minified Dist File**: `dist/components/command-palette.min.css`
-- **Sizes**: 6.6 KB minified, 1.5 KB gzip, 1.3 KB brotli
+- **Sizes**: 6.8 KB minified, 1.6 KB gzip, 1.3 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -441,7 +441,7 @@ An enterprise data table: sticky headers, horizontal scroll with a stable scroll
 - **Minified Import**: `@cawalch/porchlight/components/data-table.min.css`
 - **Dist File**: `dist/components/data-table.css`
 - **Minified Dist File**: `dist/components/data-table.min.css`
-- **Sizes**: 10.7 KB minified, 2.3 KB gzip, 2.0 KB brotli
+- **Sizes**: 11.1 KB minified, 2.3 KB gzip, 2.1 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -489,7 +489,7 @@ A modal dialog for confirmations, forms, and detail views. Uses the native <dial
 - **Minified Import**: `@cawalch/porchlight/components/dialog.min.css`
 - **Dist File**: `dist/components/dialog.css`
 - **Minified Dist File**: `dist/components/dialog.min.css`
-- **Sizes**: 3.3 KB minified, 1.0 KB gzip, 858 B brotli
+- **Sizes**: 3.7 KB minified, 1.1 KB gzip, 968 B brotli
 - **Dependencies**: None
 
 ```css
@@ -521,7 +521,7 @@ An off-canvas panel that slides in from a viewport edge. Supports both declarati
 - **Minified Import**: `@cawalch/porchlight/components/drawer.min.css`
 - **Dist File**: `dist/components/drawer.css`
 - **Minified Dist File**: `dist/components/drawer.min.css`
-- **Sizes**: 3.7 KB minified, 1.1 KB gzip, 939 B brotli
+- **Sizes**: 4.0 KB minified, 1.2 KB gzip, 1.0 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -537,7 +537,7 @@ A button-triggered option menu using the Popover API + anchor positioning. Use i
 - **Minified Import**: `@cawalch/porchlight/components/dropdown.min.css`
 - **Dist File**: `dist/components/dropdown.css`
 - **Minified Dist File**: `dist/components/dropdown.min.css`
-- **Sizes**: 3.6 KB minified, 1.1 KB gzip, 940 B brotli
+- **Sizes**: 4.1 KB minified, 1.2 KB gzip, 1.0 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -585,7 +585,7 @@ A labeled form control: label, native input, hint/messages, and zero-JS anchor-p
 - **Minified Import**: `@cawalch/porchlight/components/field.min.css`
 - **Dist File**: `dist/components/field.css`
 - **Minified Dist File**: `dist/components/field.min.css`
-- **Sizes**: 9.2 KB minified, 2.0 KB gzip, 1.7 KB brotli
+- **Sizes**: 9.7 KB minified, 2.1 KB gzip, 1.8 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -633,7 +633,7 @@ SaaS form composition helpers built on native controls: sections, grids, subgrid
 - **Minified Import**: `@cawalch/porchlight/components/form.min.css`
 - **Dist File**: `dist/components/form.css`
 - **Minified Dist File**: `dist/components/form.min.css`
-- **Sizes**: 10.8 KB minified, 2.1 KB gzip, 1.8 KB brotli
+- **Sizes**: 11.1 KB minified, 2.1 KB gzip, 1.9 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -905,7 +905,7 @@ A compact inline switcher for binary/ternary toggles (list/grid/table view, day/
 - **Minified Import**: `@cawalch/porchlight/components/segmented.min.css`
 - **Dist File**: `dist/components/segmented.css`
 - **Minified Dist File**: `dist/components/segmented.min.css`
-- **Sizes**: 2.0 KB minified, 749 B gzip, 596 B brotli
+- **Sizes**: 2.2 KB minified, 790 B gzip, 637 B brotli
 - **Dependencies**: None
 
 ```css
@@ -1033,7 +1033,7 @@ A CSS-only toggle switch built on a native checkbox. No JavaScript for the toggl
 - **Minified Import**: `@cawalch/porchlight/components/switch.min.css`
 - **Dist File**: `dist/components/switch.css`
 - **Minified Dist File**: `dist/components/switch.min.css`
-- **Sizes**: 2.5 KB minified, 795 B gzip, 650 B brotli
+- **Sizes**: 2.9 KB minified, 865 B gzip, 712 B brotli
 - **Dependencies**: None
 
 ```css
@@ -1049,7 +1049,7 @@ A tabbed region: a [role="tablist"] of [role="tab"] controls that switch between
 - **Minified Import**: `@cawalch/porchlight/components/tabs.min.css`
 - **Dist File**: `dist/components/tabs.css`
 - **Minified Dist File**: `dist/components/tabs.min.css`
-- **Sizes**: 5.0 KB minified, 1.4 KB gzip, 1.1 KB brotli
+- **Sizes**: 5.2 KB minified, 1.4 KB gzip, 1.2 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -1065,7 +1065,7 @@ A text input that accepts multiple values as removable chips. The CSS handles th
 - **Minified Import**: `@cawalch/porchlight/components/tag-input.min.css`
 - **Dist File**: `dist/components/tag-input.css`
 - **Minified Dist File**: `dist/components/tag-input.min.css`
-- **Sizes**: 1.3 KB minified, 563 B gzip, 465 B brotli
+- **Sizes**: 1.6 KB minified, 662 B gzip, 546 B brotli
 - **Dependencies**: None
 
 ```css
@@ -1129,7 +1129,7 @@ A transient notification that slides in from a screen edge. Unlike alerts (inlin
 - **Minified Import**: `@cawalch/porchlight/components/toast.min.css`
 - **Dist File**: `dist/components/toast.css`
 - **Minified Dist File**: `dist/components/toast.min.css`
-- **Sizes**: 3.6 KB minified, 1.1 KB gzip, 974 B brotli
+- **Sizes**: 3.7 KB minified, 1.2 KB gzip, 1.0 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -1161,7 +1161,7 @@ A hover/focus tooltip anchored to its trigger using CSS Anchor Positioning. Zero
 - **Minified Import**: `@cawalch/porchlight/components/tooltip.min.css`
 - **Dist File**: `dist/components/tooltip.css`
 - **Minified Dist File**: `dist/components/tooltip.min.css`
-- **Sizes**: 3.4 KB minified, 824 B gzip, 685 B brotli
+- **Sizes**: 3.6 KB minified, 910 B gzip, 764 B brotli
 - **Dependencies**: None
 
 ```css

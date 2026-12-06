@@ -17,15 +17,24 @@ combined with `@starting-style` for a smooth enter/exit animation.
 <div popover class="pl-c-drawer" id="my-drawer" data-side="end">
   <div class="pl-c-drawer__header">
     <h2 class="pl-c-drawer__title">Title</h2>
-    <button popovertarget="my-drawer" aria-label="Close">x</button>
+    <button popovertarget="my-drawer" autofocus aria-label="Close">x</button>
   </div>
   <div class="pl-c-drawer__body">Content</div>
   <div class="pl-c-drawer__footer">
-    <button class="pl-c-button" data-variant="ghost">Cancel</button>
+    <button
+      class="pl-c-button"
+      data-variant="ghost"
+      popovertarget="my-drawer"
+      popovertargetaction="hide"
+    >
+      Cancel
+    </button>
     <button class="pl-c-button" data-variant="primary">Save</button>
   </div>
 </div>
 ```
+
+Place `autofocus` on the first useful control, such as Close or a filter input. With an automatic popover, Escape dismisses the drawer and restores focus to its trigger. The body scrolls independently so actions stay reachable. Give a long, read-only body `tabindex="0"` for keyboard scrolling.
 
 ## Side variants
 
@@ -39,7 +48,7 @@ combined with `@starting-style` for a smooth enter/exit animation.
 | Selector               | Role                                |
 | ---------------------- | ----------------------------------- |
 | `.pl-c-drawer`         | The panel (popover, fixed to edge). |
-| `.pl-c-drawer__header` | Sticky header with title + close.   |
+| `.pl-c-drawer__header` | Header with title and close button. |
 | `.pl-c-drawer__title`  | Panel heading.                      |
 | `.pl-c-drawer__body`   | Scrollable content area.            |
 | `.pl-c-drawer__footer` | Bottom action bar.                  |

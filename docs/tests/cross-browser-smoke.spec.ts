@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { contrast } from "./lib/color";
 
 test.describe("cross-browser application smoke", () => {
   test("forms and application shell remain usable", async ({ page }) => {
@@ -352,4 +353,373 @@ test("compact desktop navigation keeps names and separates actions from content"
     .boundingBox();
   const bounds = await bar.boundingBox();
   expect(actions!.y + actions!.height).toBeLessThan(bounds!.y + bounds!.height);
+});
+
+test("segment focus stays on the outer label when it contains a count", async ({
+  page,
+}) => {
+  await page.goto("./preview/segmented/?palette=forge&theme=dark");
+  const item = page
+    .getByRole("radiogroup", { name: "Status" })
+    .locator("label")
+    .first();
+  const label = item.locator(":scope > span");
+  await label.evaluate((el) => {
+    const badge = document.createElement("span");
+    badge.className = "pl-c-badge";
+    badge.textContent = "24";
+    el.append(badge);
+  });
+  await item.getByRole("radio").focus();
+  await expect(label).toHaveCSS("outline-style", "solid");
+  await expect(label.locator(".pl-c-badge")).toHaveCSS("outline-style", "none");
+});
+
+test("forced colors distinguish switch positions and selected segments after focus leaves", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Exercise Chromium forced-color emulation",
+  );
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await page.goto("./preview/switch/?palette=forge");
+  const control = page.getByRole("switch").first();
+  const track = page.locator(".pl-c-switch__track").first();
+  const colors = () =>
+    track.evaluate((el) =>
+      [el, el.querySelector(".pl-c-switch__thumb")!].map(
+        (node) => getComputedStyle(node).backgroundColor,
+      ),
+    );
+  const off = await colors();
+  expect(off[0]).not.toBe(off[1]);
+  await control.focus();
+  await page.keyboard.press("Space");
+  await expect(control).toBeChecked();
+  await expect(track).toHaveCSS("outline-style", "solid");
+  const on = await colors();
+  expect(on[0]).not.toBe(on[1]);
+  expect(on[0]).not.toBe(off[0]);
+  await page.goto("./preview/segmented/?palette=forge");
+  const group = page.getByRole("radiogroup", { name: "Status" });
+  await group.getByRole("radio").first().focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Tab");
+  const edges = await group
+    .locator("label > span")
+    .evaluateAll((nodes) =>
+      nodes.map((el) => getComputedStyle(el, "::after").borderTopStyle),
+    );
+  expect(edges).toEqual(["none", "solid", "none"]);
+});
+
+test("Forge switch thumbs contrast with their tracks in both modes", async ({
+  page,
+}) => {
+  for (const theme of ["light", "dark"]) {
+    await page.goto("./preview/switch/?palette=forge&theme=" + theme);
+    // WebKit can still be transitioning from transparent on initial paint.
+    await page.locator(".pl-c-switch__track").evaluateAll(async (tracks) => {
+      await Promise.all(
+        tracks.flatMap((track) =>
+          track.getAnimations().map((animation) => animation.finished),
+        ),
+      );
+    });
+    const pairs = await page
+      .locator(".pl-c-switch__track")
+      .evaluateAll((tracks) =>
+        tracks
+          .slice(0, 2)
+          .map((track) => [
+            getComputedStyle(track).backgroundColor,
+            getComputedStyle(track.querySelector(".pl-c-switch__thumb")!)
+              .backgroundColor,
+          ]),
+      );
+    expect(pairs).toHaveLength(2);
+    for (const [track, thumb] of pairs)
+      expect(contrast(track, thumb), theme).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test("case drawers follow the invoking record and keep the footer reachable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 440 });
+  await page.goto("./preview/app-cases/?palette=forge&theme=dark");
+  const rows = page.locator(".cases-table-wrap tbody tr");
+  for (const i of [1, 0]) {
+    const row = rows.nth(i);
+    const trigger = row.getByRole("button");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const drawer = page.locator(".pl-c-drawer:popover-open");
+    await expect(drawer.locator("h2")).toHaveText(
+      await row.locator("strong").innerText(),
+    );
+    await expect(
+      drawer.getByRole("button", { name: "Close drawer" }),
+    ).toBeFocused();
+    await expect(
+      drawer.getByRole("button", { name: "Back to cases" }),
+    ).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press(i === 0 ? "Escape" : "Enter");
+    await expect(trigger).toBeFocused();
+  }
+  const updated = page.getByRole("button", { name: "Updated", exact: true });
+  await updated.press("Enter");
+  await expect(rows.first()).toContainText("14h ago");
+  await updated.press("Space");
+  await expect(rows.first()).toContainText("5m ago");
+});
+
+test("account sorting keeps detail rows and selection with the account", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 670 });
+  await page.goto("./preview/data-table/?palette=forge&theme=light");
+  const table = page.locator("table").first();
+  const sort = table.getByRole("button", { name: "MRR" });
+  await sort.press("Space");
+  await expect(sort).toBeFocused();
+  await expect(sort).toBeInViewport({ ratio: 0.99 });
+  await expect(table.locator("th[aria-sort]")).toHaveCount(1);
+  await expect(table.locator("th[aria-sort]")).toHaveAttribute(
+    "aria-sort",
+    "ascending",
+  );
+  await expect(table.locator("tbody tr").first()).toContainText("$420");
+  await expect(
+    table.locator('tr[aria-selected=true] + tr[data-detail="0"][data-open]'),
+  ).toHaveCount(1);
+  await table.getByLabel("Select all").press("Space");
+  await expect(page.getByText("5 accounts selected")).toBeVisible();
+  await page.getByRole("button", { name: "Clear selection" }).press("Enter");
+  await expect(table.getByLabel("Select all")).toBeFocused();
+  await expect(table.locator("tbody :checked")).toHaveCount(0);
+});
+
+test("live combobox keeps the typed value visible above keyboard suggestions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 440 });
+  await page.goto("./components/combobox/");
+  const input = page.locator("#case-assignee");
+  await input.fill("Nia");
+  await input.press("ArrowDown");
+  const list = page.locator("#case-assignees");
+  await expect(list.locator("[data-active]")).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
+  const box = await input.boundingBox();
+  expect((await list.boundingBox())!.y).toBeGreaterThanOrEqual(
+    box!.y + box!.height,
+  );
+  await expect(input).toBeFocused();
+});
+
+test("long dropdown options wrap and remain keyboard reachable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 440 });
+  await page.goto("./preview/dropdown/?palette=forge&theme=dark");
+  const trigger = page.locator("#dd-trigger-1");
+  const menu = page.locator("#dd-1");
+  const last = menu.locator("button").last();
+  await last.evaluate(
+    (el) => (el.textContent = "EnterpriseProjectName".repeat(5)),
+  );
+  await trigger.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await trigger.press("Enter");
+  await page.keyboard.press("End");
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport();
+  expect(
+    await menu.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});
+
+test("short workspace dialog validates before closing and restores focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 300 });
+  await page.goto("./preview/dialog/?palette=forge&theme=dark");
+  const trigger = page.locator('[data-open="form-dialog"]');
+  await trigger.press("Enter");
+  const dialog = page.locator("#form-dialog");
+  const name = dialog.getByLabel("Workspace name");
+  const url = dialog.getByLabel("Workspace URL");
+  const create = dialog.getByRole("button", { name: "Create" });
+  await expect(name).toBeFocused();
+  await expect(create).toBeInViewport({ ratio: 1 });
+  await name.fill("Operations");
+  await url.fill("invalid");
+  await create.click();
+  await expect(dialog).toBeVisible();
+  await expect(url).toBeFocused();
+  await url.fill("https://example.org");
+  await create.click();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("compact tabs expose the active panel to keyboard users", async ({
+  page,
+}) => {
+  await page.goto("./preview/tabs/?palette=forge&theme=light");
+  const list = page.getByRole("tablist", { name: "Compact example" });
+  await list.getByRole("tab", { name: "Open" }).press("ArrowRight");
+  await expect(list.getByRole("tab", { name: "Closed" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#compact-closed-panel")).toBeFocused();
+  await expect(page.locator("#compact-open-panel")).toBeHidden();
+});
+
+test("the narrow process inspector contains its header and labelled tag editor", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 560 });
+  await page.goto(
+    "./preview/app-process-builder/?palette=forge&theme=dark&density=touch",
+  );
+  const input = page.getByRole("textbox", { name: "Agent tool capabilities" });
+  await input.focus();
+  const pane = input.locator("xpath=ancestor::aside[1]");
+  expect(
+    await pane.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await expect(input).toBeInViewport();
+  const tag = "customer_workspace_permission_identifier";
+  await input.fill(tag);
+  await input.press("Enter");
+  const remove = page.getByRole("button", { name: "Remove " + tag });
+  await expect(remove).toBeVisible();
+  expect(
+    await pane.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await remove.press("Enter");
+  await expect(remove).toHaveCount(0);
+  await expect(input).toBeFocused();
+});
+
+test("forced colors keep tab selection and grouped field focus distinct", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Exercise Chromium forced-color emulation",
+  );
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("./preview/tabs/");
+  const tab = page.locator("#tab-overview");
+  await tab.focus();
+  await expect(tab).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Tab");
+  expect(
+    await tab.evaluate(
+      (el) => getComputedStyle(el, "::after").borderBottomStyle,
+    ),
+  ).toBe("solid");
+  await page.goto("./preview/field/");
+  const action = page.locator(".pl-c-input-group__action").first();
+  await action.focus();
+  await expect(action).toHaveCSS("outline-style", "solid");
+  expect(
+    await action.evaluate((el) =>
+      parseFloat(getComputedStyle(el).outlineOffset),
+    ),
+  ).toBeLessThan(0);
+});
+
+test("inline fields stack inside narrow desktop inspectors and realign when widened", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./preview/field/?palette=forge&theme=dark");
+  const row = page.locator("[data-preview-inline]");
+  const label = row.locator(".pl-c-field__label");
+  const control = row.locator("select");
+  const hint = row.locator(".pl-c-field__hint");
+  await row.evaluate((el) => (el.style.inlineSize = "220px"));
+  const narrow = (await control.boundingBox())!;
+  expect(narrow.width).toBeGreaterThan(210);
+  expect(narrow.y).toBeGreaterThan((await label.boundingBox())!.y);
+  expect((await hint.boundingBox())!.x).toBeCloseTo(narrow.x, 0);
+  await row.evaluate((el) => (el.style.inlineSize = "500px"));
+  expect((await control.boundingBox())!.x).toBeGreaterThan(
+    (await label.boundingBox())!.x + 100,
+  );
+});
+
+test("RTL dialog close strokes stay centered and visible in forced colors", async ({
+  page,
+}) => {
+  await page.goto("./preview/dialog/");
+  await page.evaluate(() => (document.documentElement.dir = "rtl"));
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.locator('[data-open="confirm-dialog"]').press("Enter");
+  const dialog = page.locator("#confirm-dialog");
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+  const stroke = await dialog.locator(".pl-c-dialog__close").evaluate((el) => {
+    const style = getComputedStyle(el, "::before");
+    return {
+      offset:
+        parseFloat(style.left) +
+        parseFloat(style.marginLeft) +
+        parseFloat(style.width) / 2 +
+        new DOMMatrix(style.transform).m41 -
+        el.clientWidth / 2,
+      fill: style.backgroundColor,
+    };
+  });
+  expect(Math.abs(stroke.offset)).toBeLessThan(1);
+  expect(stroke.fill).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+test("short command palettes keep shortcuts visible", async ({ page }) => {
+  await page.setViewportSize({ width: 340, height: 320 });
+  await page.goto("./preview/command-palette");
+  await page.locator('[popovertarget="cmdk"]').first().click();
+  await expect(page.locator("#cmdk footer")).toBeInViewport({ ratio: 0.99 });
+});
+
+test("dismissed notifications leave the stack and pass focus along", async ({
+  page,
+}) => {
+  await page.goto("./preview/toast");
+  const buttons = page.locator("[data-toast-dismiss]");
+  await buttons.first().press("Enter");
+  await expect(buttons.first()).toBeHidden();
+  await expect(buttons.nth(1)).toBeFocused();
+  for (let i = 1; i < (await buttons.count()); i++)
+    await page.keyboard.press("Enter");
+  await expect(page.locator("#toast-toggle")).toBeFocused();
+  await expect(page.locator("#toast-toggle")).not.toBeChecked();
+});
+
+test("queue navigation toggles with the keyboard at both widths", async ({
+  page,
+}) => {
+  await page.goto("./preview/app-queue-triage");
+  const toggle = page.getByRole("button", { name: "Toggle queue navigation" });
+  const rail = page.locator("#queue-navigation");
+  for (const width of [340, 1200]) {
+    await page.setViewportSize({ width, height: 600 });
+    await toggle.press("Enter");
+    await expect(rail).toBeHidden();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.press("Space");
+    await expect(rail).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  }
 });

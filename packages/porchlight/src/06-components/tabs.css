@@ -213,10 +213,18 @@
       border-block-end-color: CanvasText;
     }
 
-    :where(.pl-c-tabs__tab)[aria-selected="true"] {
-      color: Highlight;
-      outline: 2px solid Highlight;
-      outline-offset: -2px;
+    /* Reserve the outline for focus. Shadows disappear in forced colors. */
+    .pl-c-tabs__tab[aria-selected="true"] {
+      position: relative;
+    }
+
+    .pl-c-tabs__tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: var(--pl-space-2);
+      inset-block-end: var(--pl-space-1);
+      border-block-end: var(--pl-c-tabs-indicator) solid currentColor;
+      pointer-events: none;
     }
 
     :where(.pl-c-tabs__tab):focus-visible {

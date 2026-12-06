@@ -30,7 +30,7 @@
  *     Tooltip text
  *   </div>
  *
- * Each instance needs a unique anchor name  -  set --pl-c-tooltip-anchor.
+ * Wrapper anchors are local. Set unique names for legacy anchor implementations.
  */
 @layer porchlight.components {
   @scope (.pl-c-tooltip) {
@@ -45,9 +45,11 @@
 
       display: inline-flex;
       position: relative;
+      anchor-scope: var(--pl-c-tooltip-anchor);
     }
 
     .pl-c-tooltip__trigger {
+      position: relative;
       anchor-name: var(--pl-c-tooltip-anchor);
       display: inline-flex;
     }
@@ -98,24 +100,42 @@
       }
     }
 
-    /* Show on trigger hover or keyboard focus within the trigger wrapper, when hovered directly (WCAG 1.4.13), or when popover is open */
-    :scope:has(.pl-c-tooltip__trigger:hover) .pl-c-tooltip__body,
-    :scope:has(.pl-c-tooltip__trigger:focus-visible) .pl-c-tooltip__body,
-    :scope:has(.pl-c-tooltip__trigger :focus-visible) .pl-c-tooltip__body,
-    :scope:has(.pl-c-tooltip__body:hover) .pl-c-tooltip__body,
-    .pl-c-tooltip__body:popover-open {
-      opacity: 1;
-      display: block;
-      pointer-events: auto;
+    /* Bridge the gap on either side of a hovered trigger, including when
+       placement flips. Keep the trigger itself clear for clicks. */
+    :scope:hover .pl-c-tooltip__trigger::before,
+    :scope:hover .pl-c-tooltip__trigger::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      block-size: var(--pl-space-2);
     }
 
-    /* Enter animation. */
-    @starting-style {
-      :scope:has(.pl-c-tooltip__trigger:hover) .pl-c-tooltip__body,
-      :scope:has(.pl-c-tooltip__trigger:focus-visible) .pl-c-tooltip__body,
-      :scope:has(.pl-c-tooltip__trigger :focus-visible) .pl-c-tooltip__body,
+    :scope:hover .pl-c-tooltip__trigger::before {
+      inset-block-end: 100%;
+    }
+
+    :scope:hover .pl-c-tooltip__trigger::after {
+      inset-block-start: 100%;
+    }
+
+    @supports (position-anchor: --x) {
+      /* Applications can set hidden to dismiss a hint without moving focus. */
+      :scope:is(
+          :hover,
+          :has(
+            .pl-c-tooltip__trigger:focus-visible,
+            .pl-c-tooltip__trigger :focus-visible
+          )
+        )
+        .pl-c-tooltip__body:not([hidden], [popover]),
       .pl-c-tooltip__body:popover-open {
-        opacity: 0;
+        opacity: 1;
+        display: block;
+        pointer-events: auto;
+
+        @starting-style {
+          opacity: 0;
+        }
       }
     }
   }
@@ -157,6 +177,7 @@
   }
 
   :where(.pl-c-tooltip__body:popover-open) {
+    pointer-events: auto;
     opacity: 1;
     display: block;
   }

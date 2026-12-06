@@ -79,7 +79,8 @@
       --pl-c-toast-gap: var(--pl-space-3);
       --pl-c-toast-shadow: var(--pl-shadow-2);
 
-      display: grid;
+      display: none;
+      overflow-wrap: anywhere;
       grid-template-columns: auto 1fr auto;
       gap: var(--pl-c-toast-gap);
       align-items: start;
@@ -99,14 +100,21 @@
       transform: translateX(var(--pl-c-toast-translate));
       transition:
         opacity var(--pl-duration-enter) var(--pl-ease-decelerate),
-        transform var(--pl-duration-enter) var(--pl-ease-decelerate);
+        transform var(--pl-duration-enter) var(--pl-ease-decelerate),
+        display var(--pl-duration-enter) allow-discrete;
 
       /* Use @starting-style so the initial render animates from hidden. */
       interpolate-size: allow-keywords;
     }
 
+    :scope:not([data-visible]) {
+      pointer-events: none;
+      interactivity: inert;
+    }
+
     /* Settled state (after enter). */
     :scope[data-visible] {
+      display: grid;
       opacity: 1;
       transform: translateX(0);
     }
@@ -182,17 +190,22 @@
     .pl-c-toast__close::after {
       content: "";
       position: absolute;
-      inset-block-start: 50%;
-      inset-inline-start: 50%;
+      inset: 0;
+      margin: auto;
       inline-size: 0.75rem;
       block-size: 0.0938rem;
-      border-radius: var(--pl-radius-pill);
       background: currentColor;
-      transform: translate(-50%, -50%) rotate(45deg);
+      border-radius: var(--pl-radius-pill);
+      transform: rotate(45deg);
+
+      @media (forced-colors: active) {
+        background: ButtonText;
+        forced-color-adjust: none;
+      }
     }
 
     .pl-c-toast__close::after {
-      transform: translate(-50%, -50%) rotate(-45deg);
+      transform: rotate(-45deg);
     }
 
     .pl-c-toast__close:hover {

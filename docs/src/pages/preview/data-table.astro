@@ -15,19 +15,18 @@ const toneFor = (s: string) =>
 <BaseLayout title="Data table · Porchlight">
   <h1>Data table</h1>
   <p>
-    Enterprise data table with sortable headers, row selection checkboxes,
-    expandable detail rows, sticky first column, density modes, and loading
-    state. All features are additive CSS on the existing component.
+    Sort accounts, select rows, or expand a record. The first column stays
+    visible as you scroll. The example handles sorting and selection locally.
   </p>
 
   <h2>Full-featured table</h2>
   <div class="pl-c-toolbar table-selection-toolbar" role="region" aria-label="Selected account actions">
     <div class="pl-c-toolbar__group">
       <strong aria-live="polite">1 account selected</strong>
-      <button class="pl-c-button" data-variant="ghost" type="button">Clear selection</button>
+      <button class="pl-c-button" data-variant="ghost" type="button" data-clear-selection aria-label="Clear selection">Clear</button>
     </div>
     <div class="pl-c-toolbar__group">
-      <button class="pl-c-button" data-variant="secondary" type="button">Export selected</button>
+      <button class="pl-c-button" data-variant="secondary" type="button" aria-label="Export selected">Export</button>
       <button class="pl-c-button" data-variant="primary" type="button">Assign owner</button>
     </div>
   </div>
@@ -38,19 +37,19 @@ const toneFor = (s: string) =>
           <th class="pl-c-table__check">
             <input type="checkbox" aria-label="Select all" />
           </th>
-          <th class="pl-c-table__sticky-col" data-sort="asc">
-            Account <span class="pl-c-table__sort-icon"></span>
+          <th class="pl-c-table__sticky-col" data-sort="asc" aria-sort="ascending">
+            <button type="button">Account<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button>
           </th>
-          <th data-sort="desc">
-            Created <span class="pl-c-table__sort-icon"></span>
+          <th data-sort>
+            <button type="button">Created<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button>
           </th>
           <th>Plan</th>
           <th>Status</th>
           <th data-align="end" data-sort>
-            Seats <span class="pl-c-table__sort-icon"></span>
+            <button type="button">Seats<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button>
           </th>
           <th data-align="end" data-sort>
-            MRR <span class="pl-c-table__sort-icon"></span>
+            <button type="button">MRR<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button>
           </th>
           <th data-align="center"></th>
         </tr>
@@ -69,7 +68,7 @@ const toneFor = (s: string) =>
                 <span class="pl-c-badge" data-tone={toneFor(r.status)}>{r.status}</span>
               </td>
               <td data-align="end">{r.seats}</td>
-              <td data-align="end">{r.mrr}</td>
+              <td data-align="end" data-sort-value={r.mrr.replace(/[^0-9]/g, '')}>{r.mrr}</td>
               <td data-align="center">
                 <button
                   class="pl-c-table__expand"
@@ -157,12 +156,12 @@ const toneFor = (s: string) =>
     <table class="pl-c-table table-demo-narrow">
       <thead>
         <tr>
-          <th class="pl-c-table__sticky-col" data-sort="asc">
-            Name <span class="pl-c-table__sort-icon"></span>
+          <th class="pl-c-table__sticky-col" data-sort>
+            <button type="button">Name<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button>
           </th>
           <th>Plan</th>
-          <th data-align="end" data-sort="desc">
-            Seats <span class="pl-c-table__sort-icon"></span>
+          <th data-align="end" data-sort="desc" aria-sort="descending">
+            <button type="button">Seats<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button>
           </th>
         </tr>
       </thead>
@@ -238,6 +237,11 @@ const toneFor = (s: string) =>
 </BaseLayout>
 
 <script>
+  import { wireTable } from '../../scripts/preview-table';
+  document.querySelectorAll<HTMLTableElement>('table.pl-c-table:has(th[data-sort])').forEach((table, index) => {
+    wireTable(table, index === 0 ? document.querySelector<HTMLElement>('.table-selection-toolbar') : null);
+  });
+
   // Docs-only: expand/collapse detail rows.
   document.querySelectorAll('[data-expand]').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -40,13 +40,21 @@ overflows). Omit it only when the table can never overflow horizontally.
 ### Sortable headers
 
 ```html
-<th data-sort="asc">Name <span class="pl-c-table__sort-icon"></span></th>
-<th data-sort="desc">Created <span class="pl-c-table__sort-icon"></span></th>
+<th data-sort="asc" aria-sort="ascending">
+  <button type="button">
+    Name<span class="pl-c-table__sort-icon" aria-hidden="true"></span>
+  </button>
+</th>
+<th data-sort>
+  <button type="button">
+    Created<span class="pl-c-table__sort-icon" aria-hidden="true"></span>
+  </button>
+</th>
 <th>Tags</th>
 <!-- no data-sort = unsortable -->
 ```
 
-Toggle `data-sort` between `"asc"` and `"desc"` via JS. CSS renders the arrow.
+Use native buttons so Enter and Space activate sorting. When the order changes, set `data-sort` to `asc` or `desc` and `aria-sort` to `ascending` or `descending` on the active header. Remove `aria-sort` and leave an empty `data-sort` on other sortable headers. Keep expanded details with their parent records.
 
 ### Row selection (checkbox column)
 
@@ -339,7 +347,7 @@ built-in `.pl-u-truncate` utility class:
 | `tbody tr[aria-selected="true"]` | Selected row (accent wash).                       |
 | `th[data-sort]`                  | Sortable header (cursor + hover).                 |
 | `th[data-sort="asc"\|"desc"]`    | Shows up/down arrow via `.pl-c-table__sort-icon`. |
-| `.pl-c-table__sort-icon`         | Pure-CSS triangle arrow inside sortable `<th>`.   |
+| `.pl-c-table__sort-icon`         | CSS direction indicator inside sortable `<th>`.   |
 | `.pl-c-table__check`             | Narrow centered cell for checkboxes.              |
 | `.pl-c-table__detail`            | Expandable detail row (collapsed by default).     |
 | `.pl-c-table__detail[open]`      | Expanded detail row.                              |

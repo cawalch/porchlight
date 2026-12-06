@@ -130,6 +130,7 @@
     :is(.pl-c-combobox__popup, .pl-c-combobox__listbox) {
       position: absolute;
       z-index: var(--pl-z-overlay);
+      margin: 0;
       inset-block-start: calc(100% + var(--pl-c-combobox-popup-offset));
       inset-inline: 0;
       min-inline-size: min(100%, var(--pl-c-combobox-min-inline));
@@ -148,32 +149,33 @@
       display: none;
     }
 
+    /* Inline lists use the wrapper as their containing block. Applying an
+       anchor area there can place the suggestions over the input itself. */
     @supports (position-anchor: --x) {
-      .pl-c-combobox__listbox,
-      .pl-c-combobox__popup {
+      :is(.pl-c-combobox__listbox, .pl-c-combobox__popup)[popover] {
         inset: auto;
-        position: absolute;
+        position: fixed;
         position-anchor: var(--pl-c-combobox-anchor);
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks:
+          flip-block,
+          flip-inline,
+          flip-block flip-inline;
         inline-size: anchor-size(self-inline);
-        margin-block-start: var(--pl-space-1);
-      }
-
-      /* Only top-layer popovers use viewport coordinates. Inline popups stay
-         absolute so transforms, filters, and containment do not trap them. */
-      .pl-c-combobox__listbox[popover],
-      .pl-c-combobox__popup[popover] {
-        position: fixed;
+        min-inline-size: 0;
+        margin: var(--pl-c-combobox-popup-offset) 0 0;
       }
     }
 
     .pl-c-combobox__list {
       display: grid;
       gap: var(--pl-c-combobox-option-gap);
+      list-style: none;
+    }
+
+    .pl-c-combobox__list:not(.pl-c-combobox__popup, .pl-c-combobox__listbox) {
       margin: 0;
       padding: 0;
-      list-style: none;
     }
 
     .pl-c-combobox__option {
@@ -201,7 +203,7 @@
       background: var(--pl-menu-row-hover-bg);
     }
 
-    .pl-c-combobox__option:focus-visible {
+    .pl-c-combobox__option:is(:focus-visible, [data-active]) {
       outline: var(--pl-focus-size) solid var(--pl-focus-color);
       outline-offset: calc(var(--pl-focus-offset) * -1);
     }
@@ -391,7 +393,7 @@
       background: Canvas;
     }
 
-    :where(.pl-c-combobox__option:focus-visible) {
+    .pl-c-combobox__option:is(:focus-visible, [data-active]) {
       outline-color: Highlight;
     }
 

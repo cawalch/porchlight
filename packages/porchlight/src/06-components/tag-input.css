@@ -22,6 +22,7 @@
       --pl-c-tag-input-min-h: calc(var(--pl-control-block-size) - 2px);
 
       display: flex;
+      min-inline-size: 0;
       flex-wrap: wrap;
       align-items: center;
       gap: var(--pl-c-tag-input-gap);
@@ -47,9 +48,18 @@
         );
     }
 
+    /* Long addresses and identifiers must leave room for the remove button. */
+    :scope .pl-c-chip {
+      max-inline-size: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      border-radius: min(var(--pl-radius-pill), 1rem);
+    }
+
     .pl-c-tag-input__field {
       flex: 1;
-      min-inline-size: 6rem;
+      min-inline-size: min(6rem, 100%);
+      max-inline-size: 100%;
       padding: 0;
       border: 0;
       background: transparent;
@@ -67,12 +77,17 @@
     @supports (field-sizing: content) {
       .pl-c-tag-input__field {
         field-sizing: content;
-        min-inline-size: 4rem;
+        min-inline-size: min(4rem, 100%);
       }
     }
   }
 
   @media (forced-colors: active) {
+    .pl-c-tag-input:focus-within {
+      outline: var(--pl-focus-size) solid Highlight;
+      outline-offset: var(--pl-focus-offset);
+    }
+
     :where(.pl-c-tag-input) {
       border-color: ButtonBorder;
       background: Canvas;

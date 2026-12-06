@@ -292,8 +292,8 @@
      * Sortable headers
      * ---------------------------------------------------------------
      * Add [data-sort="asc"|"desc"] to a <th> to show a direction arrow.
-     * Unsortable <th> (no data-sort) shows nothing. The arrow is a
-     * pure-CSS triangle via border.
+     * Native buttons expose sorting to keyboard users. Keep aria-sort on
+     * the currently sorted column header.
      */
     .pl-c-table th[data-sort] {
       cursor: pointer;
@@ -302,6 +302,26 @@
       &:hover {
         color: var(--pl-color-text);
       }
+    }
+
+    .pl-c-table th[data-sort] > button:has(.pl-c-table__sort-icon) {
+      min-block-size: 1.5rem;
+      margin-inline: calc(-1 * var(--pl-space-1));
+      padding: 0 var(--pl-space-1);
+      scroll-margin-inline: var(--pl-space-3);
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+      cursor: pointer;
+    }
+
+    .pl-c-table
+      th[data-sort]
+      > button:has(.pl-c-table__sort-icon):focus-visible {
+      outline: var(--pl-focus-size) solid var(--pl-focus-color);
+      outline-offset: calc(-1 * var(--pl-focus-size));
     }
 
     /* Sort indicator: replaced the CSS border-triangle technique with a
