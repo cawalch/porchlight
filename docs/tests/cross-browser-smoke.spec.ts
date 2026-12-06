@@ -334,3 +334,22 @@ test("record values share a column and stack in narrow panels", async ({
   expect(value!.y).toBeGreaterThanOrEqual(label!.y + label!.height);
   expect(value!.x).toBeCloseTo(label!.x, 0);
 });
+
+test("compact desktop navigation keeps names and separates actions from content", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./preview/app-desktop/?palette=forge&theme=dark");
+  const link = page
+    .locator(".pl-c-nav__item")
+    .filter({ hasText: "Services" })
+    .first();
+  await link.evaluate((el) => el.removeAttribute("title"));
+  await expect(link).toHaveAccessibleName("Services");
+  const bar = page.locator(".pl-l-app-shell__topbar").first();
+  const actions = await bar
+    .getByRole("button", { name: "Declare incident" })
+    .boundingBox();
+  const bounds = await bar.boundingBox();
+  expect(actions!.y + actions!.height).toBeLessThan(bounds!.y + bounds!.height);
+});

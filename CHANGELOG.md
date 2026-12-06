@@ -5,13 +5,21 @@ All notable changes to Porchlight are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [0.21.0] - 2026-12-06
+
+### Added and changed
 
 - Add attached tabs, align description values across rows, and keep tab scroll controls beside the list. Forge uses quieter navigation and table selection.
 - Add the optional Forge palette with neutral surfaces, indigo actions and light and dark modes.
 - Keep text-only sidebar destinations reachable on small screens and let segmented controls wrap.
 - Add inset cards and compact metric groups. Improve table keyboard feedback, cell wrapping and expanded details during horizontal scrolling.
 - Simplify enterprise previews, overlays and default card elevation. Treasury bulk actions now follow visible selections.
+- Wrap long audit identifiers and timeline headers in narrow panels. Reduce repeated borders in nested replies and preserve accessible labels in collapsed navigation.
+- Use distinct navigation icons in the incident examples and quieter Forge selection states in trees and column browsers.
+
+### Upgrading
+
+Forge is optional. Set `data-pl-palette="forge"` on the document root and keep your existing color mode and density settings. The default palette is unchanged. Check custom overrides for card shadows, nested comment spacing and narrow toolbars.
 
 ## [0.20.1] - 2026-11-25
 

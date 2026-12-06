@@ -22,12 +22,12 @@ Porchlight is engineered for modular efficiency. Instead of shipping a monolithi
 | Bundle                                | Raw      | Gzip    | Brotli  | Contents / Purpose                                                  |
 | :------------------------------------ | :------- | :------ | :------ | :------------------------------------------------------------------ |
 | `core.min.css`                        | 19.6 KB  | 4.2 KB  | 3.5 KB  | Layers, reset, design tokens, themes, base styles                   |
-| `layout.min.css`                      | 5.7 KB   | 1.5 KB  | 1.3 KB  | Primitives: stack, cluster, grid, sidebar, center                   |
+| `layout.min.css`                      | 5.9 KB   | 1.5 KB  | 1.3 KB  | Primitives: stack, cluster, grid, sidebar, center                   |
 | `utilities.min.css`                   | 3.0 KB   | 950 B   | 809 B   | Accessibility, typography, tabular nums, flow                       |
 | `enhancements.min.css`                | 10.0 KB  | 2.0 KB  | 1.8 KB  | Opt-in Progressive Enhancements (@supports)                         |
 | `experimental.min.css`                | 2.4 KB   | 689 B   | 574 B   | Bleeding-edge Chrome 133+ scroll-state queries                      |
-| `compat.min.css`                      | 267.6 KB | 37.7 KB | 29.8 KB | Complete framework without experimental enhancement syntax          |
-| `porchlight.min.css` / `full.min.css` | 277.5 KB | 38.9 KB | 30.6 KB | Full framework (all 68 components, layout, utilities, enhancements) |
+| `compat.min.css`                      | 269.0 KB | 37.8 KB | 29.9 KB | Complete framework without experimental enhancement syntax          |
+| `porchlight.min.css` / `full.min.css` | 278.9 KB | 39.0 KB | 30.7 KB | Full framework (all 68 components, layout, utilities, enhancements) |
 
 ### "Core + N Components" Real-World Recipes
 
@@ -36,9 +36,9 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | Recipe / Use Case             | Modules & Components Included                                              | Raw     | Gzip       | Brotli     | vs 14 KB Monolith |
 | :---------------------------- | :------------------------------------------------------------------------- | :------ | :--------- | :--------- | :---------------- |
 | **Minimal Controls**          | `core` + `button` + `field`                                                | 31.9 KB | **6.4 KB** | **5.4 KB** | **-55% smaller**  |
-| **SaaS CRUD / Form Admin**    | `core` + `layout` + `button` + `field` + `card` + `badge` + `alert`        | 45.9 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
-| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 46.4 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
-| **Docs & Marketing Content**  | `core` + `layout` + `card` + `tabs` + `accordion` + `alert` + `code-block` | 43.8 KB | **8.5 KB** | **7.4 KB** | **-40% smaller**  |
+| **SaaS CRUD / Form Admin**    | `core` + `layout` + `button` + `field` + `card` + `badge` + `alert`        | 46.2 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
+| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 46.7 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
+| **Docs & Marketing Content**  | `core` + `layout` + `card` + `tabs` + `accordion` + `alert` + `code-block` | 44.1 KB | **8.5 KB** | **7.4 KB** | **-39% smaller**  |
 
 ```css
 /* Example: SaaS CRUD / Form Admin stylesheet (only ~6.8 KB gzip!) */
@@ -61,7 +61,7 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [action-bar](#action-bar)             | `.pl-c-action-bar`      | 3.9 KB   | 1.1 KB | 947 B  | None         | A floating batch action bar for tables, card grids, and mass-selection workflows. Surfaces actions (Export, Tag, Move, Delete) and selection counts without occupying permanent screen real estate.                                                                                                                                                                                                                                      |
 | [ai](#ai)                             | `.pl-c-composer`        | 5.0 KB   | 1.3 KB | 1.1 KB | None         | Primitives for embedded AI workflows: .pl-c-composer prompt input, context chips, model/action bar .pl-c-reasoning collapsible plan/tool trace with approve and undo .pl-c-citation inline source reference with an optional preview popover                                                                                                                                                                                             |
 | [alert](#alert)                       | `.pl-c-alert`           | 1.7 KB   | 638 B  | 526 B  | None         | An inline notification - contextual feedback within the page flow (not an overlay like toast). Four tones via [data-tone]: info (default), success, warning, danger. Each consumes the semantic -bg/-text pairs for WCAG-AA.                                                                                                                                                                                                             |
-| [audit-stream](#audit-stream)         | `.pl-c-audit-stream`    | 2.8 KB   | 825 B  | 698 B  | None         | An enterprise audit trail and security activity stream. Provides scannable, high-density rows with actor avatars, millisecond-precision timestamps, semantic action badges, and target entity references.                                                                                                                                                                                                                                |
+| [audit-stream](#audit-stream)         | `.pl-c-audit-stream`    | 3.0 KB   | 856 B  | 724 B  | None         | An enterprise audit trail and security activity stream. Provides scannable, high-density rows with actor avatars, millisecond-precision timestamps, semantic action badges, and target entity references.                                                                                                                                                                                                                                |
 | [avatar](#avatar)                     | `.pl-c-avatar`          | 2.1 KB   | 616 B  | 501 B  | None         | A user identity chip - initials in a colored circle, or an image. Used in headers, lists, comments, and mentions. Three sizes via [data-size]: "sm" (1.5rem), default (2.5rem), "lg" (3rem).                                                                                                                                                                                                                                             |
 | [badge](#badge)                       | `.pl-c-badge`           | 1.4 KB   | 543 B  | 446 B  | None         | A compact label for statuses, counts, and tags. Inline-flex pill; tones via [data-tone]. Tones consume the semantic -bg/-text pairs (success/warning/ danger) that were already made WCAG-AA, plus an accent and a neutral default.                                                                                                                                                                                                      |
 | [banner](#banner)                     | `.pl-c-banner`          | 2.9 KB   | 909 B  | 746 B  | None         | A full-width, top-level system announcement or incident bar - used for system degradations, scheduled maintenance, trial expirations, and global notices. Distinct from .pl-c-alert (an inline box with border-radius) and .pl-c-toast (a floating transient bubble).                                                                                                                                                                    |
@@ -93,8 +93,8 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [inline-loading](#inline-loading)     | `.pl-c-inline-loading`  | 1.0 KB   | 470 B  | 400 B  | None         | Local, indeterminate progress for actions and compact application regions.                                                                                                                                                                                                                                                                                                                                                               |
 | [kbd](#kbd)                           | `.pl-c-kbd`             | 1.2 KB   | 558 B  | 457 B  | None         | Realistic 3D tactile mechanical keycaps for hotkeys, shortcuts, and command menus. Designed with subtle physical bevels, monospaced centering, and active press translation.                                                                                                                                                                                                                                                             |
 | [kpi-card](#kpi-card)                 | `.pl-c-kpi-card`        | 2.7 KB   | 858 B  | 710 B  | None         | A metric with optional units, comparison badges, and a sparkline.                                                                                                                                                                                                                                                                                                                                                                        |
-| [miller-columns](#miller-columns)     | `.pl-c-miller-columns`  | 5.3 KB   | 1.3 KB | 1.1 KB | None         | A CSS-only cascading column explorer for nested hierarchies (IAM roles, folder structures, taxonomies). Columns scroll inline with support for scroll snapping and fluid width control.                                                                                                                                                                                                                                                  |
-| [nav](#nav)                           | `.pl-c-nav`             | 8.4 KB   | 1.6 KB | 1.4 KB | None         | A vertical navigation list for sidebars. Icon + label items with active state via aria-current="page". Collapsible sub-sections via native <details> for zero-JS expand/collapse. Designed to compose with .pl-l-app-shell__sidebar.                                                                                                                                                                                                     |
+| [miller-columns](#miller-columns)     | `.pl-c-miller-columns`  | 5.5 KB   | 1.3 KB | 1.1 KB | None         | A CSS-only cascading column explorer for nested hierarchies (IAM roles, folder structures, taxonomies). Columns scroll inline with support for scroll snapping and fluid width control.                                                                                                                                                                                                                                                  |
+| [nav](#nav)                           | `.pl-c-nav`             | 8.8 KB   | 1.7 KB | 1.5 KB | None         | A vertical navigation list for sidebars. Icon + label items with active state via aria-current="page". Collapsible sub-sections via native <details> for zero-JS expand/collapse. Designed to compose with .pl-l-app-shell__sidebar.                                                                                                                                                                                                     |
 | [page-header](#page-header)           | `.pl-c-page-header`     | 1.1 KB   | 473 B  | 378 B  | None         | A title + actions row for the top of a page or panel section inside a container. Unlike .pl-c-toolbar (which is a shell-level bar designed to sit flush against an edge with padding, border, and a surface background), .pl-c-page-header is intentionally bare: no background, no border, no padding.                                                                                                                                  |
 | [pagination](#pagination)             | `.pl-c-pagination`      | 1.9 KB   | 640 B  | 519 B  | None         | Navigation control for paginated data - the bar below a table or list. Previous / Next buttons flank a row of page number buttons. A compact [data-size="sm"] variant shrinks the controls for embedded use (inside a toolbar or table footer).                                                                                                                                                                                          |
 | [panel-deck](#panel-deck)             | `.pl-c-panel-deck`      | 5.2 KB   | 1.1 KB | 926 B  | None         | Native, fixed-content panels. The complete tabs mode is the enhancement gate: older marker implementations must keep the readable stacked fallback.                                                                                                                                                                                                                                                                                      |
@@ -117,12 +117,12 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [tabs](#tabs)                         | `.pl-c-tabs`            | 5.0 KB   | 1.4 KB | 1.1 KB | None         | A tabbed region: a [role="tablist"] of [role="tab"] controls that switch between [role="tabpanel"]s. The canonical master-detail / settings / dashboard-sectioning primitive. Wraps real <button> tabs.                                                                                                                                                                                                                                  |
 | [tag-input](#tag-input)               | `.pl-c-tag-input`       | 1.3 KB   | 563 B  | 465 B  | None         | A text input that accepts multiple values as removable chips. The CSS handles the layout (wrapping chips + inline input); JS handles tokenization (enter/comma to add, backspace to remove).                                                                                                                                                                                                                                             |
 | [textarea-auto](#textarea-auto)       | `.pl-c-textarea-auto`   | 1.5 KB   | 597 B  | 459 B  | None         | A textarea that grows to fit its content automatically using field-sizing: content (Chrome 123+). No JavaScript auto-resize needed.                                                                                                                                                                                                                                                                                                      |
-| [thread](#thread)                     | `.pl-c-thread`          | 3.4 KB   | 984 B  | 809 B  | None         | Threaded collaboration for records, incidents, approvals, and AI reasoning. Native lists and articles carry the semantics; the application owns replies, edits, mentions, reactions, and resolved state.                                                                                                                                                                                                                                 |
-| [timeline](#timeline)                 | `.pl-c-timeline`        | 2.3 KB   | 801 B  | 646 B  | None         | A vertical activity feed with markers, connector lines, and per-item content. Each item has a dot/marker on a vertical line, with the content to the side.                                                                                                                                                                                                                                                                               |
+| [thread](#thread)                     | `.pl-c-thread`          | 3.5 KB   | 1013 B | 837 B  | None         | Threaded collaboration for records, incidents, approvals, and AI reasoning. Native lists and articles carry the semantics; the application owns replies, edits, mentions, reactions, and resolved state.                                                                                                                                                                                                                                 |
+| [timeline](#timeline)                 | `.pl-c-timeline`        | 2.4 KB   | 820 B  | 675 B  | None         | A vertical activity feed with markers, connector lines, and per-item content. Each item has a dot/marker on a vertical line, with the content to the side.                                                                                                                                                                                                                                                                               |
 | [toast](#toast)                       | `.pl-c-toast`           | 3.6 KB   | 1.1 KB | 974 B  | None         | A transient notification that slides in from a screen edge. Unlike alerts (inline), toasts are overlay-level and auto-dismiss (via JS timer; the CSS handles the visual entrance/exit).                                                                                                                                                                                                                                                  |
 | [toolbar](#toolbar)                   | `.pl-c-toolbar`         | 2.2 KB   | 702 B  | 592 B  | None         | A horizontal bar grouping actions above a data region - the SaaS "action bar" on top of tables, lists, and canvases. Pairs a leading cluster (search, filters, bulk actions) with a trailing cluster (primary actions, overflow menu). On narrow containers the two halves wrap independently.                                                                                                                                           |
 | [tooltip](#tooltip)                   | `.pl-c-tooltip`         | 3.4 KB   | 824 B  | 685 B  | None         | A hover/focus tooltip anchored to its trigger using CSS Anchor Positioning. Zero JavaScript for positioning. Auto-flips when near viewport edges via position-try-fallbacks.                                                                                                                                                                                                                                                             |
-| [tree](#tree)                         | `.pl-c-tree`            | 6.3 KB   | 1.5 KB | 1.3 KB | None         | A CSS-only tree view for app navigation, object explorers, process folders, rule libraries, and other nested SaaS/BPM structures.                                                                                                                                                                                                                                                                                                        |
+| [tree](#tree)                         | `.pl-c-tree`            | 6.5 KB   | 1.5 KB | 1.3 KB | None         | A CSS-only tree view for app navigation, object explorers, process folders, rule libraries, and other nested SaaS/BPM structures.                                                                                                                                                                                                                                                                                                        |
 | [undo](#undo)                         | `.pl-c-undo`            | 1.8 KB   | 709 B  | 594 B  | None         | Reversible action feedback for destructive changes, bulk edits, and AI applies. Use inline after the affected region, or floating at the bottom of the viewport when the action has no natural anchor.                                                                                                                                                                                                                                   |
 | [workflow-board](#workflow-board)     | `.pl-c-workflow-board`  | 7.8 KB   | 1.7 KB | 1.5 KB | None         | A CSS-only board shell for BPM/SaaS work queues: lanes, cards, swimlanes, WIP/count metadata, and visual state hooks for app-owned drag/drop.                                                                                                                                                                                                                                                                                            |
 
@@ -201,7 +201,7 @@ An enterprise audit trail and security activity stream. Provides scannable, high
 - **Minified Import**: `@cawalch/porchlight/components/audit-stream.min.css`
 - **Dist File**: `dist/components/audit-stream.css`
 - **Minified Dist File**: `dist/components/audit-stream.min.css`
-- **Sizes**: 2.8 KB minified, 825 B gzip, 698 B brotli
+- **Sizes**: 3.0 KB minified, 856 B gzip, 724 B brotli
 - **Dependencies**: None
 
 ```css
@@ -713,7 +713,7 @@ A CSS-only cascading column explorer for nested hierarchies (IAM roles, folder s
 - **Minified Import**: `@cawalch/porchlight/components/miller-columns.min.css`
 - **Dist File**: `dist/components/miller-columns.css`
 - **Minified Dist File**: `dist/components/miller-columns.min.css`
-- **Sizes**: 5.3 KB minified, 1.3 KB gzip, 1.1 KB brotli
+- **Sizes**: 5.5 KB minified, 1.3 KB gzip, 1.1 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -729,7 +729,7 @@ A vertical navigation list for sidebars. Icon + label items with active state vi
 - **Minified Import**: `@cawalch/porchlight/components/nav.min.css`
 - **Dist File**: `dist/components/nav.css`
 - **Minified Dist File**: `dist/components/nav.min.css`
-- **Sizes**: 8.4 KB minified, 1.6 KB gzip, 1.4 KB brotli
+- **Sizes**: 8.8 KB minified, 1.7 KB gzip, 1.5 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -1097,7 +1097,7 @@ Threaded collaboration for records, incidents, approvals, and AI reasoning. Nati
 - **Minified Import**: `@cawalch/porchlight/components/thread.min.css`
 - **Dist File**: `dist/components/thread.css`
 - **Minified Dist File**: `dist/components/thread.min.css`
-- **Sizes**: 3.4 KB minified, 984 B gzip, 809 B brotli
+- **Sizes**: 3.5 KB minified, 1013 B gzip, 837 B brotli
 - **Dependencies**: None
 
 ```css
@@ -1113,7 +1113,7 @@ A vertical activity feed with markers, connector lines, and per-item content. Ea
 - **Minified Import**: `@cawalch/porchlight/components/timeline.min.css`
 - **Dist File**: `dist/components/timeline.css`
 - **Minified Dist File**: `dist/components/timeline.min.css`
-- **Sizes**: 2.3 KB minified, 801 B gzip, 646 B brotli
+- **Sizes**: 2.4 KB minified, 820 B gzip, 675 B brotli
 - **Dependencies**: None
 
 ```css
@@ -1177,7 +1177,7 @@ A CSS-only tree view for app navigation, object explorers, process folders, rule
 - **Minified Import**: `@cawalch/porchlight/components/tree.min.css`
 - **Dist File**: `dist/components/tree.css`
 - **Minified Dist File**: `dist/components/tree.min.css`
-- **Sizes**: 6.3 KB minified, 1.5 KB gzip, 1.3 KB brotli
+- **Sizes**: 6.5 KB minified, 1.5 KB gzip, 1.3 KB brotli
 - **Dependencies**: None
 
 ```css

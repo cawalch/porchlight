@@ -264,8 +264,20 @@
     min-block-size: 0;
   }
 
+  :where(.pl-l-desktop-shell .pl-l-app-shell__topbar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pl-space-2);
+    padding: var(--pl-space-2) var(--pl-space-3);
+    background: var(--pl-color-surface);
+    border-block-end: 1px solid var(--pl-color-border);
+  }
+
   :where(.pl-l-desktop-shell__titlebar) {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--pl-space-2);
     min-block-size: var(--pl-desktop-titlebar-size, 2.5rem);

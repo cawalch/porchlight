@@ -1,8 +1,8 @@
 ---
+import IncidentNav from '../../components/IncidentNav.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewToolbar from '../../components/PreviewToolbar.astro';
 
-const nav = ['Overview', 'Incidents', 'Services', 'On-call', 'Audit log'];
 const rows = [
   { id: 'INC-4821', service: 'checkout-api', state: 'Investigating', tone: 'danger', owner: 'JD' },
   { id: 'INC-4818', service: 'billing-worker', state: 'Monitoring', tone: 'warning', owner: 'SC' },
@@ -16,11 +16,6 @@ const rows = [
 
   <div class="pl-l-desktop-shell" style="--pl-desktop-titlebar-size: 2.75rem;">
     <header class="pl-l-desktop-shell__titlebar" data-pl-traffic-lights>
-      <span class="pl-l-cluster" aria-hidden="true" style="--pl-l-cluster-gap: var(--pl-space-1);">
-        <span class="pl-c-swatch" style="--pl-c-swatch-size: 0.75rem; --pl-c-swatch-color: var(--pl-color-danger);"></span>
-        <span class="pl-c-swatch" style="--pl-c-swatch-size: 0.75rem; --pl-c-swatch-color: var(--pl-color-warning);"></span>
-        <span class="pl-c-swatch" style="--pl-c-swatch-size: 0.75rem; --pl-c-swatch-color: var(--pl-color-success);"></span>
-      </span>
       <span class="pl-u-muted-sm">Acme Ops</span>
       <span class="pl-l-cluster" style="margin-inline-start: auto; --pl-l-cluster-gap: var(--pl-space-2);">
         <button
@@ -61,16 +56,7 @@ const rows = [
       </header>
 
       <aside class="pl-l-app-shell__sidebar" data-sidebar="expanded">
-        <nav class="pl-c-nav" aria-label="Primary">
-          {nav.map((label, index) => (
-            <a class="pl-c-nav__item" href="#" aria-current={index === 1 ? 'page' : undefined}>
-              <svg class="pl-c-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-              </svg>
-              <span class="pl-c-nav__label">{label}</span>
-            </a>
-          ))}
-        </nav>
+        <IncidentNav />
       </aside>
 
       <main class="pl-l-app-shell__main">

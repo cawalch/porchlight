@@ -385,6 +385,8 @@
       rotate: 90deg;
     }
 
+    /* Keep label text in the accessibility tree when only icons are painted. */
+
     /* Icons-only variant (collapsed sidebar). Matches either explicit
        [data-variant="icons"], ancestor [data-sidebar="collapsed"], or
        container width < 5rem on the sidebar rail. */
@@ -393,15 +395,38 @@
         :scope:where([data-sidebar="collapsed"] *),
         :where(.pl-l-app-shell__sidebar[data-sidebar="collapsed"]) :scope
       )
+      :is(.pl-c-nav__label, .pl-c-nav__action-label) {
+      position: absolute;
+      inline-size: 0;
+      block-size: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    :is(
+        :scope[data-variant="icons"],
+        :scope:where([data-sidebar="collapsed"] *),
+        :where(.pl-l-app-shell__sidebar[data-sidebar="collapsed"]) :scope
+      )
       :is(
-        .pl-c-nav__label,
-        .pl-c-nav__action-label,
         .pl-c-nav__meta-body,
         .pl-c-nav__group-label,
         .pl-c-nav__chevron,
         .pl-c-nav__badge,
-        .pl-c-nav__section-trigger > :not(.pl-c-nav__icon, svg),
-        .pl-c-nav__item > :not(.pl-c-nav__icon, svg),
+        .pl-c-nav__section-trigger
+          > :not(
+            .pl-c-nav__icon,
+            svg,
+            .pl-c-nav__label,
+            .pl-c-nav__action-label
+          ),
+        .pl-c-nav__item
+          > :not(
+            .pl-c-nav__icon,
+            svg,
+            .pl-c-nav__label,
+            .pl-c-nav__action-label
+          ),
         .pl-c-nav__item--child
       ) {
       display: none;
@@ -436,16 +461,34 @@
     }
 
     @container pl-l-app-sidebar (inline-size < 5rem) {
+      :scope :is(.pl-c-nav__label, .pl-c-nav__action-label) {
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
       :scope
         :is(
-          .pl-c-nav__label,
-          .pl-c-nav__action-label,
           .pl-c-nav__meta-body,
           .pl-c-nav__group-label,
           .pl-c-nav__chevron,
           .pl-c-nav__badge,
-          .pl-c-nav__section-trigger > :not(.pl-c-nav__icon, svg),
-          .pl-c-nav__item > :not(.pl-c-nav__icon, svg),
+          .pl-c-nav__section-trigger
+            > :not(
+              .pl-c-nav__icon,
+              svg,
+              .pl-c-nav__label,
+              .pl-c-nav__action-label
+            ),
+          .pl-c-nav__item
+            > :not(
+              .pl-c-nav__icon,
+              svg,
+              .pl-c-nav__label,
+              .pl-c-nav__action-label
+            ),
           .pl-c-nav__item--child
         ) {
         display: none;

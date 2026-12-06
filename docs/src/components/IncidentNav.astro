@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { count?: number; settings?: boolean }
+const { count, settings } = Astro.props;
+const items = [
+  ['Overview', 'grid'],
+  ['Incidents', 'incident'],
+  ['Services', 'usage'],
+  ['On-call', 'accounts'],
+  ['Audit log', 'book'],
+  ['Settings', 'gear'],
+] as const;
+---
+<nav class="pl-c-nav" aria-label="Primary">
+  {items.filter(([label]) => settings || label !== 'Settings').map(([label, icon]) => (
+    <a class="pl-c-nav__item" href="#" title={label} aria-current={label === 'Incidents' ? 'page' : undefined}>
+      <span class="pl-c-nav__icon"><Icon name={icon} /></span>
+      <span class="pl-c-nav__label">{label}</span>
+      {label === 'Incidents' && count !== undefined && <span class="pl-c-badge pl-c-nav__badge">{count}</span>}
+    </a>
+  ))}
+</nav>

@@ -8,6 +8,8 @@ Use stable classes in server templates, HTMX fragments, and Alpine components.
 See the [integration guide](https://cawalch.github.io/porchlight/guides/integrations)
 for those workflows and optional CSS Modules customization.
 
+With the full stylesheet loaded, set `data-pl-palette="forge"` on `<html>` for neutral panels and indigo primary actions. Color mode and density remain independent.
+
 ## Install
 
 ```sh
