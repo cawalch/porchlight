@@ -34,9 +34,9 @@
 @layer porchlight.components {
   @scope (.pl-c-description) {
     :scope {
-      /* Term column width: auto by default so labels size to content.
+      /* Share the widest term across rows, with room for the value.
          Set to a fixed width (e.g. 12rem) for a uniform label gutter. */
-      --pl-c-description-term-w: auto;
+      --pl-c-description-term-w: fit-content(40%);
 
       /* Vertical gap between rows, horizontal gap between term + detail. */
       --pl-c-description-row-gap: var(--pl-space-3);
@@ -48,14 +48,16 @@
 
       container: pl-c-description / inline-size;
       display: grid;
-      gap: var(--pl-c-description-row-gap);
+      grid-template-columns: var(--pl-c-description-term-w) minmax(0, 1fr);
+      gap: var(--pl-c-description-row-gap) var(--pl-c-description-col-gap);
       margin: 0;
     }
 
-    /* Each row is itself a grid: term column + detail column. */
+    /* Subgrid aligns values while preserving semantic row wrappers. */
     .pl-c-description__row {
       display: grid;
-      grid-template-columns: var(--pl-c-description-term-w) minmax(0, 1fr);
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
       gap: var(--pl-c-description-col-gap);
       align-items: start;
     }
@@ -69,9 +71,7 @@
       font-weight: var(--pl-font-weight-semibold);
       line-height: var(--pl-leading-normal);
       text-align: end;
-      text-wrap: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow-wrap: anywhere;
     }
 
     /* Details: inherit text color so inline badges/links keep their own
@@ -82,6 +82,7 @@
       font-size: var(--pl-text-sm);
       line-height: var(--pl-leading-normal);
       text-wrap: pretty;
+      overflow-wrap: anywhere;
     }
 
     /* Allow the detail to truncate with .pl-u-truncate if needed.
@@ -90,6 +91,10 @@
     /* -----------------------------------------------------------------
      * Layout: stacked (term above detail, single column)
      * ----------------------------------------------------------------- */
+    :scope[data-layout="stacked"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     :scope[data-layout="stacked"] .pl-c-description__row {
       grid-template-columns: 1fr;
       gap: var(--pl-space-1);

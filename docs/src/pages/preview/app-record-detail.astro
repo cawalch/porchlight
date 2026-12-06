@@ -56,37 +56,34 @@ const base = import.meta.env.BASE_URL;
 
         <div class="pl-l-stack" style="--pl-l-stack-gap: var(--pl-space-6);">
           <!-- Section 1: Overview -->
-          <section class="pl-c-card record-section" id="record-overview" tabindex="-1" aria-labelledby="overview-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
+          <section class="pl-c-card record-section" data-variant="inset" id="record-overview" tabindex="-1" aria-labelledby="overview-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
             <header class="pl-c-card__header">
               <h2 class="pl-c-card__title" id="overview-title">Overview</h2>
-              <p class="pl-c-card__subtitle">Account health, primary stakeholders, and operational metrics</p>
+              <p class="pl-c-card__subtitle">Health, usage and renewal details</p>
             </header>
             <div class="pl-c-card__body pl-l-stack">
               <div class="pl-l-grid" style="--pl-l-grid-min: 11rem; gap: var(--pl-space-3);">
-                <article class="pl-c-kpi-card" data-tone="success">
+                <article class="pl-c-kpi-card" data-surface="flush" data-tone="success">
                   <header class="pl-c-kpi-card__header">
-                    <span class="pl-c-kpi-card__label">Account Health</span>
-                    <span class="pl-c-badge" data-tone="success">Strong</span>
+                    <span class="pl-c-kpi-card__label">Account health</span>
                   </header>
                   <div class="pl-c-kpi-card__metric"><span class="pl-c-kpi-card__value">94</span><span class="pl-c-kpi-card__suffix">/100</span></div>
                 </article>
-                <article class="pl-c-kpi-card" data-tone="accent">
+                <article class="pl-c-kpi-card" data-surface="flush" data-tone="accent">
                   <header class="pl-c-kpi-card__header">
-                    <span class="pl-c-kpi-card__label">Net Expansion</span>
-                    <span class="pl-c-badge" data-tone="accent">ARR</span>
+                    <span class="pl-c-kpi-card__label">Net expansion (ARR)</span>
                   </header>
                   <div class="pl-c-kpi-card__metric"><span class="pl-c-kpi-card__value">124</span><span class="pl-c-kpi-card__suffix">%</span></div>
                 </article>
-                <article class="pl-c-kpi-card">
+                <article class="pl-c-kpi-card" data-surface="flush">
                   <header class="pl-c-kpi-card__header">
-                    <span class="pl-c-kpi-card__label">Active Licenses</span>
-                    <span class="pl-c-badge" data-tone="neutral">Seats</span>
+                    <span class="pl-c-kpi-card__label">Active licenses</span>
                   </header>
                   <div class="pl-c-kpi-card__metric"><span class="pl-c-kpi-card__value">420</span><span class="pl-c-kpi-card__suffix">/500</span></div>
                 </article>
               </div>
 
-              <dl class="pl-c-description" data-layout="stacked">
+              <dl class="pl-c-description">
                 <div class="pl-c-description__row">
                   <dt class="pl-c-description__term">Executive Sponsor</dt>
                   <dd class="pl-c-description__detail">Maya Chen · VP Platform Engineering</dd>
@@ -115,10 +112,10 @@ const base = import.meta.env.BASE_URL;
           </section>
 
           <!-- Section 2: Activity Timeline -->
-          <section class="pl-c-card record-section" id="record-activity" tabindex="-1" aria-labelledby="activity-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
+          <section class="pl-c-card record-section" data-variant="inset" id="record-activity" tabindex="-1" aria-labelledby="activity-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
             <header class="pl-c-card__header">
               <h2 class="pl-c-card__title" id="activity-title">Activity</h2>
-              <p class="pl-c-card__subtitle">Chronological customer journey touchpoints</p>
+              <p class="pl-c-card__subtitle">Recent account activity</p>
             </header>
             <div class="pl-c-card__body">
               <ol class="pl-c-timeline">
@@ -139,10 +136,10 @@ const base = import.meta.env.BASE_URL;
           </section>
 
           <!-- Section 3: Permissions -->
-          <section class="pl-c-card record-section" id="record-permissions" tabindex="-1" aria-labelledby="permissions-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
+          <section class="pl-c-card record-section" data-variant="inset" id="record-permissions" tabindex="-1" aria-labelledby="permissions-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
             <header class="pl-c-card__header">
               <h2 class="pl-c-card__title" id="permissions-title">Permissions</h2>
-              <p class="pl-c-card__subtitle">Role-based access control and identity governance</p>
+              <p class="pl-c-card__subtitle">Roles and workspace access</p>
             </header>
             <div class="pl-c-card__body pl-l-stack">
               {[
@@ -163,7 +160,7 @@ const base = import.meta.env.BASE_URL;
           </section>
 
           <!-- Section 4: Billing & Accordion Contracts -->
-          <section class="pl-c-card record-section" id="record-billing" tabindex="-1" aria-labelledby="billing-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
+          <section class="pl-c-card record-section" data-variant="inset" id="record-billing" tabindex="-1" aria-labelledby="billing-title" style="scroll-margin-block-start: calc(var(--doc-header-size, 4rem) + var(--pl-space-4));">
             <header class="pl-c-card__header">
               <h2 class="pl-c-card__title" id="billing-title">Billing</h2>
               <p class="pl-c-card__subtitle">Annual enterprise subscription and master service agreement</p>

@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- Add attached tabs, align description values across rows, and keep tab scroll controls beside the list. Forge uses quieter navigation and table selection.
 - Add the optional Forge palette with neutral surfaces, indigo actions and light and dark modes.
 - Keep text-only sidebar destinations reachable on small screens and let segmented controls wrap.
 - Add inset cards and compact metric groups. Improve table keyboard feedback, cell wrapping and expanded details during horizontal scrolling.

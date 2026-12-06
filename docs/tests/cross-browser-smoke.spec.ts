@@ -276,3 +276,61 @@ test("Forge segments fit a narrow pane and retain keyboard selection", async ({
     "solid",
   );
 });
+
+test("attached settings tabs meet their panel and reveal linked sections", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./preview/app-settings-console/?palette=forge&theme=dark");
+  const tabs = page.getByRole("tablist", { name: "Settings groups" });
+  const general = tabs.getByRole("tab", { name: "General" });
+  await general.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#panel-activity")).toBeVisible();
+  await expect(page.locator("#panel-settings")).toBeHidden();
+  const edge = await tabs.evaluate((list) => {
+    const tab = list.querySelector('[aria-selected="true"]')!;
+    const panel = document.getElementById(tab.getAttribute("aria-controls")!)!;
+    return (
+      panel.getBoundingClientRect().top - tab.getBoundingClientRect().bottom
+    );
+  });
+  expect(edge).toBeCloseTo(-1, 0);
+  await page.keyboard.press("End");
+  await page.getByRole("link", { name: "Review security settings" }).click();
+  await expect(general).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#security")).toBeVisible();
+});
+
+test("process inspector follows RTL keyboard direction and keeps selection visible", async ({
+  page,
+}) => {
+  await page.goto("./preview/app-process-builder/?palette=forge");
+  await page.locator("html").evaluate((el) => el.setAttribute("dir", "rtl"));
+  const tabs = page.getByRole("tablist", { name: "Inspector panels" });
+  await tabs.getByRole("tab", { name: "Settings" }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#panel-validation")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.locator("#panel-trace")).toBeVisible();
+  await expect(page.locator("#tab-trace")).toBeFocused();
+});
+
+test("record values share a column and stack in narrow panels", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("./preview/app-record-detail/?palette=forge");
+  const list = page.locator("#record-overview .pl-c-description").first();
+  const values = list.locator("dd");
+  const starts = await values.evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect().left),
+  );
+  expect(starts.length).toBeGreaterThan(1);
+  expect(Math.max(...starts) - Math.min(...starts)).toBeLessThan(1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const label = await list.locator("dt").first().boundingBox();
+  const value = await values.first().boundingBox();
+  expect(value!.y).toBeGreaterThanOrEqual(label!.y + label!.height);
+  expect(value!.x).toBeCloseTo(label!.x, 0);
+});

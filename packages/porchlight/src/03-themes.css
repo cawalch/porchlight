@@ -115,6 +115,8 @@
     --pl-control-radius: var(--pl-radius-control);
     --pl-radius-xl: var(--pl-radius-lg);
     --pl-font-weight-bold: 600;
+    --pl-selection-ink: var(--pl-color-text);
+    --pl-selection-tint: var(--pl-color-text-muted);
     --pl-avatar-bg: var(--pl-color-surface-2);
     --pl-avatar-text: var(--pl-color-text);
     --pl-badge-accent-bg: light-dark(var(--pl-brand-1), var(--pl-brand-9));

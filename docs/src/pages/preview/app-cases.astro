@@ -157,7 +157,7 @@ const activity = [
         </div>
 
         <!-- Filter bar -->
-        <div class="pl-c-card cases-filters" data-surface="app">
+        <div class="pl-c-card cases-filters" data-surface="app" data-variant="flush">
           <div class="pl-c-toolbar cases-toolbar-flat">
             <div class="pl-c-toolbar__group">
               <span class="pl-c-chip" data-tone="accent">Platform</span>
@@ -183,10 +183,7 @@ const activity = [
               </button>
             </div>
           </div>
-        </div>
-
-        <!-- Case list (data table) -->
-        <div class="pl-c-card cases-table-card" data-surface="app" data-variant="flush">
+          <!-- Case list shares its frame with the controls above. -->
           <div class="pl-c-table-wrap cases-table-wrap" tabindex="0" role="region" aria-label="Case queue">
             <table class="pl-c-table">
               <thead>
@@ -462,11 +459,6 @@ const activity = [
       justify-content: space-between;
       gap: var(--pl-space-4);
       flex-wrap: wrap;
-    }
-    .cases-filters { padding: 0; overflow: hidden; }
-    .cases-toolbar-flat {
-      border: 0;
-      background: transparent;
     }
     .cases-chip-button {
       cursor: pointer;

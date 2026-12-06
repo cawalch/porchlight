@@ -578,7 +578,7 @@
       background: color-mix(
         in oklab,
         var(--pl-color-surface),
-        var(--pl-color-accent) 16%
+        var(--pl-selection-tint, var(--pl-color-accent)) 16%
       );
     }
 
@@ -641,7 +641,11 @@
   /* Selection: inline-start accent (matching the nav active state language) +
      stronger tint so the selected state is unmistakable at a glance. */
   :where(.pl-c-table) tbody tr[aria-selected="true"] {
-    background: color-mix(in oklab, var(--pl-color-accent), transparent 84%);
+    background: color-mix(
+      in oklab,
+      var(--pl-selection-tint, var(--pl-color-accent)),
+      transparent 84%
+    );
     box-shadow: inset var(--pl-accent-bar-width) 0 0 var(--pl-color-accent);
   }
 

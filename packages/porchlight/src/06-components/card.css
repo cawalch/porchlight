@@ -191,6 +191,22 @@
       gap: var(--pl-space-3);
     }
 
+    /* A subtitle describes the heading. Keep them together at every width. */
+    .pl-c-card__header:has(
+      > .pl-c-card__title + .pl-c-card__subtitle:last-child
+    ) {
+      flex-direction: column;
+      align-items: start;
+      gap: var(--pl-space-1);
+    }
+
+    .pl-c-card__subtitle {
+      margin: 0;
+      color: var(--pl-color-text-muted);
+      font-size: var(--pl-text-sm);
+      overflow-wrap: anywhere;
+    }
+
     .pl-c-card__title {
       margin: 0;
       font-size: var(--pl-text-lg);

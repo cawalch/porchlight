@@ -109,20 +109,25 @@
     .pl-c-nav__item[aria-current]:not([aria-current="false"]),
     .pl-c-nav__menu
       .pl-c-menu__trigger[aria-current]:not([aria-current="false"]) {
-      background: color-mix(in oklab, var(--pl-color-accent), transparent 90%);
-      color: var(--pl-color-accent);
+      background: color-mix(
+        in oklab,
+        var(--pl-selection-tint, var(--pl-color-accent)),
+        transparent 90%
+      );
+      color: var(--pl-selection-ink, var(--pl-color-accent));
       font-weight: var(--pl-font-weight-semibold);
       border-radius: var(--pl-radius-md);
       border-start-start-radius: 0;
       border-end-start-radius: 0;
-      box-shadow: inset var(--pl-accent-bar-width) 0 0 var(--pl-color-accent);
+      box-shadow: inset var(--pl-accent-bar-width) 0 0
+        var(--pl-selection-ink, var(--pl-color-accent));
     }
 
     .pl-c-nav__item[aria-current]:not([aria-current="false"]):dir(rtl),
     .pl-c-nav__menu
       .pl-c-menu__trigger[aria-current]:not([aria-current="false"]):dir(rtl) {
       box-shadow: inset calc(-1 * var(--pl-accent-bar-width)) 0 0
-        var(--pl-color-accent);
+        var(--pl-selection-ink, var(--pl-color-accent));
     }
 
     /* Nested item (inside a section). */

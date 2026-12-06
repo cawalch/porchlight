@@ -112,6 +112,62 @@
       color: var(--pl-color-accent);
     }
 
+    /* A single border joins the selected tab to the workspace. The list
+       overlaps the panel by one pixel without clipping horizontal scrolling. */
+    :scope[data-variant="attached"] {
+      gap: 0;
+      min-inline-size: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    :scope[data-variant="attached"] > .pl-c-tabs__list {
+      position: relative;
+      z-index: 1;
+      margin-block-end: -1px;
+      padding-inline: var(--pl-space-3);
+      border: 0;
+    }
+
+    :scope[data-variant="attached"] > .pl-c-tabs__list .pl-c-tabs__tab {
+      border: 1px solid transparent;
+      border-start-start-radius: var(--pl-radius-md);
+      border-start-end-radius: var(--pl-radius-md);
+      box-shadow: none;
+      font-weight: var(--pl-font-weight-medium);
+      color: var(--pl-color-text);
+    }
+
+    :scope[data-variant="attached"]
+      > .pl-c-tabs__list
+      .pl-c-tabs__tab[aria-selected="true"] {
+      border-color: var(--pl-color-border);
+      border-block-end-color: var(--pl-color-surface);
+      background: var(--pl-color-surface);
+    }
+
+    :scope[data-variant="attached"] .pl-c-tabs__count {
+      background: var(--pl-color-surface-2);
+      color: var(--pl-color-text);
+      padding-inline: var(--pl-space-1);
+    }
+
+    :scope[data-variant="attached"] > .pl-c-tabs__panel {
+      min-inline-size: 0;
+      padding: var(--pl-space-4);
+      border: 1px solid var(--pl-color-border);
+      border-radius: var(--pl-radius-md);
+      background: var(--pl-color-surface);
+      animation: none;
+    }
+
+    :scope[data-variant="attached"] > .pl-c-tabs__panel > :first-child {
+      margin-block-start: 0;
+    }
+
+    :scope[data-variant="attached"] > .pl-c-tabs__panel > :last-child {
+      margin-block-end: 0;
+    }
+
     /* Panels: block by default; an inactive one is [hidden] in HTML. */
     .pl-c-tabs__panel {
       animation: pl-c-tabs-reveal var(--pl-duration-2) var(--pl-ease-standard);
