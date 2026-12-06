@@ -69,7 +69,10 @@
       min-inline-size: 0;
       padding: var(--pl-space-3);
       border: 1px solid var(--pl-c-card-border);
-      border-radius: max(0px, calc(var(--pl-c-card-radius) - var(--pl-space-1)));
+      border-radius: max(
+        0px,
+        calc(var(--pl-c-card-radius) - var(--pl-space-1))
+      );
       background: var(--pl-c-card-bg);
       color: var(--pl-color-text);
     }

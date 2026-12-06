@@ -161,7 +161,7 @@ test("command search previews options and records only runs", async ({
   await page.goto("./preview/app-command-workspace");
   const palette = page.locator("#workspace-command");
   const recent = page.locator("[data-recent-commands]");
-  const before = await recent.innerText();
+  const before = await recent.textContent();
   await expect(palette).toBeHidden();
   await page.locator("[data-command-trigger]").click();
   const search = palette.getByRole("combobox");
@@ -176,7 +176,7 @@ test("command search previews options and records only runs", async ({
   await expect(page.locator("[data-detail-title]")).toHaveText(
     "Freeze export jobs",
   );
-  expect(await recent.innerText()).toBe(before);
+  expect(await recent.textContent()).toBe(before);
   await page.locator("[data-run-selected]").first().click();
   await expect(recent.locator(".pl-c-chip").first()).toHaveText(
     "Freeze export jobs",
@@ -237,4 +237,42 @@ test("expanded details stay in view while columns scroll in either direction", a
     expect(bounds[1]).toBeGreaterThanOrEqual(-1);
     expect(bounds[2]).toBeGreaterThanOrEqual(-1);
   }
+});
+
+test("text-first sidebar links stay usable at phone width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./preview/app-settings-console/?palette=forge&theme=dark");
+  const sidebar = page.locator(".pl-l-app-shell__sidebar");
+  const account = sidebar.getByRole("link", { name: "Account", exact: true });
+  await expect(account.locator(".pl-c-nav__label")).toBeVisible();
+  await account.focus();
+  await expect(account).toBeFocused();
+  const nav = await sidebar.boundingBox();
+  const main = await page.locator(".pl-l-app-shell__main").boundingBox();
+  expect(nav!.y + nav!.height).toBeLessThanOrEqual(main!.y + 1);
+});
+
+test("Forge segments fit a narrow pane and retain keyboard selection", async ({
+  page,
+}) => {
+  await page.goto("./preview/segmented/?palette=forge&theme=dark");
+  const group = page.getByRole("radiogroup", { name: "View mode" });
+  await group.evaluate((el) => {
+    el.style.inlineSize = "9rem";
+    el.querySelector("label:last-child span")!.textContent =
+      "Unassigned requests";
+  });
+  expect(
+    await group.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  const radios = group.getByRole("radio");
+  await radios.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(radios.nth(1)).toBeChecked();
+  await expect(group.locator("label span").nth(1)).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
 });

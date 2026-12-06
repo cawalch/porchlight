@@ -5,6 +5,13 @@ All notable changes to Porchlight are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Add the optional Forge palette with neutral surfaces, indigo actions and light and dark modes.
+- Keep text-only sidebar destinations reachable on small screens and let segmented controls wrap.
+- Add inset cards and compact metric groups. Improve table keyboard feedback, cell wrapping and expanded details during horizontal scrolling.
+- Simplify enterprise previews, overlays and default card elevation. Treasury bulk actions now follow visible selections.
+
 ## [0.20.1] - 2026-11-25
 
 ### Fixed

@@ -42,8 +42,8 @@
 
     /* Accent  -  for primary/brand counts (unread, new). */
     :scope[data-tone="accent"] {
-      background: var(--pl-color-accent);
-      color: var(--pl-color-accent-text);
+      background: var(--pl-badge-accent-bg, var(--pl-color-accent));
+      color: var(--pl-badge-accent-text, var(--pl-color-accent-text));
     }
 
     /* Status tones  -  consume the WCAG-AA -bg/-text pairs. */

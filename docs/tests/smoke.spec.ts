@@ -867,9 +867,7 @@ test.describe("docs scaffold", () => {
       }),
     ).toBeVisible();
     await expect(page.getByText("Find what you need")).toBeVisible();
-    await expect(
-      page.getByText("How Porchlight works"),
-    ).toBeVisible();
+    await expect(page.getByText("How Porchlight works")).toBeVisible();
     await expect(page.getByText("See the components in use")).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Browse examples", exact: true }).first(),
@@ -1669,7 +1667,9 @@ test.describe("docs scaffold", () => {
     expect(preStyles.borderRadius).toBe("0px");
     expect(preStyles.marginTop).toBe("0px");
     expect(preStyles.marginBottom).toBe("0px");
-    await expect(page.getByText("Two policy findings are waiting for owner sign-off.")).toBeVisible();
+    await expect(
+      page.getByText("Two policy findings are waiting for owner sign-off."),
+    ).toBeVisible();
     await expect(page.locator(".pl-c-banner kbd")).toHaveCount(0);
   });
 
@@ -1760,7 +1760,9 @@ test.describe("docs scaffold", () => {
     await expect(page.locator(".pl-c-property-list")).toBeVisible();
     await expect(page.locator(".pl-c-code-block")).toBeVisible();
 
-    await expect(page.getByText("Error budget burn is above the 1-hour threshold.")).toBeVisible();
+    await expect(
+      page.getByText("Error budget burn is above the 1-hour threshold."),
+    ).toBeVisible();
     await expect(page.locator(".pl-c-banner kbd")).toHaveCount(0);
   });
 

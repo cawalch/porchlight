@@ -190,17 +190,36 @@ maximum information density. See the <a href={`${import.meta.env.BASE_URL}compon
 
 ## Built-in enterprise palette presets
 
-Porchlight provides seven pre-baked enterprise palette presets via the `data-pl-palette` attribute. Each preset configures brand ramps, surfaces, text, borders, and accent colors with tested WCAG AA contrast in both light and dark modes:
+Porchlight provides eight enterprise palette presets via the `data-pl-palette` attribute. Each preset configures brand ramps, surfaces, text, borders, and accent colors with tested WCAG AA contrast in both light and dark modes:
 
-| Palette    | Aesthetic                | Best Suited For                                           | Accent Tone (Light / Dark)                                            |
-| ---------- | ------------------------ | --------------------------------------------------------- | --------------------------------------------------------------------- |
-| `slate`    | Cool neutral gray        | B2B SaaS, developer tooling, workflow engines             | Indigo steel (`oklch(46% 0.1 250deg)` / `oklch(70% 0.1 250deg)`)      |
-| `zinc`     | Crisp monochromatic      | Technical analytics, hardware consoles, terminal views    | High-contrast neutral (`oklch(22% 0 0deg)` / `oklch(92% 0 0deg)`)     |
-| `midnight` | Deep nocturnal blue-gray | SOC/SIEM cockpits, dark-first monitoring dashboards       | Electric cobalt (`oklch(44% 0.15 275deg)` / `oklch(68% 0.15 275deg)`) |
-| `emerald`  | Warm emerald green       | Fintech, banking, sustainability, wealth management       | Emerald green (`oklch(43% 0.12 155deg)` / `oklch(71% 0.13 155deg)`)   |
-| `amethyst` | Vibrant deep purple      | AI / LLM observability, data science, evaluation consoles | Vibrant purple (`oklch(44% 0.14 305deg)` / `oklch(71% 0.14 305deg)`)  |
-| `crimson`  | Vivid ruby/crimson       | Security, incident response, high-risk SOC triage         | Ruby crimson (`oklch(43% 0.15 25deg)` / `oklch(71% 0.15 25deg)`)      |
-| `cyan`     | Electric cyan/teal       | Cloud infrastructure, Kubernetes clusters, telemetry      | Electric cyan (`oklch(42% 0.11 195deg)` / `oklch(71% 0.12 195deg)`)   |
+| Palette    | Aesthetic                         | Best Suited For                                           | Accent Tone (Light / Dark)                                            |
+| ---------- | --------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
+| `slate`    | Cool neutral gray                 | B2B SaaS, developer tooling, workflow engines             | Indigo steel (`oklch(46% 0.1 250deg)` / `oklch(70% 0.1 250deg)`)      |
+| `forge`    | Neutral panels and indigo actions | Review queues, repositories, record workspaces            | Indigo with light and dark variants                                   |
+| `zinc`     | Crisp monochromatic               | Technical analytics, hardware consoles, terminal views    | High-contrast neutral (`oklch(22% 0 0deg)` / `oklch(92% 0 0deg)`)     |
+| `midnight` | Deep nocturnal blue-gray          | SOC/SIEM cockpits, dark-first monitoring dashboards       | Electric cobalt (`oklch(44% 0.15 275deg)` / `oklch(68% 0.15 275deg)`) |
+| `emerald`  | Warm emerald green                | Fintech, banking, sustainability, wealth management       | Emerald green (`oklch(43% 0.12 155deg)` / `oklch(71% 0.13 155deg)`)   |
+| `amethyst` | Vibrant deep purple               | AI / LLM observability, data science, evaluation consoles | Vibrant purple (`oklch(44% 0.14 305deg)` / `oklch(71% 0.14 305deg)`)  |
+| `crimson`  | Vivid ruby/crimson                | Security, incident response, high-risk SOC triage         | Ruby crimson (`oklch(43% 0.15 25deg)` / `oklch(71% 0.15 25deg)`)      |
+| `cyan`     | Electric cyan/teal                | Cloud infrastructure, Kubernetes clusters, telemetry      | Electric cyan (`oklch(42% 0.11 195deg)` / `oklch(71% 0.12 195deg)`)   |
+
+### Forge
+
+Inspired by [Tangled](https://tangled.org/), Forge uses neutral work surfaces,
+quiet initials and badges, and indigo for primary actions and keyboard focus.
+Choose density separately. For grouped activity, use one inset card with rows
+inside its body. For a table and inspector, use a shared split view.
+
+```html
+<html
+  data-pl-palette="forge"
+  data-pl-theme="dark"
+  data-pl-density="compact"
+></html>
+```
+
+Omit `data-pl-theme` to follow the system. You can also apply the palette to
+one workspace. Try **Forge (Neutral)** in the application preview toolbar.
 
 ### Dark-first midnight preset
 

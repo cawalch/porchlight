@@ -21,13 +21,13 @@ Porchlight is engineered for modular efficiency. Instead of shipping a monolithi
 
 | Bundle                                | Raw      | Gzip    | Brotli  | Contents / Purpose                                                  |
 | :------------------------------------ | :------- | :------ | :------ | :------------------------------------------------------------------ |
-| `core.min.css`                        | 18.2 KB  | 3.9 KB  | 3.3 KB  | Layers, reset, design tokens, themes, base styles                   |
-| `layout.min.css`                      | 5.3 KB   | 1.4 KB  | 1.2 KB  | Primitives: stack, cluster, grid, sidebar, center                   |
+| `core.min.css`                        | 19.5 KB  | 4.2 KB  | 3.5 KB  | Layers, reset, design tokens, themes, base styles                   |
+| `layout.min.css`                      | 5.7 KB   | 1.5 KB  | 1.3 KB  | Primitives: stack, cluster, grid, sidebar, center                   |
 | `utilities.min.css`                   | 3.0 KB   | 950 B   | 809 B   | Accessibility, typography, tabular nums, flow                       |
 | `enhancements.min.css`                | 9.5 KB   | 1.9 KB  | 1.6 KB  | Opt-in Progressive Enhancements (@supports)                         |
 | `experimental.min.css`                | 2.4 KB   | 689 B   | 574 B   | Bleeding-edge Chrome 133+ scroll-state queries                      |
-| `compat.min.css`                      | 263.8 KB | 37.1 KB | 29.3 KB | Complete framework without experimental enhancement syntax          |
-| `porchlight.min.css` / `full.min.css` | 273.2 KB | 38.1 KB | 30.1 KB | Full framework (all 68 components, layout, utilities, enhancements) |
+| `compat.min.css`                      | 265.8 KB | 37.4 KB | 29.6 KB | Complete framework without experimental enhancement syntax          |
+| `porchlight.min.css` / `full.min.css` | 275.2 KB | 38.5 KB | 30.4 KB | Full framework (all 68 components, layout, utilities, enhancements) |
 
 ### "Core + N Components" Real-World Recipes
 
@@ -35,10 +35,10 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 
 | Recipe / Use Case             | Modules & Components Included                                              | Raw     | Gzip       | Brotli     | vs 14 KB Monolith |
 | :---------------------------- | :------------------------------------------------------------------------- | :------ | :--------- | :--------- | :---------------- |
-| **Minimal Controls**          | `core` + `button` + `field`                                                | 30.5 KB | **6.1 KB** | **5.3 KB** | **-56% smaller**  |
-| **SaaS CRUD / Form Admin**    | `core` + `layout` + `button` + `field` + `card` + `badge` + `alert`        | 43.8 KB | **8.5 KB** | **7.4 KB** | **-40% smaller**  |
-| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 44.5 KB | **8.5 KB** | **7.4 KB** | **-40% smaller**  |
-| **Docs & Marketing Content**  | `core` + `layout` + `card` + `tabs` + `accordion` + `alert` + `code-block` | 40.6 KB | **8.0 KB** | **7.0 KB** | **-43% smaller**  |
+| **Minimal Controls**          | `core` + `button` + `field`                                                | 31.8 KB | **6.4 KB** | **5.4 KB** | **-55% smaller**  |
+| **SaaS CRUD / Form Admin**    | `core` + `layout` + `button` + `field` + `card` + `badge` + `alert`        | 45.6 KB | **8.8 KB** | **7.6 KB** | **-37% smaller**  |
+| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 46.3 KB | **8.8 KB** | **7.6 KB** | **-37% smaller**  |
+| **Docs & Marketing Content**  | `core` + `layout` + `card` + `tabs` + `accordion` + `alert` + `code-block` | 42.3 KB | **8.3 KB** | **7.2 KB** | **-41% smaller**  |
 
 ```css
 /* Example: SaaS CRUD / Form Admin stylesheet (only ~6.8 KB gzip!) */
@@ -62,8 +62,8 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [ai](#ai)                             | `.pl-c-composer`        | 5.0 KB   | 1.3 KB | 1.1 KB | None         | Primitives for embedded AI workflows: .pl-c-composer prompt input, context chips, model/action bar .pl-c-reasoning collapsible plan/tool trace with approve and undo .pl-c-citation inline source reference with an optional preview popover                                                                                                                                                                                             |
 | [alert](#alert)                       | `.pl-c-alert`           | 1.7 KB   | 638 B  | 526 B  | None         | An inline notification - contextual feedback within the page flow (not an overlay like toast). Four tones via [data-tone]: info (default), success, warning, danger. Each consumes the semantic -bg/-text pairs for WCAG-AA.                                                                                                                                                                                                             |
 | [audit-stream](#audit-stream)         | `.pl-c-audit-stream`    | 2.8 KB   | 825 B  | 698 B  | None         | An enterprise audit trail and security activity stream. Provides scannable, high-density rows with actor avatars, millisecond-precision timestamps, semantic action badges, and target entity references.                                                                                                                                                                                                                                |
-| [avatar](#avatar)                     | `.pl-c-avatar`          | 2.0 KB   | 603 B  | 500 B  | None         | A user identity chip - initials in a colored circle, or an image. Used in headers, lists, comments, and mentions. Three sizes via [data-size]: "sm" (1.5rem), default (2.5rem), "lg" (3rem).                                                                                                                                                                                                                                             |
-| [badge](#badge)                       | `.pl-c-badge`           | 1.3 KB   | 524 B  | 428 B  | None         | A compact label for statuses, counts, and tags. Inline-flex pill; tones via [data-tone]. Tones consume the semantic -bg/-text pairs (success/warning/ danger) that were already made WCAG-AA, plus an accent and a neutral default.                                                                                                                                                                                                      |
+| [avatar](#avatar)                     | `.pl-c-avatar`          | 2.1 KB   | 616 B  | 501 B  | None         | A user identity chip - initials in a colored circle, or an image. Used in headers, lists, comments, and mentions. Three sizes via [data-size]: "sm" (1.5rem), default (2.5rem), "lg" (3rem).                                                                                                                                                                                                                                             |
+| [badge](#badge)                       | `.pl-c-badge`           | 1.4 KB   | 543 B  | 446 B  | None         | A compact label for statuses, counts, and tags. Inline-flex pill; tones via [data-tone]. Tones consume the semantic -bg/-text pairs (success/warning/ danger) that were already made WCAG-AA, plus an accent and a neutral default.                                                                                                                                                                                                      |
 | [banner](#banner)                     | `.pl-c-banner`          | 2.9 KB   | 909 B  | 746 B  | None         | A full-width, top-level system announcement or incident bar - used for system degradations, scheduled maintenance, trial expirations, and global notices. Distinct from .pl-c-alert (an inline box with border-radius) and .pl-c-toast (a floating transient bubble).                                                                                                                                                                    |
 | [breadcrumb](#breadcrumb)             | `.pl-c-breadcrumb`      | 1.6 KB   | 639 B  | 500 B  | None         | A trail of navigation links showing the user's location in the site/app hierarchy. The last item has aria-current="page" and is not a link.                                                                                                                                                                                                                                                                                              |
 | [button](#button)                     | `.pl-c-button`          | 3.3 KB   | 1018 B | 832 B  | None         | The canonical action control. Native <button> (or <a> when it is genuinely navigation). Token-driven via component-local --pl-c-button-* aliases that default to framework semantic tokens, so an app can theme one button or all of them without leaving the component.                                                                                                                                                                 |
@@ -105,7 +105,7 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [scroll-progress](#scroll-progress)   | `.pl-c-scroll-progress` | 1.0 KB   | 426 B  | 329 B  | None         | A fixed bar at the viewport top that fills as the user scrolls the page. Uses scroll-driven animations (animation-timeline: scroll()) - zero JavaScript for the progress tracking.                                                                                                                                                                                                                                                       |
 | [scroll-region](#scroll-region)       | `.pl-c-scroll-region`   | 924 B    | 404 B  | 333 B  | None         | Bounded, keyboard-operable scrollport. State indicators live in enhancements so compat.css and this component remain consumable by older CSS parsers.                                                                                                                                                                                                                                                                                    |
 | [section-nav](#section-nav)           | `.pl-c-section-nav`     | 1.3 KB   | 544 B  | 414 B  | None         | In-page navigation stays ordinary fragment links without scroll-target-group. Applications own sticky positioning and scroll offsets for their headers.                                                                                                                                                                                                                                                                                  |
-| [segmented](#segmented)               | `.pl-c-segmented`       | 1.9 KB   | 679 B  | 557 B  | None         | A compact inline switcher for binary/ternary toggles (list/grid/table view, day/week/month). Built on native radio inputs - CSS-only, keyboard accessible, no JavaScript.                                                                                                                                                                                                                                                                |
+| [segmented](#segmented)               | `.pl-c-segmented`       | 2.0 KB   | 745 B  | 592 B  | None         | A compact inline switcher for binary/ternary toggles (list/grid/table view, day/week/month). Built on native radio inputs - CSS-only, keyboard accessible, no JavaScript.                                                                                                                                                                                                                                                                |
 | [shortcut-sheet](#shortcut-sheet)     | `.pl-c-shortcut-sheet`  | 2.5 KB   | 814 B  | 677 B  | None         | A native <dialog> reference for keyboard shortcuts. Grouped rows, real <dl> semantics, and the existing .pl-c-kbd keycaps. The application owns the `?` binding, focus return, and platform-specific modifier labels.                                                                                                                                                                                                                    |
 | [skeleton](#skeleton)                 | `.pl-c-skeleton`        | 961 B    | 427 B  | 355 B  | None         | Loading placeholders that mimic the shape of real content. A pulsing shimmer communicates "something is loading" without a spinner (which implies an indeterminate wait). Used in cards, lists, and tables while data fetches.                                                                                                                                                                                                           |
 | [split-button](#split-button)         | `.pl-c-split`           | 3.7 KB   | 1.1 KB | 963 B  | `button`     | A composite action control: a primary button (the default action) paired with a dropdown toggle that opens a menu of alternative actions. The canonical "Save ▼" pattern - click the label to do the default, click the chevron to pick a variant.                                                                                                                                                                                       |
@@ -217,7 +217,7 @@ A user identity chip - initials in a colored circle, or an image. Used in header
 - **Minified Import**: `@cawalch/porchlight/components/avatar.min.css`
 - **Dist File**: `dist/components/avatar.css`
 - **Minified Dist File**: `dist/components/avatar.min.css`
-- **Sizes**: 2.0 KB minified, 603 B gzip, 500 B brotli
+- **Sizes**: 2.1 KB minified, 616 B gzip, 501 B brotli
 - **Dependencies**: None
 
 ```css
@@ -233,7 +233,7 @@ A compact label for statuses, counts, and tags. Inline-flex pill; tones via [dat
 - **Minified Import**: `@cawalch/porchlight/components/badge.min.css`
 - **Dist File**: `dist/components/badge.css`
 - **Minified Dist File**: `dist/components/badge.min.css`
-- **Sizes**: 1.3 KB minified, 524 B gzip, 428 B brotli
+- **Sizes**: 1.4 KB minified, 543 B gzip, 446 B brotli
 - **Dependencies**: None
 
 ```css
@@ -905,7 +905,7 @@ A compact inline switcher for binary/ternary toggles (list/grid/table view, day/
 - **Minified Import**: `@cawalch/porchlight/components/segmented.min.css`
 - **Dist File**: `dist/components/segmented.css`
 - **Minified Dist File**: `dist/components/segmented.min.css`
-- **Sizes**: 1.9 KB minified, 679 B gzip, 557 B brotli
+- **Sizes**: 2.0 KB minified, 745 B gzip, 592 B brotli
 - **Dependencies**: None
 
 ```css

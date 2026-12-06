@@ -191,7 +191,9 @@
     }
 
     /* Table-wide wrap mode. */
-    :scope[data-overflow="wrap"] .pl-c-table :where(td:not([data-overflow="truncate"])) {
+    :scope[data-overflow="wrap"]
+      .pl-c-table
+      :where(td:not([data-overflow="truncate"])) {
       white-space: normal;
       text-wrap: pretty;
       overflow-wrap: anywhere;
@@ -199,7 +201,9 @@
     }
 
     /* Table-wide truncate mode. */
-    :scope[data-overflow="truncate"] .pl-c-table :where(td:not([data-overflow="wrap"])) {
+    :scope[data-overflow="truncate"]
+      .pl-c-table
+      :where(td:not([data-overflow="wrap"])) {
       overflow: hidden;
       text-overflow: ellipsis;
       max-inline-size: 20rem;

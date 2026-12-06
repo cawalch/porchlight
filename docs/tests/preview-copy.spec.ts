@@ -25,6 +25,12 @@ test("preview controls reflect URL overrides and preserve them across density ch
   await expect(page.locator('[data-control="palette"]')).toHaveValue("slate");
   await page.locator('[data-control="density"]').selectOption("comfortable");
   await expect(page.locator("html")).toHaveAttribute("data-pl-theme", "dark");
-  await expect(page.locator("html")).toHaveAttribute("data-pl-palette", "slate");
-  await expect(page.locator("html")).toHaveAttribute("data-pl-density", "comfortable");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-pl-palette",
+    "slate",
+  );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-pl-density",
+    "comfortable",
+  );
 });

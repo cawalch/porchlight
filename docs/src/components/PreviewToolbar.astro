@@ -8,6 +8,7 @@ interface Props {
     | 'emerald'
     | 'midnight'
     | 'slate'
+    | 'forge'
     | 'zinc';
   theme?: 'auto' | 'light' | 'dark';
   density?: 'default' | 'compact' | 'dense' | 'comfortable';
@@ -45,6 +46,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <option value="crimson" selected={palette === 'crimson'}>Crimson (SecOps)</option>
         <option value="cyan" selected={palette === 'cyan'}>Cyan (Cloud)</option>
         <option value="emerald" selected={palette === 'emerald'}>Emerald (Fintech)</option>
+        <option value="forge" selected={palette === 'forge'}>Forge (Neutral)</option>
         <option value="midnight" selected={palette === 'midnight'}>Midnight (Ops)</option>
         <option value="slate" selected={palette === 'slate'}>Slate (SaaS)</option>
         <option value="zinc" selected={palette === 'zinc'}>Zinc (Studio)</option>

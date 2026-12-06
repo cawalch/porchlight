@@ -80,6 +80,7 @@ test("every palette preset remaps --pl-color-text-faint", async ({ page }) => {
       .trim();
     const palettes = [
       "slate",
+      "forge",
       "zinc",
       "midnight",
       "emerald",
