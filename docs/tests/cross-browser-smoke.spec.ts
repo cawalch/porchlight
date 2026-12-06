@@ -685,3 +685,41 @@ test("RTL dialog close strokes stay centered and visible in forced colors", asyn
   expect(Math.abs(stroke.offset)).toBeLessThan(1);
   expect(stroke.fill).not.toBe("rgba(0, 0, 0, 0)");
 });
+
+test("short command palettes keep shortcuts visible", async ({ page }) => {
+  await page.setViewportSize({ width: 340, height: 320 });
+  await page.goto("./preview/command-palette");
+  await page.locator('[popovertarget="cmdk"]').first().click();
+  await expect(page.locator("#cmdk footer")).toBeInViewport({ ratio: 0.99 });
+});
+
+test("dismissed notifications leave the stack and pass focus along", async ({
+  page,
+}) => {
+  await page.goto("./preview/toast");
+  const buttons = page.locator("[data-toast-dismiss]");
+  await buttons.first().press("Enter");
+  await expect(buttons.first()).toBeHidden();
+  await expect(buttons.nth(1)).toBeFocused();
+  for (let i = 1; i < (await buttons.count()); i++)
+    await page.keyboard.press("Enter");
+  await expect(page.locator("#toast-toggle")).toBeFocused();
+  await expect(page.locator("#toast-toggle")).not.toBeChecked();
+});
+
+test("queue navigation toggles with the keyboard at both widths", async ({
+  page,
+}) => {
+  await page.goto("./preview/app-queue-triage");
+  const toggle = page.getByRole("button", { name: "Toggle queue navigation" });
+  const rail = page.locator("#queue-navigation");
+  for (const width of [340, 1200]) {
+    await page.setViewportSize({ width, height: 600 });
+    await toggle.press("Enter");
+    await expect(rail).toBeHidden();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.press("Space");
+    await expect(rail).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  }
+});

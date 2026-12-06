@@ -103,7 +103,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     // Dismiss buttons remove the visible state.
     document.querySelectorAll('[data-toast-dismiss]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const buttons = Array.from(document.querySelectorAll<HTMLElement>(
+          '.pl-c-toast[data-visible] [data-toast-dismiss]',
+        ));
+        const index = buttons.indexOf(btn as HTMLElement);
         btn.closest('.pl-c-toast')?.removeAttribute('data-visible');
+        const toggle = document.querySelector<HTMLInputElement>('#toast-toggle');
+        if (toggle && buttons.length === 1) toggle.checked = false;
+        (buttons[index + 1] ?? buttons[index - 1] ?? toggle)?.focus();
       });
     });
   </script>

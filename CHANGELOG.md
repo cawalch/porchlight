@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Keep command shortcuts reachable on short screens and remove dismissed notifications from layout and keyboard navigation. Correct the June calendar preview.
 - Scope repeated tooltip anchors, keep hints open across the pointer gap, and respect dismissal with `hidden`.
 - Keep dialog actions reachable in short windows, center close icons in RTL, and distinguish keyboard focus from tab selection in forced colors.
 - Stack inline labels in narrow desktop panels. Let tag editors and split-pane headers shrink or wrap without clipping controls.

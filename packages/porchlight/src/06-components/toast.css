@@ -79,7 +79,8 @@
       --pl-c-toast-gap: var(--pl-space-3);
       --pl-c-toast-shadow: var(--pl-shadow-2);
 
-      display: grid;
+      display: none;
+      overflow-wrap: anywhere;
       grid-template-columns: auto 1fr auto;
       gap: var(--pl-c-toast-gap);
       align-items: start;
@@ -99,14 +100,21 @@
       transform: translateX(var(--pl-c-toast-translate));
       transition:
         opacity var(--pl-duration-enter) var(--pl-ease-decelerate),
-        transform var(--pl-duration-enter) var(--pl-ease-decelerate);
+        transform var(--pl-duration-enter) var(--pl-ease-decelerate),
+        display var(--pl-duration-enter) allow-discrete;
 
       /* Use @starting-style so the initial render animates from hidden. */
       interpolate-size: allow-keywords;
     }
 
+    :scope:not([data-visible]) {
+      pointer-events: none;
+      interactivity: inert;
+    }
+
     /* Settled state (after enter). */
     :scope[data-visible] {
+      display: grid;
       opacity: 1;
       transform: translateX(0);
     }
