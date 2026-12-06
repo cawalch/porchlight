@@ -5,7 +5,7 @@
  * day/week/month). Built on native radio inputs  -  CSS-only, keyboard
  * accessible, no JavaScript.
  *
- * The active segment gets an accent background driven by :has(:checked).
+ * The active segment gets a distinct surface driven by :has(:checked).
  * The control is a pill-shaped container with segments as flex children.
  *
  * Structure:
@@ -59,7 +59,7 @@
     }
 
     /* The visible label/pill. */
-    .pl-c-segmented__item span {
+    .pl-c-segmented__item > span {
       display: inline-flex;
       align-items: center;
       gap: var(--pl-space-1);
@@ -79,7 +79,7 @@
     }
 
     /* Keep selection visible even on surfaces with little tonal contrast. */
-    .pl-c-segmented__item:has(input:checked) span {
+    .pl-c-segmented__item:has(input:checked) > span {
       background: var(--pl-color-surface);
       color: var(--pl-segment-active-text, var(--pl-color-accent));
       font-weight: var(--pl-font-weight-semibold);
@@ -90,19 +90,19 @@
 
     /* Hover on non-checked. */
     .pl-c-segmented__item:not(:has(input:checked), :has(input:disabled))
-      span:hover {
+      > span:hover {
       color: var(--pl-color-text);
     }
 
     /* WebKit can move radio focus with arrow keys without matching
        :focus-visible. Always expose the hidden input’s focus on its label. */
-    .pl-c-segmented__item:focus-within span {
+    .pl-c-segmented__item:focus-within > span {
       outline: var(--pl-focus-size) solid var(--pl-focus-color);
       outline-offset: var(--pl-focus-offset);
     }
 
     /* Disabled. */
-    .pl-c-segmented__item:has(input:disabled) span {
+    .pl-c-segmented__item:has(input:disabled) > span {
       opacity: var(--pl-opacity-disabled);
       cursor: not-allowed;
     }
@@ -113,9 +113,23 @@
       border-color: ButtonBorder;
     }
 
-    :where(.pl-c-segmented__item:has(input:checked) span) {
-      background: Highlight;
-      color: HighlightText;
+    /* Shadows disappear in forced colors. Keep selection separate from focus. */
+    .pl-c-segmented__item:has(input:checked) > span {
+      position: relative;
+    }
+
+    .pl-c-segmented__item:has(input:checked) > span::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid currentColor;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .pl-c-segmented__item:has(input:disabled) > span {
+      color: GrayText;
+      opacity: 1;
     }
   }
 }

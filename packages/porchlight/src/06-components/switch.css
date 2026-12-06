@@ -72,9 +72,6 @@
       block-size: var(--pl-c-switch-track-h);
       border-radius: var(--pl-radius-pill);
       background: var(--pl-c-switch-off);
-
-      /* No border: surface-2 track provides contrast against page bg.
-         forced-colors block below adds ButtonText border for high-contrast mode. */
       transition: background-color var(--pl-duration-2) var(--pl-ease-standard);
     }
 
@@ -89,6 +86,19 @@
       inset-inline-start: 0.125rem;
       transition: inset-inline-start var(--pl-duration-2)
         var(--pl-ease-standard);
+    }
+
+    /* Adjacent surface tokens can be nearly identical in either color mode.
+       An inset edge keeps the off position legible without shifting the thumb. */
+    @media (forced-colors: none) {
+      :scope:has(.pl-c-switch__input:not(:checked)) .pl-c-switch__track {
+        box-shadow: inset 0 0 0 1px var(--pl-color-text-muted);
+      }
+
+      :scope:has(.pl-c-switch__input:not(:checked)) .pl-c-switch__thumb {
+        background: var(--pl-color-text-muted);
+        box-shadow: none;
+      }
     }
 
     /* Checked state: track turns accent, thumb slides to the end. */
@@ -127,21 +137,32 @@
   }
 
   @media (forced-colors: active) {
-    :where(.pl-c-switch__track) {
-      background: ButtonFace;
-      border-color: ButtonText;
-    }
+    @scope (.pl-c-switch) {
+      /* Only the drawn switch needs explicit system colors. Leave its label
+         and native checkbox under browser control. */
+      .pl-c-switch__track {
+        forced-color-adjust: none;
+        transition: none;
+        background: ButtonFace;
+        box-shadow: inset 0 0 0 1px ButtonText;
+      }
 
-    :where(.pl-c-switch:has(.pl-c-switch__input:checked) .pl-c-switch__track) {
-      background: Highlight;
-    }
+      .pl-c-switch__thumb {
+        background: ButtonText;
+        box-shadow: none;
+      }
 
-    :where(.pl-c-switch__thumb) {
-      background: ButtonText;
-    }
+      :scope:has(.pl-c-switch__input:checked) .pl-c-switch__track {
+        background: Highlight;
+      }
 
-    :where(.pl-c-switch:has(.pl-c-switch__input:checked) .pl-c-switch__thumb) {
-      background: HighlightText;
+      :scope:has(.pl-c-switch__input:checked) .pl-c-switch__thumb {
+        background: HighlightText;
+      }
+
+      :scope:has(.pl-c-switch__input:focus-visible) .pl-c-switch__track {
+        outline-color: CanvasText;
+      }
     }
   }
 }

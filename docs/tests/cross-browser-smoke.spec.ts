@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { contrast } from "./lib/color";
 
 test.describe("cross-browser application smoke", () => {
   test("forms and application shell remain usable", async ({ page }) => {
@@ -352,4 +353,94 @@ test("compact desktop navigation keeps names and separates actions from content"
     .boundingBox();
   const bounds = await bar.boundingBox();
   expect(actions!.y + actions!.height).toBeLessThan(bounds!.y + bounds!.height);
+});
+
+test("segment focus stays on the outer label when it contains a count", async ({
+  page,
+}) => {
+  await page.goto("./preview/segmented/?palette=forge&theme=dark");
+  const item = page
+    .getByRole("radiogroup", { name: "Status" })
+    .locator("label")
+    .first();
+  const label = item.locator(":scope > span");
+  await label.evaluate((el) => {
+    const badge = document.createElement("span");
+    badge.className = "pl-c-badge";
+    badge.textContent = "24";
+    el.append(badge);
+  });
+  await item.getByRole("radio").focus();
+  await expect(label).toHaveCSS("outline-style", "solid");
+  await expect(label.locator(".pl-c-badge")).toHaveCSS("outline-style", "none");
+});
+
+test("forced colors distinguish switch positions and selected segments after focus leaves", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Exercise Chromium forced-color emulation",
+  );
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await page.goto("./preview/switch/?palette=forge");
+  const control = page.getByRole("switch").first();
+  const track = page.locator(".pl-c-switch__track").first();
+  const colors = () =>
+    track.evaluate((el) =>
+      [el, el.querySelector(".pl-c-switch__thumb")!].map(
+        (node) => getComputedStyle(node).backgroundColor,
+      ),
+    );
+  const off = await colors();
+  expect(off[0]).not.toBe(off[1]);
+  await control.focus();
+  await page.keyboard.press("Space");
+  await expect(control).toBeChecked();
+  await expect(track).toHaveCSS("outline-style", "solid");
+  const on = await colors();
+  expect(on[0]).not.toBe(on[1]);
+  expect(on[0]).not.toBe(off[0]);
+  await page.goto("./preview/segmented/?palette=forge");
+  const group = page.getByRole("radiogroup", { name: "Status" });
+  await group.getByRole("radio").first().focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Tab");
+  const edges = await group
+    .locator("label > span")
+    .evaluateAll((nodes) =>
+      nodes.map((el) => getComputedStyle(el, "::after").borderTopStyle),
+    );
+  expect(edges).toEqual(["none", "solid", "none"]);
+});
+
+test("Forge switch thumbs contrast with their tracks in both modes", async ({
+  page,
+}) => {
+  for (const theme of ["light", "dark"]) {
+    await page.goto("./preview/switch/?palette=forge&theme=" + theme);
+    // WebKit can still be transitioning from transparent on initial paint.
+    await page.locator(".pl-c-switch__track").evaluateAll(async (tracks) => {
+      await Promise.all(
+        tracks.flatMap((track) =>
+          track.getAnimations().map((animation) => animation.finished),
+        ),
+      );
+    });
+    const pairs = await page
+      .locator(".pl-c-switch__track")
+      .evaluateAll((tracks) =>
+        tracks
+          .slice(0, 2)
+          .map((track) => [
+            getComputedStyle(track).backgroundColor,
+            getComputedStyle(track.querySelector(".pl-c-switch__thumb")!)
+              .backgroundColor,
+          ]),
+      );
+    expect(pairs).toHaveLength(2);
+    for (const [track, thumb] of pairs)
+      expect(contrast(track, thumb), theme).toBeGreaterThanOrEqual(3);
+  }
 });
