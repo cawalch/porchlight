@@ -30,6 +30,8 @@
 
       anchor-scope: --pl-field-anchor;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow-wrap: anywhere;
       gap: var(--pl-space-2);
       min-inline-size: 0;
       color: var(--pl-c-field-fg);
@@ -41,7 +43,7 @@
 
     :scope.pl-c-field--inline {
       grid-template-columns:
-        minmax(7rem, var(--pl-c-field-inline-label-size))
+        minmax(min(7rem, 40%), var(--pl-c-field-inline-label-size))
         minmax(0, 1fr);
       gap: var(--pl-space-1) var(--pl-space-3);
       align-items: start;
@@ -222,6 +224,29 @@
       )
       :is(.pl-c-field__hint, .pl-c-field__messages, .pl-c-field__balloon) {
       grid-column: auto;
+    }
+
+    /* A narrow inspector can sit inside a wide desktop viewport. Only
+       self-contained, visibly labelled rows own this sizing context. */
+    :scope.pl-c-field--inline:not([data-subgrid]):has(> .pl-c-field__label) {
+      container: pl-c-inline-field / inline-size;
+      contain-intrinsic-inline-size: 22rem;
+      max-inline-size: 100%;
+    }
+
+    @container pl-c-inline-field (inline-size < 22rem) {
+      :scope.pl-c-field--inline > * {
+        grid-column: 1 / -1;
+      }
+
+      :scope.pl-c-field--inline > .pl-c-field__label {
+        padding-block-start: 0;
+      }
+
+      :scope.pl-c-field--inline
+        :is(.pl-c-field__hint, .pl-c-field__messages, .pl-c-field__balloon) {
+        grid-column: 1 / -1;
+      }
     }
 
     @media (width < 40rem) {

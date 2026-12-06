@@ -55,19 +55,19 @@ const tabs = [
       </div>
     </div>
 
-    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-accounts" aria-labelledby="tab-accounts" hidden>
+    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-accounts" tabindex="0" aria-labelledby="tab-accounts" hidden>
       <h2>Accounts</h2>
       <p>Account list would go here.</p>
     </div>
-    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" hidden>
+    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-billing" tabindex="0" aria-labelledby="tab-billing" hidden>
       <h2>Billing</h2>
       <p>Billing details would go here.</p>
     </div>
-    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" hidden>
+    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-activity" tabindex="0" aria-labelledby="tab-activity" hidden>
       <h2>Activity</h2>
       <p>Recent activity feed.</p>
     </div>
-    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+    <div class="pl-c-tabs__panel" role="tabpanel" id="panel-settings" tabindex="0" aria-labelledby="tab-settings" hidden>
       <h2>Settings</h2>
       <p>Settings panel (the tab is disabled above).</p>
     </div>
@@ -75,12 +75,13 @@ const tabs = [
 
   <h2>Density</h2>
   <p>Sizing is driven by <code>--pl-control-*</code> on an ancestor's <code>[data-pl-density]</code>.</p>
-  <div class="pl-c-tabs" data-pl-density="compact">
-    <div class="pl-c-tabs__list" role="tablist">
-      <button type="button" class="pl-c-tabs__tab" role="tab" aria-selected="true">compact tab</button>
-      <button type="button" class="pl-c-tabs__tab" role="tab" aria-selected="false">another</button>
+  <div class="pl-c-tabs" data-pl-density="compact" data-preview-tabs>
+    <div class="pl-c-tabs__list" role="tablist" aria-label="Compact example">
+      <button type="button" class="pl-c-tabs__tab" role="tab" id="compact-open" aria-controls="compact-open-panel" aria-selected="true">Open</button>
+      <button type="button" class="pl-c-tabs__tab" role="tab" id="compact-closed" aria-controls="compact-closed-panel" aria-selected="false" tabindex="-1">Closed</button>
     </div>
-    <div class="pl-c-tabs__panel" role="tabpanel"><p>Compact content.</p></div>
+    <div class="pl-c-tabs__panel" role="tabpanel" id="compact-open-panel" aria-labelledby="compact-open" tabindex="0"><p>Open requests</p></div>
+    <div class="pl-c-tabs__panel" role="tabpanel" id="compact-closed-panel" aria-labelledby="compact-closed" tabindex="0" hidden><p>Closed requests</p></div>
   </div>
 
   <h2>Scroll-driven tab panels</h2>

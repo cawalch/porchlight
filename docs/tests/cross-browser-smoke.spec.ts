@@ -544,3 +544,144 @@ test("long dropdown options wrap and remain keyboard reachable", async ({
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 });
+
+test("short workspace dialog validates before closing and restores focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 300 });
+  await page.goto("./preview/dialog/?palette=forge&theme=dark");
+  const trigger = page.locator('[data-open="form-dialog"]');
+  await trigger.press("Enter");
+  const dialog = page.locator("#form-dialog");
+  const name = dialog.getByLabel("Workspace name");
+  const url = dialog.getByLabel("Workspace URL");
+  const create = dialog.getByRole("button", { name: "Create" });
+  await expect(name).toBeFocused();
+  await expect(create).toBeInViewport({ ratio: 1 });
+  await name.fill("Operations");
+  await url.fill("invalid");
+  await create.click();
+  await expect(dialog).toBeVisible();
+  await expect(url).toBeFocused();
+  await url.fill("https://example.org");
+  await create.click();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("compact tabs expose the active panel to keyboard users", async ({
+  page,
+}) => {
+  await page.goto("./preview/tabs/?palette=forge&theme=light");
+  const list = page.getByRole("tablist", { name: "Compact example" });
+  await list.getByRole("tab", { name: "Open" }).press("ArrowRight");
+  await expect(list.getByRole("tab", { name: "Closed" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#compact-closed-panel")).toBeFocused();
+  await expect(page.locator("#compact-open-panel")).toBeHidden();
+});
+
+test("the narrow process inspector contains its header and labelled tag editor", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 560 });
+  await page.goto(
+    "./preview/app-process-builder/?palette=forge&theme=dark&density=touch",
+  );
+  const input = page.getByRole("textbox", { name: "Agent tool capabilities" });
+  await input.focus();
+  const pane = input.locator("xpath=ancestor::aside[1]");
+  expect(
+    await pane.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await expect(input).toBeInViewport();
+  const tag = "customer_workspace_permission_identifier";
+  await input.fill(tag);
+  await input.press("Enter");
+  const remove = page.getByRole("button", { name: "Remove " + tag });
+  await expect(remove).toBeVisible();
+  expect(
+    await pane.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await remove.press("Enter");
+  await expect(remove).toHaveCount(0);
+  await expect(input).toBeFocused();
+});
+
+test("forced colors keep tab selection and grouped field focus distinct", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Exercise Chromium forced-color emulation",
+  );
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("./preview/tabs/");
+  const tab = page.locator("#tab-overview");
+  await tab.focus();
+  await expect(tab).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Tab");
+  expect(
+    await tab.evaluate(
+      (el) => getComputedStyle(el, "::after").borderBottomStyle,
+    ),
+  ).toBe("solid");
+  await page.goto("./preview/field/");
+  const action = page.locator(".pl-c-input-group__action").first();
+  await action.focus();
+  await expect(action).toHaveCSS("outline-style", "solid");
+  expect(
+    await action.evaluate((el) =>
+      parseFloat(getComputedStyle(el).outlineOffset),
+    ),
+  ).toBeLessThan(0);
+});
+
+test("inline fields stack inside narrow desktop inspectors and realign when widened", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./preview/field/?palette=forge&theme=dark");
+  const row = page.locator("[data-preview-inline]");
+  const label = row.locator(".pl-c-field__label");
+  const control = row.locator("select");
+  const hint = row.locator(".pl-c-field__hint");
+  await row.evaluate((el) => (el.style.inlineSize = "220px"));
+  const narrow = (await control.boundingBox())!;
+  expect(narrow.width).toBeGreaterThan(210);
+  expect(narrow.y).toBeGreaterThan((await label.boundingBox())!.y);
+  expect((await hint.boundingBox())!.x).toBeCloseTo(narrow.x, 0);
+  await row.evaluate((el) => (el.style.inlineSize = "500px"));
+  expect((await control.boundingBox())!.x).toBeGreaterThan(
+    (await label.boundingBox())!.x + 100,
+  );
+});
+
+test("RTL dialog close strokes stay centered and visible in forced colors", async ({
+  page,
+}) => {
+  await page.goto("./preview/dialog/");
+  await page.evaluate(() => (document.documentElement.dir = "rtl"));
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.locator('[data-open="confirm-dialog"]').press("Enter");
+  const dialog = page.locator("#confirm-dialog");
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+  const stroke = await dialog.locator(".pl-c-dialog__close").evaluate((el) => {
+    const style = getComputedStyle(el, "::before");
+    return {
+      offset:
+        parseFloat(style.left) +
+        parseFloat(style.marginLeft) +
+        parseFloat(style.width) / 2 +
+        new DOMMatrix(style.transform).m41 -
+        el.clientWidth / 2,
+      fill: style.backgroundColor,
+    };
+  });
+  expect(Math.abs(stroke.offset)).toBeLessThan(1);
+  expect(stroke.fill).not.toBe("rgba(0, 0, 0, 0)");
+});

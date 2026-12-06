@@ -43,6 +43,7 @@ uses top-layer rendering, modal focus trapping, and native Esc-to-close. The
     <button
       class="pl-c-button"
       data-variant="ghost"
+      autofocus
       commandfor="confirm"
       command="close"
     >
@@ -60,6 +61,8 @@ uses top-layer rendering, modal focus trapping, and native Esc-to-close. The
 </dialog>
 ```
 
+For destructive confirmations, start focus on Cancel. For a form, focus the first field and submit through `<form method="dialog">` so native validation runs before dismissal. A footer button can target that form with its `form` attribute.
+
 ## Triggering and light dismiss
 
 - **Declarative Invoker Commands (Chrome 135+):** Use `commandfor="dialog-id"` with
@@ -72,14 +75,14 @@ uses top-layer rendering, modal focus trapping, and native Esc-to-close. The
 
 ## Class contract
 
-| Selector               | Role                                           |
-| ---------------------- | ---------------------------------------------- |
-| `.pl-c-dialog`         | The `<dialog>` element.                        |
-| `.pl-c-dialog__header` | Title + close button row.                      |
-| `.pl-c-dialog__title`  | The heading (`<h2>`).                          |
-| `.pl-c-dialog__close`  | The close button (top-right ✕).                |
-| `.pl-c-dialog__body`   | Main content.                                  |
-| `.pl-c-dialog__footer` | Action row (flex, right-aligned, top divider). |
+| Selector               | Role                                        |
+| ---------------------- | ------------------------------------------- |
+| `.pl-c-dialog`         | The `<dialog>` element.                     |
+| `.pl-c-dialog__header` | Title + close button row.                   |
+| `.pl-c-dialog__title`  | The heading (`<h2>`).                       |
+| `.pl-c-dialog__close`  | The close button (top-right ✕).             |
+| `.pl-c-dialog__body`   | Scrollable main content.                    |
+| `.pl-c-dialog__footer` | Wrapping actions aligned to the inline end. |
 
 ## Tokens consumed
 

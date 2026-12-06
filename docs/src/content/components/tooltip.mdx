@@ -50,7 +50,9 @@ In modern browsers supporting `popover="hint"` (Chrome 133+) and Interest Invoke
 </div>
 ```
 
-Each tooltip instance needs a unique `--pl-c-tooltip-anchor` value.
+Wrappers scope the default anchor locally in browsers with `anchor-scope`. Use unique `--pl-c-tooltip-anchor` values for older implementations. Standalone top-layer tooltips still need matching, distinct anchor names.
+
+For wrapper hints, handle Escape in the application. Set `hidden` on the tooltip body without moving focus. Clear it after both pointer and focus leave the wrapper. The preview demonstrates this behavior.
 
 ## Progressive enhancement
 

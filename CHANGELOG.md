@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Scope repeated tooltip anchors, keep hints open across the pointer gap, and respect dismissal with `hidden`.
+- Keep dialog actions reachable in short windows, center close icons in RTL, and distinguish keyboard focus from tab selection in forced colors.
+- Stack inline labels in narrow desktop panels. Let tag editors and split-pane headers shrink or wrap without clipping controls.
+
 - Keep inline combobox suggestions below the input and show the active option during keyboard navigation. Bound dropdown menus on narrow screens and wrap long options.
 - Keep drawer actions reachable while scrolling. Case IDs now open their own details, and the account and case examples support keyboard sorting and synchronized selection.
 

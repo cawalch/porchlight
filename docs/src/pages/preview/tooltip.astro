@@ -42,7 +42,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </div>
 
   <h2>Keyboard accessible</h2>
-  <p class="pl-u-muted">Tab to the button and focus it to show the tooltip.</p>
+  <p class="pl-u-muted">Tab to the button to show the tooltip. Press Escape to dismiss it.</p>
   <div class="tooltip-demo-row">
     <span class="pl-c-tooltip tooltip-anchor-4">
       <span class="pl-c-tooltip__trigger">
@@ -51,6 +51,26 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <span class="pl-c-tooltip__body" role="tooltip" id="tip-4">Tooltips appear on focus too, for keyboard users.</span>
     </span>
   </div>
+  <script>
+    // Applications own Escape dismissal for CSS hover and focus hints.
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      for (const hint of document.querySelectorAll<HTMLElement>('.pl-c-tooltip__body')) {
+        if (!hint.getClientRects().length) continue;
+        const wrapper = hint.closest<HTMLElement>('.pl-c-tooltip');
+        if (!wrapper) continue;
+        hint.hidden = true;
+        const reset = () => {
+          if (wrapper.matches(':hover, :focus-within')) return;
+          hint.hidden = false;
+          wrapper.removeEventListener('pointerleave', reset);
+          wrapper.removeEventListener('focusout', reset);
+        };
+        wrapper.addEventListener('pointerleave', reset);
+        wrapper.addEventListener('focusout', reset);
+      }
+    });
+  </script>
 </BaseLayout>
 
 <style>

@@ -142,17 +142,22 @@
     .pl-c-chip__remove::after {
       content: "";
       position: absolute;
-      inset-block-start: 50%;
-      inset-inline-start: 50%;
+      inset: 0;
+      margin: auto;
       inline-size: 0.5625rem;
       block-size: 0.0938rem;
-      border-radius: var(--pl-radius-pill);
       background: currentColor;
-      transform: translate(-50%, -50%) rotate(45deg);
+      border-radius: var(--pl-radius-pill);
+      transform: rotate(45deg);
+
+      @media (forced-colors: active) {
+        background: ButtonText;
+        forced-color-adjust: none;
+      }
     }
 
     .pl-c-chip__remove::after {
-      transform: translate(-50%, -50%) rotate(-45deg);
+      transform: rotate(-45deg);
     }
 
     .pl-c-chip__remove:hover:not(:disabled) {

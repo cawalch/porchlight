@@ -316,3 +316,47 @@ test("tooltip escapes nested overflow and paints above nearby layers", async ({
   });
   expectTooltipFillPixel(fillPixel);
 });
+
+test("default wrapper anchors stay local and the hover gap is traversable", async ({
+  page,
+}) => {
+  await page.goto("./preview/tooltip/?palette=forge&theme=dark");
+  await page
+    .locator(".pl-c-tooltip")
+    .evaluateAll((items) =>
+      items.forEach((item) => item.setAttribute("class", "pl-c-tooltip")),
+    );
+  const button = page.getByRole("button", { name: "Hover me" });
+  const hint = page.locator("#tip-1");
+  await button.hover();
+  await expect(hint).toBeVisible();
+  const a = (await button.boundingBox())!,
+    b = (await hint.boundingBox())!;
+  const below = b.y > a.y;
+  const gap = below ? b.y - a.y - a.height : a.y - b.y - b.height;
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThan(16);
+  const x = a.x + a.width / 2;
+  await page.mouse.move(x, below ? b.y - gap / 2 : a.y - gap / 2);
+  await expect(hint).toHaveCSS("opacity", "1");
+  await page.mouse.move(x, b.y + b.height / 2);
+  await expect(hint).toHaveCSS("opacity", "1");
+  await page.mouse.move(x, a.y + a.height / 2, { steps: 12 });
+  await expect(hint).toHaveCSS("opacity", "1");
+});
+
+test("Escape dismisses a keyboard hint until focus returns", async ({
+  page,
+}) => {
+  await page.goto("./preview/tooltip/");
+  const trigger = page.getByRole("button", { name: "Hover me" });
+  const hint = page.locator("#tip-1");
+  await tabToButton(page, "Hover me");
+  await expect(hint).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(hint).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(hint).toBeVisible();
+});

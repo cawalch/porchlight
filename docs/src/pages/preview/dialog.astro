@@ -48,7 +48,7 @@ import Icon from '../../components/Icon.astro';
       <p>Deleting your account permanently removes your data. You cannot undo this action.</p>
     </div>
     <footer class="pl-c-dialog__footer">
-      <button class="pl-c-button" data-variant="ghost" data-close commandfor="confirm-dialog" command="close">Cancel</button>
+      <button class="pl-c-button" data-variant="ghost" autofocus data-close commandfor="confirm-dialog" command="close">Cancel</button>
       <button class="pl-c-button" data-variant="danger" data-close commandfor="confirm-dialog" command="close">Delete account</button>
     </footer>
   </dialog>
@@ -66,20 +66,21 @@ import Icon from '../../components/Icon.astro';
       >✕</button>
     </header>
     <div class="pl-c-dialog__body">
-      <div class="pl-l-stack">
+      <form class="pl-l-stack" id="workspace-form" method="dialog">
         <label class="pl-c-field">
           <span class="pl-c-field__label">Workspace name</span>
-          <input class="pl-c-field__control" placeholder="Acme Ops" />
+          <input class="pl-c-field__control" name="workspace" required autofocus placeholder="Acme Ops" />
         </label>
-        <label class="pl-c-field">
-          <span class="pl-c-field__label">Workspace URL</span>
-          <input class="pl-c-field__control" type="url" placeholder="https://" />
-        </label>
-      </div>
+        <div class="pl-c-field">
+          <label class="pl-c-field__label" for="workspace-url">Workspace URL</label>
+          <input class="pl-c-field__control" id="workspace-url" type="url" dir="ltr" name="url" required placeholder="https://" aria-describedby="workspace-url-hint" />
+          <span class="pl-c-field__hint" id="workspace-url-hint">Include the protocol, for example <bdi>https://example.org</bdi>.</span>
+        </div>
+      </form>
     </div>
     <footer class="pl-c-dialog__footer">
       <button class="pl-c-button" data-variant="ghost" data-close commandfor="form-dialog" command="close">Cancel</button>
-      <button class="pl-c-button" data-variant="primary" data-close commandfor="form-dialog" command="close">Create</button>
+      <button class="pl-c-button" data-variant="primary" type="submit" form="workspace-form" value="create">Create</button>
     </footer>
   </dialog>
 
@@ -114,6 +115,7 @@ import Icon from '../../components/Icon.astro';
   .demo-row {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--pl-space-4);
     margin-block-end: var(--pl-space-5);
   }
