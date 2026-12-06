@@ -49,10 +49,8 @@
       border: 1px solid var(--pl-color-border);
       border-radius: var(--pl-radius-lg);
       background: var(--pl-overlay-popover-bg);
-      backdrop-filter: blur(var(--pl-backdrop-blur))
-        saturate(var(--pl-backdrop-saturate));
       color: var(--pl-color-text);
-      box-shadow: var(--pl-shadow-3);
+      box-shadow: var(--pl-shadow-2);
 
       /* Asymmetric motion: enters deliberately, exits snappily. */
       opacity: 0;

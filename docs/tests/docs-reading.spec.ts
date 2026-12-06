@@ -97,7 +97,9 @@ test("contents and search survive navigation and find CSS identifiers", async ({
   const dialog = page.getByRole("dialog", { name: "Search Porchlight" });
   await dialog.getByLabel("Search docs").fill(".pl-c-card");
   await expect(
-    dialog.locator('a[href$="/components/card"]').first(),
+    dialog
+      .locator('a[href$="/components/card"], a[href*="/components/card#"]')
+      .first(),
   ).toBeVisible();
   await dialog.getByLabel("Search docs").fill("--pl-shadow-1");
   await expect(

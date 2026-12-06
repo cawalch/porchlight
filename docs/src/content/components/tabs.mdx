@@ -9,6 +9,11 @@ The `.pl-c-tabs` component renders a `[role="tablist"]` of `[role="tab"]` button
 that switch between `[role="tabpanel"]`s. The active state is APP state: set
 `aria-selected="true"` on the tab and `[hidden]` on inactive panels.
 
+Use `data-variant="attached"` on `.pl-c-tabs` when the tabs own one bordered
+workspace. Place the list and panels directly inside the component. The active
+tab meets the panel edge. Put rows and sections directly in the panel to avoid
+a second frame. The default underline works inside an existing surface.
+
 ## When to use
 
 - Settings pages with grouped sections.

@@ -168,6 +168,7 @@ async function expectPairsAA(
 
 const palettes = [
   "slate",
+  "forge",
   "zinc",
   "midnight",
   "emerald",

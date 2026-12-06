@@ -674,7 +674,7 @@ const steps: ProcessLane[] = [
                     <span class="pl-c-badge" data-tone="warning">Needs owner</span>
                   </header>
                   <div class="pl-c-split-pane__pane-inner">
-                    <div class="pl-c-tabs">
+                    <div class="pl-c-tabs" data-preview-tabs data-variant="attached">
                       <div
                         class="pl-c-tabs__list"
                         role="tablist"
@@ -1056,3 +1056,7 @@ const steps: ProcessLane[] = [
     }
   }
 </style>
+
+<script>
+  import '../../scripts/preview-tabs';
+</script>

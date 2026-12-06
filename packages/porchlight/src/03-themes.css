@@ -39,6 +39,7 @@
    * (e.g. <div data-pl-palette="emerald">).
    *
    *   - slate    - cool neutral gray SaaS, high precision, steel indigo accent
+   *   - forge    - neutral work surfaces with an indigo action color
    *   - zinc     - technical neutral, clean monochromatic surfaces
    *   - midnight - deep nocturnal blue-gray surfaces with electric cobalt accent
    *   - emerald  - fintech, sustainability, and accounting green ramp
@@ -83,6 +84,45 @@
     );
     --pl-color-accent: light-dark(var(--pl-brand-7), var(--pl-brand-4));
     --pl-color-accent-text: light-dark(white, oklch(16% 0.01 250deg));
+  }
+
+  /* Forge keeps navigation neutral and reserves indigo for actions and focus.
+     Density and color scheme remain independent of the palette. */
+  :where([data-pl-palette="forge"]) {
+    --pl-brand-1: oklch(97% 0.018 278deg);
+    --pl-brand-2: oklch(91% 0.045 278deg);
+    --pl-brand-3: oklch(82% 0.09 278deg);
+    --pl-brand-4: oklch(74% 0.13 278deg);
+    --pl-brand-5: oklch(62% 0.19 278deg);
+    --pl-brand-6: oklch(51% 0.21 278deg);
+    --pl-brand-7: oklch(43% 0.17 278deg);
+    --pl-brand-8: oklch(33% 0.12 278deg);
+    --pl-brand-9: oklch(22% 0.07 278deg);
+    --pl-color-bg: light-dark(oklch(97% 0 0deg), oklch(17% 0.003 270deg));
+    --pl-color-surface: light-dark(white, oklch(22% 0.004 270deg));
+    --pl-color-surface-2: light-dark(
+      oklch(95% 0 0deg),
+      oklch(26% 0.005 270deg)
+    );
+    --pl-color-border: light-dark(oklch(90% 0 0deg), oklch(36% 0.006 270deg));
+    --pl-color-text: light-dark(oklch(17% 0 0deg), oklch(96% 0 0deg));
+    --pl-color-text-muted: light-dark(oklch(43% 0 0deg), oklch(78% 0 0deg));
+    --pl-color-text-faint: light-dark(oklch(51% 0 0deg), oklch(70% 0 0deg));
+    --pl-color-accent: light-dark(var(--pl-brand-6), var(--pl-brand-4));
+    --pl-color-accent-text: light-dark(white, var(--pl-brand-9));
+    --pl-overlay-popover-bg: var(--pl-color-surface);
+    --pl-radius-control: var(--pl-radius-sm);
+    --pl-control-radius: var(--pl-radius-control);
+    --pl-radius-xl: var(--pl-radius-lg);
+    --pl-font-weight-bold: 600;
+    --pl-selection-ink: var(--pl-color-text);
+    --pl-selection-tint: var(--pl-color-text-muted);
+    --pl-avatar-bg: var(--pl-color-surface-2);
+    --pl-avatar-text: var(--pl-color-text);
+    --pl-badge-accent-bg: light-dark(var(--pl-brand-1), var(--pl-brand-9));
+    --pl-badge-accent-text: light-dark(var(--pl-brand-7), var(--pl-brand-3));
+    --pl-segment-radius: var(--pl-radius-md);
+    --pl-segment-active-text: var(--pl-color-text);
   }
 
   :where([data-pl-palette="zinc"]) {

@@ -44,7 +44,13 @@ test.describe("representative visual baselines", () => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
       await expect(page.locator("#main")).toBeVisible();
-      await expect(page).toHaveScreenshot(`${name}-mobile.png`, {
+      // Native font metrics change toolbar wrapping and shift the stacked
+      // settings navigation. Keep separate references instead of raising tolerance.
+      const platform =
+        name === "settings-console" && process.platform === "darwin"
+          ? "-darwin"
+          : "";
+      await expect(page).toHaveScreenshot(`${name}-mobile${platform}.png`, {
         animations: "disabled",
         maxDiffPixelRatio: 0.09,
       });

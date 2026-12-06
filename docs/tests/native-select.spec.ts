@@ -117,7 +117,7 @@ test("opt-in does not replace ordinary, multiple or listbox selects", async ({
   page,
 }) => {
   const plain = page.getByRole("combobox", { name: /^Plan / });
-  await expect(plain).toHaveCSS("appearance", "none");
+  await expect(plain).toHaveCSS("appearance", "auto");
   await plain.selectOption({ label: "Enterprise" });
   await expect(plain).toHaveValue("Enterprise");
   const select = page.locator('[name="priority"]');

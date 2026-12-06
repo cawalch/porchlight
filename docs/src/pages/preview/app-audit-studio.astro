@@ -1,4 +1,5 @@
 ---
+import MetricSummary from '../../components/MetricSummary.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewToolbar from '../../components/PreviewToolbar.astro';
 
@@ -46,29 +47,10 @@ const ledger = [
             <span class="pl-u-muted-sm">The retention clause and the limit override require dual approval.</span>
           </div>
         </div>
-        <div class="pl-c-banner__actions">
-          <kbd class="pl-c-kbd">⌘</kbd><kbd class="pl-c-kbd">⇧</kbd><kbd class="pl-c-kbd">A</kbd>
-        </div>
       </div>
     </div>
 
-    <div class="pl-l-grid" style="--pl-l-grid-min: 14rem; --pl-l-grid-gap: var(--pl-space-3);">
-      {kpis.map((kpi) => (
-        <article class="pl-c-kpi-card" data-tone={kpi.tone}>
-          <header class="pl-c-kpi-card__header">
-            <span class="pl-c-kpi-card__label">{kpi.label}</span>
-            <span class="pl-c-badge" data-tone={kpi.tone}>{kpi.trend}</span>
-          </header>
-          <div class="pl-c-kpi-card__metric">
-            <span class="pl-c-kpi-card__value pl-u-tabular-nums">{kpi.value}</span>
-            {kpi.unit && <span class="pl-c-kpi-card__suffix">{kpi.unit}</span>}
-          </div>
-          <footer class="pl-c-kpi-card__footer">
-            <span class="pl-u-muted-sm">vs prior quarter</span>
-          </footer>
-        </article>
-      ))}
-    </div>
+    <MetricSummary metrics={kpis} comparison="Change from the previous quarter" />
 
     <div class="pl-c-split-pane studio-split" data-orientation="horizontal" data-collapse="stack">
       <section class="pl-c-split-pane__pane pl-c-split-pane__pane--start">
@@ -126,10 +108,6 @@ const ledger = [
 <span class="pl-c-code-block__line" data-line="2" data-diff="remove">- days: 30</span>
 <span class="pl-c-code-block__line" data-line="3" data-diff="add">+ days: 90</span>
 <span class="pl-c-code-block__line" data-line="4" data-diff="add">+ legal_hold: true</span></code></pre>
-          </div>
-          <div class="pl-l-cluster" style="--pl-l-cluster-gap: var(--pl-space-2);">
-            <kbd class="pl-c-kbd">⌘</kbd><kbd class="pl-c-kbd">⇧</kbd><kbd class="pl-c-kbd">A</kbd>
-            <span class="pl-u-muted-sm">Approve finding</span>
           </div>
         </div>
       </section>

@@ -143,6 +143,13 @@ The footer metadata selectors are intentionally generic. Use them for account
 or session state when that is your product language, but the public API does
 not require the metadata to represent a user account.
 
+## Narrow app shells
+
+Below 60rem, a top-level item that starts with `.pl-c-nav__label` makes the
+sidebar stack above the main workspace. Long menus scroll independently.
+For an icon rail, put the icon first and give each link an accessible name.
+Explicit collapsed and autohide settings take precedence.
+
 ## Icons-only (collapsed sidebar)
 
 ```html

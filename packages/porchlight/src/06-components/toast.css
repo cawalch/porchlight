@@ -84,19 +84,12 @@
       gap: var(--pl-c-toast-gap);
       align-items: start;
       padding: var(--pl-c-toast-pad);
-
-      /* Floating surface: softened border + Liquid Glass. */
       border: 1px solid
         color-mix(in oklab, var(--pl-color-border), transparent 25%);
       border-inline-start: var(--pl-accent-bar-width) solid
         var(--pl-c-toast-tone);
       border-radius: var(--pl-c-toast-radius);
-      background: light-dark(
-        oklch(100% 0 0deg / 96%),
-        oklch(19% 0.01 55deg / 96%)
-      );
-      backdrop-filter: blur(var(--pl-backdrop-blur))
-        saturate(var(--pl-backdrop-saturate));
+      background: var(--pl-overlay-popover-bg);
       box-shadow: var(--pl-c-toast-shadow);
       pointer-events: auto;
 

@@ -133,6 +133,12 @@
     .pl-c-stat__spark {
       margin-block-start: var(--pl-space-1);
     }
+
+    .pl-c-stat__spark > svg {
+      display: block;
+      max-inline-size: 100%;
+      block-size: var(--pl-c-stat-spark-height, 2.25rem);
+    }
   }
 
   @media (forced-colors: active) {

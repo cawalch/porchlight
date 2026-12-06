@@ -219,6 +219,32 @@
     ) {
       inline-size: var(--pl-app-sidebar-collapsed, 3.5rem);
     }
+
+    /* A text-only destination disappears in an icon rail. Keep the links
+       above the workspace, with independent scrolling for long menus. */
+    :where(
+      .pl-l-app-shell:has(
+        > .pl-l-app-shell__sidebar:not(
+            [data-sidebar="autohide"],
+            [data-pl-sidebar="autohide"],
+            [data-sidebar="collapsed"]
+          )
+          .pl-c-nav__item:not(.pl-c-nav__item--child)
+          > .pl-c-nav__label:first-child
+      )
+    ) {
+      grid-template:
+        "topbar" auto
+        "sidebar" auto
+        "main" minmax(0, 1fr)
+        / minmax(0, 1fr);
+
+      & > :where(.pl-l-app-shell__sidebar) {
+        inline-size: 100%;
+        max-block-size: 25dvb;
+        overflow-block: auto;
+      }
+    }
   }
 
   /* --------------------------------------------------------------------- */
@@ -238,8 +264,20 @@
     min-block-size: 0;
   }
 
+  :where(.pl-l-desktop-shell .pl-l-app-shell__topbar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pl-space-2);
+    padding: var(--pl-space-2) var(--pl-space-3);
+    background: var(--pl-color-surface);
+    border-block-end: 1px solid var(--pl-color-border);
+  }
+
   :where(.pl-l-desktop-shell__titlebar) {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--pl-space-2);
     min-block-size: var(--pl-desktop-titlebar-size, 2.5rem);

@@ -24,8 +24,8 @@
       inline-size: var(--pl-c-avatar-size);
       block-size: var(--pl-c-avatar-size);
       border-radius: var(--pl-radius-pill);
-      background: var(--pl-color-accent);
-      color: var(--pl-color-accent-text);
+      background: var(--pl-avatar-bg, var(--pl-color-accent));
+      color: var(--pl-avatar-text, var(--pl-color-accent-text));
       font-size: calc(var(--pl-c-avatar-size) * 0.4);
       font-weight: var(--pl-font-weight-semibold);
       line-height: 1;

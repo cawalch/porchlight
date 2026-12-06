@@ -94,20 +94,25 @@
     }
 
     .pl-c-tree__item[aria-selected="true"] > .pl-c-tree__item-row {
-      background: color-mix(in oklab, var(--pl-color-accent), transparent 90%);
-      color: var(--pl-color-accent);
+      background: color-mix(
+        in oklab,
+        var(--pl-selection-tint, var(--pl-color-accent)),
+        transparent 90%
+      );
+      color: var(--pl-selection-ink, var(--pl-color-accent));
       font-weight: var(--pl-font-weight-semibold);
-      box-shadow: inset var(--pl-accent-bar-width) 0 0 var(--pl-color-accent);
+      box-shadow: inset var(--pl-accent-bar-width) 0 0
+        var(--pl-selection-ink, var(--pl-color-accent));
     }
 
     .pl-c-tree__item[aria-selected="true"] > .pl-c-tree__item-row:dir(rtl) {
       box-shadow: inset calc(-1 * var(--pl-accent-bar-width)) 0 0
-        var(--pl-color-accent);
+        var(--pl-selection-ink, var(--pl-color-accent));
     }
 
     .pl-c-tree__item[aria-current]:not([aria-current="false"])
       > .pl-c-tree__item-row {
-      color: var(--pl-color-accent);
+      color: var(--pl-selection-ink, var(--pl-color-accent));
       font-weight: var(--pl-font-weight-semibold);
     }
 
@@ -227,8 +232,12 @@
     .pl-c-tree__item[aria-selected="true"]
       > .pl-c-tree__item-row
       .pl-c-tree__badge {
-      background: color-mix(in oklab, var(--pl-color-accent), transparent 82%);
-      color: var(--pl-color-accent);
+      background: color-mix(
+        in oklab,
+        var(--pl-selection-tint, var(--pl-color-accent)),
+        transparent 82%
+      );
+      color: var(--pl-selection-ink, var(--pl-color-accent));
     }
 
     .pl-c-tree__actions {

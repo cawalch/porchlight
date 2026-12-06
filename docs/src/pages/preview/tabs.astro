@@ -20,7 +20,7 @@ const tabs = [
     on the tab and <code>[hidden]</code> on inactive panels.
   </p>
 
-  <div class="pl-c-tabs">
+  <div class="pl-c-tabs" data-preview-tabs>
     <div class="pl-c-tabs__list" role="tablist" aria-label="Account sections">
       {tabs.map((t) => (
         <button
@@ -100,19 +100,5 @@ const tabs = [
 </BaseLayout>
 
 <script>
-  // Docs-only tab switching. In a real app, this is your state handler.
-  document.querySelectorAll('.pl-c-tabs').forEach((group) => {
-    const tabs = group.querySelectorAll('.pl-c-tabs__tab');
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => {
-          const selected = t === tab;
-          t.setAttribute('aria-selected', String(selected));
-          t.setAttribute('tabindex', selected ? '0' : '-1');
-          const panel = group.querySelector(`#${t.getAttribute('aria-controls')}`);
-          if (panel) panel.toggleAttribute('hidden', !selected);
-        });
-      });
-    });
-  });
+  import '../../scripts/preview-tabs';
 </script>

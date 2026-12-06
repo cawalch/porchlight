@@ -52,16 +52,9 @@
       block-size: var(--pl-c-drawer-block);
       max-inline-size: 100vi;
       max-block-size: 100vb;
-
-      /* Liquid Glass: translucent surface with blur. */
-      background: light-dark(
-        oklch(100% 0 0deg / 96%),
-        oklch(19% 0.01 55deg / 96%)
-      );
-      backdrop-filter: blur(var(--pl-backdrop-blur))
-        saturate(var(--pl-backdrop-saturate));
+      background: var(--pl-overlay-popover-bg);
       color: var(--pl-color-text);
-      box-shadow: var(--pl-shadow-3);
+      box-shadow: var(--pl-shadow-2);
 
       /* Animation: slide + fade. Asymmetric: enters deliberately, exits snappily. */
       opacity: 0;
@@ -108,9 +101,6 @@
       }
     }
 
-    /* Backdrop scrim (native ::backdrop on popovers and dialogs). Stronger tint + blur
-       contrasts against the translucent drawer surface. Animates opacity on
-       enter and exit with allow-discrete to avoid harsh popping. */
     :scope::backdrop {
       opacity: 0;
       overflow: hidden;
@@ -145,8 +135,6 @@
       justify-content: space-between;
       gap: var(--pl-c-drawer-gap);
       padding: var(--pl-c-drawer-pad);
-
-      /* Softer divider  -  the Liquid Glass surface is already visually separated. */
       border-block-end: 1px solid
         color-mix(in oklab, var(--pl-color-border), transparent 40%);
     }

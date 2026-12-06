@@ -4,16 +4,11 @@ import Icon from '../../components/Icon.astro';
 
 // Kitchen-sink for .pl-c-button: every variant, key states, with icons, and the
 // density scaling (driven by [data-pl-density] on the group).
-const variants = ['primary', 'secondary', 'ghost'] as const;
+const variants = ['primary', 'secondary', 'danger', 'ghost'] as const;
 ---
 <BaseLayout title="Button · Porchlight">
   <h1>Button</h1>
-  <p>
-    The canonical action control: native <code>&lt;button&gt;</code>, token-driven
-    via <code>--pl-c-button-*</code> aliases. Variants set the fill; hover derives a
-    theme-aware shade via <code>color-mix()</code>; active gives a tactile dip.
-    All sizing comes from <code>--pl-control-*</code>, so density just works.
-  </p>
+  <p>Use a primary button for the main action and a danger button for destructive actions.</p>
 
   <h2>Variants</h2>
   <div class="pl-l-cluster row">

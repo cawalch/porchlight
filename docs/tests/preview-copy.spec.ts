@@ -16,3 +16,21 @@ test("preview toolbar copies framework markup to the clipboard", async ({
   expect(copied).toContain("pl-l-app-shell");
   expect(copied).not.toContain("pl-preview-toolbar");
 });
+
+test("preview controls reflect URL overrides and preserve them across density changes", async ({
+  page,
+}) => {
+  await page.goto("./preview/app-dashboard/?theme=dark&palette=slate");
+  await expect(page.locator('[data-control="theme"]')).toHaveValue("dark");
+  await expect(page.locator('[data-control="palette"]')).toHaveValue("slate");
+  await page.locator('[data-control="density"]').selectOption("comfortable");
+  await expect(page.locator("html")).toHaveAttribute("data-pl-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-pl-palette",
+    "slate",
+  );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-pl-density",
+    "comfortable",
+  );
+});

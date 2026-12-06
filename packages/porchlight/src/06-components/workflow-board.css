@@ -305,7 +305,6 @@
         var(--pl-radius-lg)
       );
       background: var(--pl-color-surface);
-      box-shadow: var(--pl-shadow-1);
       color: var(--pl-color-text);
       text-decoration: none;
       transition:
@@ -324,8 +323,6 @@
         var(--pl-color-accent),
         transparent 60%
       );
-      box-shadow: var(--pl-shadow-2);
-      transform: translateY(-1px);
     }
 
     :scope:focus-visible,

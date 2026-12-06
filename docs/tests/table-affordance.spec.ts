@@ -173,3 +173,55 @@ test("collapsed detail rows do not expose detail content", async ({ page }) => {
     expect(metric.paddingBlockEnd).toBe("0px");
   }
 });
+
+test("keyboard focus follows the row and frozen cell without selecting it", async ({
+  page,
+}) => {
+  await page.goto("./preview/data-table");
+  const row = page
+    .locator(".pl-c-table tbody tr:has(input[type=checkbox])")
+    .nth(1);
+  const sticky = row.locator(".pl-c-table__sticky-col");
+  const fills = () =>
+    Promise.all(
+      [row, sticky].map((el) =>
+        el.evaluate((node) => getComputedStyle(node).backgroundColor),
+      ),
+    );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const initial = await fills();
+  await row.hover();
+  await row.evaluate((el) =>
+    Promise.all(
+      el
+        .getAnimations({ subtree: true })
+        .map((animation) => animation.finished),
+    ),
+  );
+  const hover = await fills();
+  await page.mouse.move(0, 0);
+  await page.keyboard.press("Tab");
+  await row.getByRole("checkbox").focus();
+  await expect.poll(fills).toEqual(hover);
+  expect(hover[0]).not.toEqual(initial[0]);
+  expect(hover[1]).not.toEqual(initial[1]);
+  await expect(row).not.toHaveAttribute("aria-selected", "true");
+});
+
+test("narrow inbox keeps dates visible and wraps long identifiers", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("./preview/app-inbox");
+  const wrap = page.locator(".pl-c-table-wrap");
+  await wrap.evaluate((node) => {
+    node.setAttribute("data-overflow", "truncate");
+    node.querySelector("tbody strong")!.textContent = "x".repeat(100);
+  });
+  const cell = wrap.locator("tbody td").first();
+  await expect(cell).toHaveCSS("white-space", "normal");
+  await expect(cell).toHaveCSS("overflow", "visible");
+  expect(
+    await wrap.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+});

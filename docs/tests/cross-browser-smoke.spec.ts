@@ -16,6 +16,24 @@ test.describe("cross-browser application smoke", () => {
     expect(overflows).toBe(false);
   });
 
+  test("drawer selects respect the control height in dark mode", async ({
+    page,
+  }) => {
+    await page.goto("./preview/drawer/?theme=dark");
+    await page.locator('[popovertarget="drawer-end"]').first().click();
+    const drawer = page.locator("#drawer-end");
+    const apply = drawer.getByRole("button", { name: "Apply" });
+    const minimum = await apply.evaluate(
+      (button) => button.getBoundingClientRect().height,
+    );
+    await expect(drawer.locator("select")).toHaveCount(2);
+    for (const select of await drawer.locator("select").all()) {
+      expect(
+        await select.evaluate((field) => field.getBoundingClientRect().height),
+      ).toBeGreaterThanOrEqual(minimum);
+    }
+  });
+
   test("native dialog opens and closes", async ({ page }) => {
     await page.goto("./preview/dialog");
     await page.locator("[data-open='confirm-dialog']").click();
@@ -135,4 +153,203 @@ test.describe("cross-browser application smoke", () => {
       ),
     ).toBe(false);
   });
+});
+
+test("command search previews options and records only runs", async ({
+  page,
+}) => {
+  await page.goto("./preview/app-command-workspace");
+  const palette = page.locator("#workspace-command");
+  const recent = page.locator("[data-recent-commands]");
+  const before = await recent.textContent();
+  await expect(palette).toBeHidden();
+  await page.locator("[data-command-trigger]").click();
+  const search = palette.getByRole("combobox");
+  await search.fill("missing queue");
+  await expect(palette.getByText("No matching commands.")).toBeVisible();
+  await search.press("Enter");
+  await expect(palette).toBeVisible();
+  await search.fill("Exports");
+  await expect(palette.getByRole("option")).toHaveCount(1);
+  await search.press("Enter");
+  await expect(palette).toBeHidden();
+  await expect(page.locator("[data-detail-title]")).toHaveText(
+    "Freeze export jobs",
+  );
+  expect(await recent.textContent()).toBe(before);
+  await page.locator("[data-run-selected]").first().click();
+  await expect(recent.locator(".pl-c-chip").first()).toHaveText(
+    "Freeze export jobs",
+  );
+  await expect(page.locator("[data-toast]")).toHaveAttribute(
+    "data-visible",
+    "",
+  );
+});
+
+test("treasury actions follow visible selections and preserve currencies", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("./preview/app-reporting-dashboard");
+  const region = page.locator("[data-batch-preview]");
+  const bar = region.locator(".pl-c-action-bar");
+  await expect(bar).toBeHidden();
+  await region.getByLabel("Select TX-9481").check();
+  await region.getByLabel("Select TX-9482").check();
+  await expect(bar).toContainText(
+    "2 selected · USD $2,450,000.00 · EUR €1,820,000.00",
+  );
+  await expect(region.locator("thead input")).toHaveJSProperty(
+    "indeterminate",
+    true,
+  );
+  await region.locator("input[type=search]").fill("Paris");
+  await expect(bar).toContainText("1 selected · EUR");
+  await expect(region.locator("thead input")).toBeChecked();
+  await region.locator("[data-clear-selection]").click();
+  await expect(bar).toBeHidden();
+});
+
+test("expanded details stay in view while columns scroll in either direction", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./preview/data-table");
+  const wrap = page.locator(".pl-c-table-wrap").first();
+  for (const dir of ["ltr", "rtl"]) {
+    const bounds = await wrap.evaluate((el, dir) => {
+      el.setAttribute("dir", dir);
+      el.scrollLeft = dir === "rtl" ? -220 : 220;
+      const outer = el.getBoundingClientRect();
+      const inner = el
+        .querySelector(
+          ".pl-c-table__detail[data-open] .pl-c-table__detail-inner",
+        )!
+        .getBoundingClientRect();
+      return [
+        Math.abs(el.scrollLeft),
+        inner.left - outer.left,
+        outer.right - inner.right,
+      ];
+    }, dir);
+    expect(bounds[0]).toBeGreaterThan(100);
+    expect(bounds[1]).toBeGreaterThanOrEqual(-1);
+    expect(bounds[2]).toBeGreaterThanOrEqual(-1);
+  }
+});
+
+test("text-first sidebar links stay usable at phone width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./preview/app-settings-console/?palette=forge&theme=dark");
+  const sidebar = page.locator(".pl-l-app-shell__sidebar");
+  const account = sidebar.getByRole("link", { name: "Account", exact: true });
+  await expect(account.locator(".pl-c-nav__label")).toBeVisible();
+  await account.focus();
+  await expect(account).toBeFocused();
+  const nav = await sidebar.boundingBox();
+  const main = await page.locator(".pl-l-app-shell__main").boundingBox();
+  expect(nav!.y + nav!.height).toBeLessThanOrEqual(main!.y + 1);
+});
+
+test("Forge segments fit a narrow pane and retain keyboard selection", async ({
+  page,
+}) => {
+  await page.goto("./preview/segmented/?palette=forge&theme=dark");
+  const group = page.getByRole("radiogroup", { name: "View mode" });
+  await group.evaluate((el) => {
+    el.style.inlineSize = "9rem";
+    el.querySelector("label:last-child span")!.textContent =
+      "Unassigned requests";
+  });
+  expect(
+    await group.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  const radios = group.getByRole("radio");
+  await radios.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(radios.nth(1)).toBeChecked();
+  await expect(group.locator("label span").nth(1)).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
+});
+
+test("attached settings tabs meet their panel and reveal linked sections", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./preview/app-settings-console/?palette=forge&theme=dark");
+  const tabs = page.getByRole("tablist", { name: "Settings groups" });
+  const general = tabs.getByRole("tab", { name: "General" });
+  await general.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#panel-activity")).toBeVisible();
+  await expect(page.locator("#panel-settings")).toBeHidden();
+  const edge = await tabs.evaluate((list) => {
+    const tab = list.querySelector('[aria-selected="true"]')!;
+    const panel = document.getElementById(tab.getAttribute("aria-controls")!)!;
+    return (
+      panel.getBoundingClientRect().top - tab.getBoundingClientRect().bottom
+    );
+  });
+  expect(edge).toBeCloseTo(-1, 0);
+  await page.keyboard.press("End");
+  await page.getByRole("link", { name: "Review security settings" }).click();
+  await expect(general).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#security")).toBeVisible();
+});
+
+test("process inspector follows RTL keyboard direction and keeps selection visible", async ({
+  page,
+}) => {
+  await page.goto("./preview/app-process-builder/?palette=forge");
+  await page.locator("html").evaluate((el) => el.setAttribute("dir", "rtl"));
+  const tabs = page.getByRole("tablist", { name: "Inspector panels" });
+  await tabs.getByRole("tab", { name: "Settings" }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#panel-validation")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.locator("#panel-trace")).toBeVisible();
+  await expect(page.locator("#tab-trace")).toBeFocused();
+});
+
+test("record values share a column and stack in narrow panels", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("./preview/app-record-detail/?palette=forge");
+  const list = page.locator("#record-overview .pl-c-description").first();
+  const values = list.locator("dd");
+  const starts = await values.evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect().left),
+  );
+  expect(starts.length).toBeGreaterThan(1);
+  expect(Math.max(...starts) - Math.min(...starts)).toBeLessThan(1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const label = await list.locator("dt").first().boundingBox();
+  const value = await values.first().boundingBox();
+  expect(value!.y).toBeGreaterThanOrEqual(label!.y + label!.height);
+  expect(value!.x).toBeCloseTo(label!.x, 0);
+});
+
+test("compact desktop navigation keeps names and separates actions from content", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./preview/app-desktop/?palette=forge&theme=dark");
+  const link = page
+    .locator(".pl-c-nav__item")
+    .filter({ hasText: "Services" })
+    .first();
+  await link.evaluate((el) => el.removeAttribute("title"));
+  await expect(link).toHaveAccessibleName("Services");
+  const bar = page.locator(".pl-l-app-shell__topbar").first();
+  const actions = await bar
+    .getByRole("button", { name: "Declare incident" })
+    .boundingBox();
+  const bounds = await bar.boundingBox();
+  expect(actions!.y + actions!.height).toBeLessThan(bounds!.y + bounds!.height);
 });

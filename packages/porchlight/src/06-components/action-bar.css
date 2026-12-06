@@ -21,7 +21,7 @@
  *     <div class="pl-c-action-bar__actions">
  *       <button type="button" class="pl-c-button" data-variant="ghost" data-size="sm">Export</button>
  *       <button type="button" class="pl-c-button" data-variant="ghost" data-size="sm">Archive</button>
- *       <button type="button" class="pl-c-button" data-tone="danger" data-variant="ghost" data-size="sm">Delete</button>
+ *       <button type="button" class="pl-c-button" data-variant="danger" data-size="sm">Delete</button>
  *     </div>
  *     <button type="button" class="pl-c-action-bar__dismiss" aria-label="Deselect all">
  *       <svg aria-hidden="true" viewBox="0 0 16 16">...</svg>
@@ -43,7 +43,7 @@
       padding-block: var(--pl-c-action-bar-pad-block);
       padding-inline: var(--pl-c-action-bar-pad-inline);
 
-      /* Floating pill layout anchored to bottom-center of viewport by default. */
+      /* Floating toolbar anchored to bottom-center of viewport by default. */
       position: fixed;
       inset-block-end: var(--pl-space-6);
       inset-inline: 0;
@@ -51,16 +51,12 @@
       inline-size: fit-content;
       max-inline-size: calc(100vi - var(--pl-space-4));
       z-index: var(--pl-z-fixed);
-
-      /* Liquid Glass floating surface. */
       border: 1px solid
         color-mix(in oklab, var(--pl-color-border), transparent 30%);
-      border-radius: var(--pl-radius-pill);
+      border-radius: var(--pl-radius-lg);
       background: var(--pl-overlay-popover-bg);
-      backdrop-filter: blur(var(--pl-backdrop-blur))
-        saturate(var(--pl-backdrop-saturate));
       color: var(--pl-color-text);
-      box-shadow: var(--pl-shadow-4);
+      box-shadow: var(--pl-shadow-2);
 
       /* Default state: hidden and stowed below the fold. */
       opacity: 0;
@@ -86,6 +82,7 @@
       margin-inline: 0;
       max-inline-size: 100%;
       z-index: var(--pl-z-raised);
+      box-shadow: none;
     }
 
     .pl-c-action-bar__lead {
@@ -94,17 +91,11 @@
       gap: var(--pl-space-2);
       font-size: var(--pl-text-sm);
       font-weight: var(--pl-font-weight-medium);
-      white-space: nowrap;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
     }
 
     .pl-c-action-bar__count {
-      display: inline-flex;
-      align-items: center;
-      padding-block: 0.125rem;
-      padding-inline: var(--pl-space-2);
-      border-radius: var(--pl-radius-pill);
-      background: color-mix(in oklab, var(--pl-color-accent), transparent 85%);
-      color: var(--pl-color-accent);
       font-size: var(--pl-text-xs);
       font-weight: var(--pl-font-weight-semibold);
       font-variant-numeric: tabular-nums;

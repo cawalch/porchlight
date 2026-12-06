@@ -28,7 +28,6 @@
         color-mix(in oklab, var(--pl-color-border), transparent 18%);
       border-radius: var(--pl-c-chart-radius);
       background: var(--pl-color-surface);
-      box-shadow: var(--pl-shadow-1);
       color: var(--pl-color-text);
     }
 

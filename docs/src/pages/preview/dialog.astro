@@ -4,15 +4,9 @@ import Icon from '../../components/Icon.astro';
 ---
 <BaseLayout title="Dialog · Porchlight">
   <h1>Dialog</h1>
-  <p>
-    A modal dialog for confirmations, forms, and detail views. Uses the native
-    <code>&lt;dialog&gt;</code> element with <code>showModal()</code> (top-layer,
-    modal focus trap, Esc to close). The <code>::backdrop</code> pseudo-element
-    provides the scrim. Enter/exit animation via <code>@starting-style</code>.
-  </p>
+  <p>Use a dialog when someone must make a decision or finish a short form before continuing.</p>
 
   <h2>Confirmation dialog</h2>
-  <p>The canonical SaaS pattern: a destructive confirmation.</p>
   <div class="demo-row">
     <button
       class="pl-c-button"
@@ -26,7 +20,6 @@ import Icon from '../../components/Icon.astro';
   </div>
 
   <h2>Form dialog</h2>
-  <p>A modal form: create/edit flows that don't deserve a full page.</p>
   <div class="demo-row">
     <button
       class="pl-c-button"
@@ -39,9 +32,9 @@ import Icon from '../../components/Icon.astro';
     </button>
   </div>
 
-  <dialog class="pl-c-dialog" id="confirm-dialog" closedby="any">
+  <dialog class="pl-c-dialog" id="confirm-dialog" aria-labelledby="confirm-title" closedby="any">
     <header class="pl-c-dialog__header">
-      <h2 class="pl-c-dialog__title">Delete account?</h2>
+      <h2 class="pl-c-dialog__title" id="confirm-title">Delete account?</h2>
       <button
         class="pl-c-dialog__close"
         type="button"
@@ -52,17 +45,17 @@ import Icon from '../../components/Icon.astro';
       >✕</button>
     </header>
     <div class="pl-c-dialog__body">
-      <p>This will permanently delete the workspace and all its data. This action cannot be undone.</p>
+      <p>Deleting your account permanently removes your data. You cannot undo this action.</p>
     </div>
     <footer class="pl-c-dialog__footer">
       <button class="pl-c-button" data-variant="ghost" data-close commandfor="confirm-dialog" command="close">Cancel</button>
-      <button class="pl-c-button" data-variant="danger" data-close commandfor="confirm-dialog" command="close">Delete</button>
+      <button class="pl-c-button" data-variant="danger" data-close commandfor="confirm-dialog" command="close">Delete account</button>
     </footer>
   </dialog>
 
-  <dialog class="pl-c-dialog" id="form-dialog" style="--pl-c-dialog-size: 36rem;" closedby="any">
+  <dialog class="pl-c-dialog" id="form-dialog" aria-labelledby="form-title" style="--pl-c-dialog-size: 36rem;" closedby="any">
     <header class="pl-c-dialog__header">
-      <h2 class="pl-c-dialog__title">New workspace</h2>
+      <h2 class="pl-c-dialog__title" id="form-title">New workspace</h2>
       <button
         class="pl-c-dialog__close"
         type="button"

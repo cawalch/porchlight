@@ -27,16 +27,12 @@ const assets = [
           </ol>
         </nav>
       </div>
-      <div class="pl-c-toolbar__group">
-        <span class="pl-c-badge" data-tone="success">Inventory synced</span>
-        <button class="pl-c-button" data-variant="ghost" data-size="sm"><kbd class="pl-c-kbd">⌘K</kbd> Quick jump</button>
-      </div>
     </header>
 
     <aside class="pl-l-app-shell__sidebar">
       <nav class="pl-c-nav" aria-label="Inventory navigation">
-        <a class="pl-c-nav__item" href="#iam-explorer" aria-current="page">IAM Hierarchy</a>
-        <a class="pl-c-nav__item" href="#inventory">Asset inventory</a>
+        <a class="pl-c-nav__item" href="#iam-explorer">IAM Hierarchy</a>
+        <a class="pl-c-nav__item" href="#assets-title">Asset inventory</a>
         <a class="pl-c-nav__item" href="#review-plan">Review plan</a>
         <a class="pl-c-nav__item" href="#coverage">Coverage</a>
       </nav>
@@ -54,7 +50,6 @@ const assets = [
         <div class="pl-c-toolbar" style="padding-inline: 0; border: none; background: transparent;">
           <div class="pl-c-toolbar__group">
             <h2 class="pl-c-card__title" id="iam-hierarchy-title">Multi-cloud identity hierarchy</h2>
-            <span class="pl-c-badge" data-tone="accent">Miller Columns</span>
           </div>
           <div class="pl-c-toolbar__group">
             <span class="pl-u-muted-sm">Drill down across cloud accounts, roles, and attached policies.</span>
@@ -65,7 +60,7 @@ const assets = [
           <!-- Column 1: Cloud Accounts -->
           <div class="pl-c-miller-columns__column">
             <header class="pl-c-miller-columns__column-header">
-              <h3 class="pl-c-miller-columns__column-title">Cloud Accounts</h3>
+              <h3 class="pl-c-miller-columns__column-title" id="root">Cloud Accounts</h3>
               <span class="pl-c-badge" data-size="sm">4</span>
             </header>
             <div class="pl-c-miller-columns__column-body">
@@ -105,7 +100,7 @@ const assets = [
           <!-- Column 2: Identity Tiers -->
           <div class="pl-c-miller-columns__column">
             <header class="pl-c-miller-columns__column-header">
-              <h3 class="pl-c-miller-columns__column-title">IAM Identity Tiers</h3>
+              <h3 class="pl-c-miller-columns__column-title" id="aws-prod">IAM Identity Tiers</h3>
               <span class="pl-c-badge" data-size="sm">4</span>
             </header>
             <div class="pl-c-miller-columns__column-body">
@@ -138,7 +133,7 @@ const assets = [
           <!-- Column 3: Attached Policies -->
           <div class="pl-c-miller-columns__column">
             <header class="pl-c-miller-columns__column-header">
-              <h3 class="pl-c-miller-columns__column-title">Attached Policies</h3>
+              <h3 class="pl-c-miller-columns__column-title" id="iam">Attached Policies</h3>
               <span class="pl-c-badge" data-size="sm">4</span>
             </header>
             <div class="pl-c-miller-columns__column-body">
@@ -327,6 +322,24 @@ const assets = [
     min-inline-size: 0;
     max-inline-size: 100%;
     overflow-x: auto;
+  }
+  @media (width < 60rem) {
+    .inventory {
+      grid-template:
+        "topbar" auto
+        "sidebar" auto
+        "main" minmax(0, 1fr)
+        / minmax(0, 1fr);
+    }
+    .inventory .pl-l-app-shell__sidebar {
+      inline-size: auto;
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--pl-color-border);
+    }
+    .inventory .pl-c-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (width < 48rem) { .inventory .pl-l-app-shell__main { padding: var(--pl-space-4); } }
   .inventory-stat { display: block; margin-block-start: var(--pl-space-2); font-size: var(--pl-text-2xl); }

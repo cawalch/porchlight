@@ -5,9 +5,9 @@ status: stable
 since: 0.15.0
 ---
 
-The `.pl-c-action-bar` provides a floating batch action bar designed for enterprise tables, list views, and card grids. It surfaces context-sensitive bulk operations (such as Export, Tag, Archive, and Delete) without permanently occupying vertical viewport space.
+Use an action bar for operations on selected records. Place it beside the table or inside the selection region. CSS reveals it when a checkbox is checked. The application updates the count and handles actions. Use an inline bar when floating controls would cover the records under review.
 
-Built on SOTA CSS capabilities, `.pl-c-action-bar` features **pure-CSS reactive activation via `:has(:checked)`**: placing the bar adjacent to or inside any table or container with selectable checkboxes activates the bar seamlessly with zero runtime JavaScript. It also supports explicit display via `[data-open]` and top-layer invocation through the native HTML Popover API (`:popover-open`).
+You can also control visibility with `data-open` or the native Popover API.
 
 ## Semantic HTML
 
@@ -91,17 +91,17 @@ Built on SOTA CSS capabilities, `.pl-c-action-bar` features **pure-CSS reactive 
 
 ## Class contract
 
-| Selector                    | Role                                                                      |
-| --------------------------- | ------------------------------------------------------------------------- |
-| `.pl-c-action-bar`          | Floating action pill with liquid-glass backdrop blur and specular border. |
-| `.pl-c-action-bar__lead`    | Leading area for selection context and counts.                            |
-| `.pl-c-action-bar__count`   | Semantic count pill or badge with accent tint.                            |
-| `.pl-c-action-bar__divider` | Subtle vertical hairline separator between context and action buttons.    |
-| `.pl-c-action-bar__actions` | Inline button cluster hosting batch actions.                              |
-| `.pl-c-action-bar__dismiss` | Accessible circular dismiss/deselect button.                              |
+| Selector                    | Role                                                                   |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `.pl-c-action-bar`          | Groups actions for the current selection.                              |
+| `.pl-c-action-bar__lead`    | Leading area for selection context and counts.                         |
+| `.pl-c-action-bar__count`   | Selection count and optional context.                                  |
+| `.pl-c-action-bar__divider` | Subtle vertical hairline separator between context and action buttons. |
+| `.pl-c-action-bar__actions` | Inline button cluster hosting batch actions.                           |
+| `.pl-c-action-bar__dismiss` | Accessible circular dismiss/deselect button.                           |
 
 ## Positioning & Variants
 
-- **Fixed floating pill (default)**: Anchors horizontally centered above the viewport bottom with `position: fixed`, `max-inline-size: min(calc(100vw - 2rem), 48rem)`, and high z-index elevation.
+- **Fixed toolbar (default)**: Anchors horizontally centered above the viewport bottom with `position: fixed`, `max-inline-size: calc(100vi - var(--pl-space-4))`, and high z-index elevation.
 - **Sticky container variant (`[data-position="sticky"]`)**: Sticks to the bottom edge of a scrollable table or workflow panel.
 - **Inline variant (`[data-position="inline"]`)**: Renders inline without fixed viewport positioning.

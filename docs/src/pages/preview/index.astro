@@ -120,7 +120,7 @@ const standalonePreviewMeta: Record<string, { title: string; description: string
   },
   'app-telemetry-cockpit': {
     title: 'Cloud Telemetry & Incident War Room',
-    description: 'Flagship enterprise SaaS operations cockpit with Industrial & Editorial Precision styling, KPI cards, audit stream, code diffs, property list, and Chrome 2026 CSS features.',
+    description: 'Inspect service metrics, audit events, and configuration changes.',
   },
   dashboard: {
     title: 'Dashboard',
@@ -132,79 +132,15 @@ const standalonePreviewMeta: Record<string, { title: string; description: string
   },
 };
 
-const featuredArchetypes = [
-  {
-    title: 'Fintech Treasury & Capital Operations',
-    slug: 'app-reporting-dashboard',
-    domain: 'Fintech · Treasury',
-    palette: 'Emerald',
-    density: 'Compact',
-    paletteKey: 'emerald',
-    description: 'Multi-currency cash desk with dual capital dials, filter builder, and ISO wire batch actions.',
-  },
-  {
-    title: 'Cloud Telemetry & Incident War Room',
-    slug: 'app-telemetry-cockpit',
-    domain: 'Cloud Ops · SRE',
-    palette: 'Midnight',
-    density: 'Dense',
-    paletteKey: 'midnight',
-    description: 'Mission-critical telemetry console with dark mode, cluster saturation gauges, incident banner, and YAML diffs.',
-  },
-  {
-    title: 'Quantitative Trading Terminal',
-    slug: 'app-dense',
-    domain: 'Quant · HFT Trading',
-    palette: 'Zinc',
-    density: 'Dense',
-    paletteKey: 'zinc',
-    description: 'High-frequency order routing terminal with depth order book, tactile hotkeys, and batch split-buttons.',
-  },
-  {
-    title: 'AI Agent Pipeline Studio',
-    slug: 'app-process-builder',
-    domain: 'AI · Orchestration',
-    palette: 'Zinc',
-    density: 'Compact',
-    paletteKey: 'zinc',
-    description: 'Multi-agent evaluation workflow studio with stepper gates, auto-expanding textarea, and tag-input.',
-  },
-  {
-    title: 'Cloud IAM & Asset Explorer',
-    slug: 'app-asset-inventory',
-    domain: 'Security · Cloud IAM',
-    palette: 'Slate',
-    density: 'Compact',
-    paletteKey: 'slate',
-    description: 'Multi-cloud identity hierarchy explorer with 3-column miller columns and subgrid property list.',
-  },
-  {
-    title: 'Customer 360 & Renewal Hub',
-    slug: 'app-record-detail',
-    domain: 'Enterprise CRM · CS',
-    palette: 'Amber',
-    density: 'Comfortable',
-    paletteKey: 'default',
-    description: 'Strategic account health workspace with KPI stats, touchpoint timeline, and contract accordion.',
-  },
-  {
-    title: 'Regulatory Risk & Audit Studio',
-    slug: 'app-audit-studio',
-    domain: 'GRC · Basel III',
-    palette: 'Slate',
-    density: 'Compact',
-    paletteKey: 'slate',
-    description: 'Capital adequacy risk studio with immutable regulatory ledger and subgrid counterparty inspector.',
-  },
-  {
-    title: 'Enterprise Settings Console',
-    slug: 'app-settings-console',
-    domain: 'Enterprise · Admin',
-    palette: 'Zinc',
-    density: 'Compact',
-    paletteKey: 'zinc',
-    description: 'Multi-tenant administrative console with domain allowlist tag-input, security switches, and feedback toasts.',
-  },
+const featuredExamples = [
+  { slug: 'app-reporting-dashboard', title: 'Treasury', description: 'Review cash balances and wire batches across currencies.' },
+  { slug: 'app-telemetry-cockpit', title: 'Incident response', description: 'Trace checkout errors through cluster metrics, events, and configuration changes.' },
+  { slug: 'app-dense', title: 'Trading terminal', description: 'Compare orders with market depth and route batches.' },
+  { slug: 'app-process-builder', title: 'Agent evaluation', description: 'Review evaluation steps, instructions, and tags.' },
+  { slug: 'app-asset-inventory', title: 'Cloud inventory', description: 'Browse cloud identities and inspect permissions.' },
+  { slug: 'app-record-detail', title: 'Account renewals', description: 'Review account activity, contract terms, and renewal dates.' },
+  { slug: 'app-audit-studio', title: 'Risk review', description: 'Check capital exposure and review policy changes.' },
+  { slug: 'app-settings-console', title: 'Organization settings', description: 'Manage domain access and security settings.' },
 ];
 
 const standalonePreviews = previewSlugs
@@ -224,7 +160,6 @@ const plannedCount = components.filter((component) => component.data.status === 
 <BaseLayout title="Examples · Porchlight">
   <section class="preview-hero" aria-labelledby="preview-title">
     <div>
-      <p class="preview-eyebrow">Components and layouts</p>
       <h1 id="preview-title">Examples</h1>
       <p>
         Try individual controls, layout primitives, and complete applications.
@@ -262,31 +197,17 @@ const plannedCount = components.filter((component) => component.data.status === 
   <section class="preview-spotlight" aria-labelledby="spotlight-title" data-preview-spotlight>
     <header class="preview-spotlight__header">
       <div>
-        <p class="preview-eyebrow">Production-Grade Compositions</p>
-        <h2 id="spotlight-title">Featured Application Archetypes</h2>
+        <h2 id="spotlight-title">Application examples</h2>
       </div>
-      <span class="preview-spotlight__count">8 Reimagined Archetypes</span>
     </header>
-    <div class="preview-archetypes-grid">
-      {featuredArchetypes.map((arch) => (
-        <article class="preview-archetype-card">
-          <div class="preview-archetype-card__top">
-            <span class="preview-archetype-card__domain">{arch.domain}</span>
-            <div class="preview-archetype-card__badges">
-              <span class="pl-c-badge" data-tone="neutral" data-size="sm">{arch.palette}</span>
-              <span class="pl-c-badge" data-tone="neutral" data-size="sm">{arch.density}</span>
-            </div>
-          </div>
-          <h3 class="preview-archetype-card__title">
-            <a href={`${b}preview/${arch.slug}`}>{arch.title}</a>
+    <div class="preview-examples-grid">
+      {featuredExamples.map((example) => (
+        <div>
+          <h3 class="preview-example-title">
+            <a href={`${b}preview/${example.slug}`}>{example.title}</a>
           </h3>
-          <p class="preview-archetype-card__desc">{arch.description}</p>
-          <div class="preview-archetype-card__footer">
-            <a class="preview-archetype-card__cta" href={`${b}preview/${arch.slug}`}>
-              Launch Archetype &rarr;
-            </a>
-          </div>
-        </article>
+          <p class="pl-u-muted-sm">{example.description}</p>
+        </div>
       ))}
     </div>
   </section>
@@ -296,7 +217,6 @@ const plannedCount = components.filter((component) => component.data.status === 
   <section class="preview-section" aria-labelledby="preview-foundations" data-preview-section>
     <header class="preview-section__header">
       <div>
-        <p class="preview-eyebrow">Framework layer</p>
         <h2 id="preview-foundations">Foundations</h2>
       </div>
       <span>{foundations.length} pages</span>
@@ -326,7 +246,6 @@ const plannedCount = components.filter((component) => component.data.status === 
   <section class="preview-section" aria-labelledby="preview-components" data-preview-section>
     <header class="preview-section__header">
       <div>
-        <p class="preview-eyebrow">Generated from docs</p>
         <h2 id="preview-components">Components</h2>
       </div>
       <span>{stableCount} stable / {experimentalCount} experimental / {plannedCount} planned</span>
@@ -359,7 +278,6 @@ const plannedCount = components.filter((component) => component.data.status === 
   <section class="preview-section" aria-labelledby="preview-patterns" data-preview-section>
     <header class="preview-section__header">
       <div>
-        <p class="preview-eyebrow">Application recipes</p>
         <h2 id="preview-patterns">Application patterns</h2>
       </div>
       <span>{patterns.length} documented patterns</span>
@@ -393,7 +311,6 @@ const plannedCount = components.filter((component) => component.data.status === 
     <section class="preview-section" aria-labelledby="preview-examples" data-preview-section>
       <header class="preview-section__header">
         <div>
-          <p class="preview-eyebrow">Composed screens</p>
         <h2 id="preview-examples">More examples</h2>
         </div>
         <span>{standalonePreviews.length} pages</span>
@@ -505,37 +422,12 @@ const plannedCount = components.filter((component) => component.data.status === 
     gap: var(--pl-space-4);
     align-items: stretch;
     padding: var(--pl-space-4);
-    border: 1px solid var(--pl-color-border);
-    border-radius: var(--pl-radius-2xl);
-    background:
-      linear-gradient(
-        135deg,
-        color-mix(in oklab, var(--pl-color-surface), var(--pl-color-accent) 5%),
-        color-mix(in oklab, var(--pl-color-surface-2), transparent 18%)
-      );
-    box-shadow: var(--pl-shadow-2);
   }
 
   .preview-hero > div {
     display: grid;
     align-content: end;
     padding: var(--pl-space-6);
-    border-radius: var(--pl-radius-xl);
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in oklab, var(--pl-color-surface), transparent 12%),
-        transparent
-      );
-  }
-
-  .preview-eyebrow {
-    margin-block-end: var(--pl-space-2);
-    color: var(--pl-color-accent);
-    font-size: var(--pl-text-xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .preview-hero h1 {
@@ -544,7 +436,7 @@ const plannedCount = components.filter((component) => component.data.status === 
     line-height: var(--pl-leading-tight);
   }
 
-  .preview-hero p:not(.preview-eyebrow) {
+  .preview-hero p {
     max-inline-size: 58rem;
     color: var(--pl-color-text-muted);
     font-size: var(--pl-text-lg);
@@ -631,106 +523,19 @@ const plannedCount = components.filter((component) => component.data.status === 
     margin-block: 0;
   }
 
-  .preview-spotlight__count {
-    color: var(--pl-color-text-muted);
-    font-size: var(--pl-text-sm);
-    font-weight: 500;
-  }
-
-  .preview-archetypes-grid {
+  .preview-examples-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
     gap: var(--pl-space-4);
   }
 
-  .preview-archetype-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: var(--pl-space-4);
-    border: 1px solid var(--pl-color-border);
-    border-radius: var(--pl-radius-xl);
-    background: var(--pl-color-surface);
-    box-shadow: var(--pl-shadow-1);
-    transition:
-      transform var(--pl-duration-1) ease,
-      border-color var(--pl-duration-1) ease,
-      box-shadow var(--pl-duration-1) ease;
-  }
-
-  .preview-archetype-card:hover {
-    border-color: color-mix(in oklab, var(--pl-color-accent), var(--pl-color-border) 60%);
-    box-shadow: var(--pl-shadow-2);
-    transform: translateY(-2px);
-  }
-
-  .preview-archetype-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--pl-space-2);
-    margin-block-end: var(--pl-space-2);
-  }
-
-  .preview-archetype-card__domain {
-    font-size: var(--pl-text-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--pl-color-accent);
-  }
-
-  .preview-archetype-card__badges {
-    display: inline-flex;
-    gap: var(--pl-space-1);
-  }
-
-  .preview-archetype-card__title {
+  .preview-example-title {
     margin: 0;
-    margin-block-end: var(--pl-space-2);
     font-size: var(--pl-text-md);
-    font-weight: 700;
-    line-height: var(--pl-leading-tight);
   }
 
-  .preview-archetype-card__title a {
-    color: var(--pl-color-text);
-    text-decoration: none;
-  }
-
-  .preview-archetype-card__title a:hover {
-    color: var(--pl-color-accent);
-  }
-
-  .preview-archetype-card__desc {
-    margin: 0;
-    font-size: var(--pl-text-sm);
-    color: var(--pl-color-text-muted);
-    line-height: var(--pl-leading-normal);
-    flex: 1 0 auto;
-    margin-block-end: var(--pl-space-3);
-  }
-
-  .preview-archetype-card__footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-block-start: var(--pl-space-2);
-    border-block-start: 1px solid var(--pl-color-border);
-  }
-
-  .preview-archetype-card__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--pl-space-1);
-    font-size: var(--pl-text-xs);
-    font-weight: 700;
-    color: var(--pl-color-accent);
-    text-decoration: none;
-  }
-
-  .preview-archetype-card__cta:hover {
-    text-decoration: underline;
+  .preview-example-title + p {
+    margin-block: var(--pl-space-1) 0;
   }
 
   .preview-section {
@@ -773,31 +578,14 @@ const plannedCount = components.filter((component) => component.data.status === 
     color: var(--pl-color-text-muted);
     border: 1px solid var(--pl-color-border);
     border-radius: var(--pl-radius-lg);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--pl-color-surface), transparent 3%),
-        color-mix(in oklab, var(--pl-color-surface), var(--pl-color-surface-2) 18%)
-      );
+    background: var(--pl-color-surface);
     box-shadow: var(--pl-shadow-1);
     text-decoration: none;
-  }
-
-  .preview-card::before {
-    content: "";
-    position: absolute;
-    inset-block-start: var(--pl-space-3);
-    inset-inline-start: 0;
-    inline-size: 3px;
-    block-size: 2rem;
-    border-radius: var(--pl-radius-pill);
-    background: color-mix(in oklab, var(--pl-color-accent), transparent 20%);
   }
 
   .preview-card:hover {
     border-color: color-mix(in oklab, var(--pl-color-accent), var(--pl-color-border) 55%);
     color: var(--pl-color-text);
-    transform: translateY(-1px);
   }
 
   .preview-card strong {

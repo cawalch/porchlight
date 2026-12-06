@@ -7,7 +7,7 @@ since: 0.14.0
 
 The `.pl-c-kpi-card` displays a structured metric tile for executive dashboards, cloud observability, and operational scorecards.
 
-Unlike `.pl-c-stat` (which focuses on a bare numerical label), `.pl-c-kpi-card` is a complete raised card tile with an uppercase label, semantic trend/delta badges, tabular prefix/suffix units, and a comparison baseline footer.
+Use a KPI card when a metric needs a trend, units, or a comparison period. For a single labeled value, use `.pl-c-stat`.
 
 ## Semantic HTML
 
@@ -28,13 +28,15 @@ Unlike `.pl-c-stat` (which focuses on a bare numerical label), `.pl-c-kpi-card` 
 </div>
 ```
 
+Use `data-surface="flush"` on adjacent metrics that share a section. It removes the card border, fill, padding, and footer divider. State the comparison period once when it applies to every metric.
+
 ## Class contract
 
 | Selector                     | Role                                                                |
 | ---------------------------- | ------------------------------------------------------------------- |
-| `.pl-c-kpi-card`             | Card container with hairline border and specular highlight.         |
+| `.pl-c-kpi-card`             | Standalone metric with a border.                                    |
 | `.pl-c-kpi-card__header`     | Top row aligning label and trend badge.                             |
-| `.pl-c-kpi-card__label`      | Uppercase muted metric title.                                       |
+| `.pl-c-kpi-card__label`      | Muted metric title.                                                 |
 | `.pl-c-kpi-card__metric`     | Center metric row aligning prefix, value, and suffix.               |
 | `.pl-c-kpi-card__value`      | Primary bold tabular number (`font-variant-numeric: tabular-nums`). |
 | `.pl-c-kpi-card__prefix`     | Leading currency or unit symbol (`$`, `€`, `~`).                    |

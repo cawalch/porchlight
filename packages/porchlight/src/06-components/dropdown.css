@@ -80,15 +80,11 @@
       min-inline-size: var(--pl-c-dropdown-min-inline);
       max-block-size: var(--pl-c-dropdown-max-block);
       overflow-block: auto;
-
-      /* Floating surface: softened border + Liquid Glass. */
       border: 1px solid
         color-mix(in oklab, var(--pl-color-border), transparent 30%);
-      border-radius: var(--pl-radius-xl);
+      border-radius: var(--pl-radius-lg);
       background: var(--pl-overlay-popover-bg);
-      backdrop-filter: blur(var(--pl-backdrop-blur))
-        saturate(var(--pl-backdrop-saturate));
-      box-shadow: var(--pl-shadow-3);
+      box-shadow: var(--pl-shadow-2);
 
       /* Asymmetric motion. */
       opacity: 0;

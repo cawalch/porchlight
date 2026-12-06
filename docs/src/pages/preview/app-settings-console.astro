@@ -33,7 +33,7 @@ const settingsNav: SettingsNavItem[] = [
           <span class="pl-u-sr-only">Search settings</span>
           <input class="pl-c-field__control" type="search" data-elastic="true" placeholder="Search settings" />
         </label>
-        <button class="pl-c-button" data-variant="secondary" data-size="sm">Audit log</button>
+        <a class="pl-c-button" data-size="sm" href="#panel-activity">Activity log</a>
         <button class="pl-c-button" data-variant="primary" data-size="sm" form="settings-console-form">Save changes</button>
       </div>
     </header>
@@ -77,13 +77,9 @@ const settingsNav: SettingsNavItem[] = [
         <div class="pl-c-page-header">
           <div class="pl-c-page-header__heading">
             <h1 class="pl-c-page-header__title">Settings</h1>
-            <span class="pl-c-page-header__subtitle">Manage account, team, security, billing, and destructive actions.</span>
+            <span class="pl-c-page-header__subtitle">Northstar Labs · Production</span>
           </div>
-          <div class="pl-c-page-header__actions">
-            <span class="pl-c-badge" data-tone="warning">2 reviews needed</span>
-            <button class="pl-c-button" data-variant="secondary" type="button">Discard</button>
-            <button class="pl-c-button" data-variant="primary" form="settings-console-form">Save changes</button>
-          </div>
+
         </div>
 
         <div class="pl-l-stack" style="--pl-l-stack-gap: var(--pl-space-5);">
@@ -92,12 +88,12 @@ const settingsNav: SettingsNavItem[] = [
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linejoin="round" /></svg>
             </div>
             <div class="pl-c-alert__content">
-              <div class="pl-c-alert__title">Security review pending</div>
-              <div class="pl-c-alert__body">SAML enforcement and invoice contacts need owner approval before they apply.</div>
+              <div class="pl-c-alert__title">Two changes need approval</div>
+              <div class="pl-c-alert__body">An owner must approve SAML enforcement and invoice contact changes.</div>
             </div>
           </div>
 
-          <div class="pl-c-tabs">
+          <div class="pl-c-tabs" data-preview-tabs data-variant="attached">
             <div class="pl-c-tabs__list" role="tablist" aria-label="Settings groups">
               <button class="pl-c-tabs__tab" id="tab-account" type="button" role="tab" aria-selected="true" aria-controls="panel-settings" tabindex="0">General</button>
               <button class="pl-c-tabs__tab" id="tab-activity" type="button" role="tab" aria-selected="false" aria-controls="panel-activity" tabindex="-1">Activity</button>
@@ -105,7 +101,7 @@ const settingsNav: SettingsNavItem[] = [
             </div>
 
             <div class="pl-c-tabs__panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-account">
-              <form class="pl-c-form" id="settings-console-form" action="#" method="post">
+              <form class="pl-c-form settings-sections" id="settings-console-form" action="#" method="post">
                 <section class="pl-c-card" data-surface="app" id="account" aria-labelledby="account-heading">
                   <div class="pl-c-card__header">
                     <h2 class="pl-c-card__title" id="account-heading">Account</h2>
@@ -314,7 +310,7 @@ const settingsNav: SettingsNavItem[] = [
               </div>
               <div class="pl-c-card__footer">
                 <button class="pl-c-button" data-variant="secondary" type="button">Transfer ownership</button>
-                <button class="pl-c-button" type="button">Delete workspace</button>
+                <button class="pl-c-button" data-variant="danger" type="button">Delete workspace</button>
               </div>
             </section>
 
@@ -329,17 +325,43 @@ const settingsNav: SettingsNavItem[] = [
                 </div>
               </form>
             </div>
-            <div class="pl-c-tabs__panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden></div>
-            <div class="pl-c-tabs__panel" id="panel-access" role="tabpanel" aria-labelledby="tab-access" hidden></div>
+            <div class="pl-c-tabs__panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" hidden>
+              <h2 class="pl-c-card__title">Recent changes</h2>
+              <ul>
+                <li>Workspace profile updated.</li>
+                <li>SAML enforcement submitted for owner review.</li>
+                <li>Invoice contact changes submitted for owner review.</li>
+              </ul>
+            </div>
+            <div class="pl-c-tabs__panel" id="panel-access" role="tabpanel" aria-labelledby="tab-access" tabindex="0" hidden>
+              <h2 class="pl-c-card__title">Workspace access</h2>
+              <p>admin@northstar.example has the Owner role in Production.</p>
+              <a href="#security">Review security settings</a>
+            </div>
           </div>
         </div>
       </div>
     </main>
   </div>
 
-  <div class="pl-c-toast" data-tone="success" role="status" style="position: fixed; inset-block-end: var(--pl-space-4); inset-inline-end: var(--pl-space-4); z-index: var(--pl-z-sticky);">
-    <span class="pl-c-toast__icon" aria-hidden="true">✓</span>
-    <span class="pl-c-toast__message">Workspace security baseline active</span>
-  </div>
 </BaseLayout>
 
+<script>
+  import '../../scripts/preview-tabs';
+</script>
+
+<style>
+  /* Demo-only chrome for the single settings form. */
+  @layer app {
+    .settings-sections > .pl-c-card {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .settings-sections > .pl-c-card + .pl-c-card {
+      padding-block-start: var(--pl-space-4);
+      border-block-start: 1px solid var(--pl-color-border);
+    }
+  }
+</style>

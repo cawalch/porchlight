@@ -22,11 +22,7 @@ const messages = [
 <BaseLayout title="Responsive inbox · Porchlight">
   <PreviewToolbar title="Responsive Communication Inbox" />
   <h1>Responsive inbox</h1>
-  <p>
-    A master-detail inbox layout. The <code>.pl-l-sidebar</code> collapses to
-    a single column when the container is narrow (container query, not
-    viewport). The list and detail use framework primitives only.
-  </p>
+  <p>On narrow screens, the message appears below the folder and message lists.</p>
 
   <div class="pl-l-sidebar" style="--pl-l-sidebar-size: 14rem;">
     <nav class="pl-c-nav" aria-label="Mail folders">
@@ -50,7 +46,7 @@ const messages = [
             <input class="pl-c-field__control" type="search" placeholder="Search inbox..." aria-label="Search inbox" />
           </label>
         </div>
-        <div class="pl-c-table-wrap" tabindex="0">
+        <div class="pl-c-table-wrap" style="--pl-c-table-min: 0;" tabindex="0">
           <table class="pl-c-table">
             <caption class="pl-u-sr-only">Inbox messages</caption>
             <thead>
@@ -62,14 +58,18 @@ const messages = [
             <tbody>
               {messages.map((message, index) => (
                 <tr aria-selected={index === 0 ? 'true' : undefined}>
-                  <td>
-                    <strong>{message.starred ? '★ ' : ''}{message.sender}</strong>
-                    <span class="pl-u-muted-sm">{message.subject}</span>
-                    <span class="pl-u-muted-sm">{message.preview}</span>
+                  <td data-overflow="wrap">
+                    <div class="pl-l-stack" style="--pl-l-stack-gap: var(--pl-space-1);">
+                      <strong>{message.starred ? '★ ' : ''}{message.sender}</strong>
+                      <span class="pl-u-muted-sm">{message.subject}</span>
+                      <span class="pl-u-muted-sm">{message.preview}</span>
+                    </div>
                   </td>
                   <td data-align="end">
-                    <span class="pl-u-muted-sm">{message.time}</span>
-                    {message.unread && <span class="pl-c-badge" data-tone="accent">Unread</span>}
+                    <div class="pl-l-stack inbox-received" style="--pl-l-stack-gap: var(--pl-space-1);">
+                      <span class="pl-u-muted-sm">{message.time}</span>
+                      {message.unread && <span class="pl-c-badge" data-tone="accent">Unread</span>}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -78,8 +78,8 @@ const messages = [
         </div>
       </div>
 
-      <div class="pl-c-card" data-surface="app" data-inbox-detail>
-        <div class="pl-c-page-header">
+      <div class="pl-c-card" data-surface="app" data-variant="inset" data-inbox-detail>
+        <div class="pl-c-page-header" style="padding: var(--pl-space-3);">
           <div class="pl-c-page-header__heading">
             <h2 class="pl-c-page-header__title">Re: Q3 Roadmap Review</h2>
             <span class="pl-c-page-header__subtitle">Sarah Chen · sarah@example.com</span>
@@ -110,3 +110,12 @@ const messages = [
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  /* Demo-only chrome: align timestamps and unread markers together. */
+  @layer app {
+    .inbox-received {
+      justify-items: end;
+    }
+  }
+</style>

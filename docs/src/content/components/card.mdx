@@ -5,11 +5,9 @@ status: stable
 since: 0.1.0
 ---
 
-The `.pl-c-card` is a raised surface for grouping related content - the workhorse
-of SaaS dashboards (KPI tiles, list items, settings sections, detail panels).
+Use a card when a group of details belongs to one record or action. For sections of a single record, try headings and spacing first. Cards have a border by default. Add `data-elevated` when a surface floats above other content.
 
-Elevation comes from a soft shadow, not a heavy bg contrast - `surface` is
-intentionally close to `bg`; the border + shadow define the card.
+Use `data-variant="inset"` for a short header above a single bordered `.pl-c-card__body`. Group related rows inside that body. For edge-to-edge tables, use the flush variant.
 
 ## Semantic HTML
 
@@ -25,7 +23,7 @@ intentionally close to `bg`; the border + shadow define the card.
 
 ## Interactive (clickable) cards
 
-Add `data-interactive` or use an `<a class="pl-c-card">` for a hover lift +
+Add `data-interactive` or use an `<a class="pl-c-card">` for a hover border and
 focus ring - for navigation tiles and selectable list items.
 
 ```html
@@ -43,10 +41,7 @@ Use `data-variant="accent"` for a tinted card with a rounded inline-start accent
 border. The border remains visible when hover, focus, or status changes the
 card's shadow.
 
-Add `data-surface="app"` for tighter operational surfaces inside dense desktop
-app shells. It keeps the same border, elevation, spacing, and semantics, but
-uses the smaller large-surface radius so dashboard cards do not feel overly
-soft.
+Use `data-surface="app"` for smaller gaps and padding in dense layouts.
 
 ```html
 <section class="pl-c-card" data-surface="app">
@@ -66,8 +61,8 @@ soft.
 | `.pl-c-card__title`          | The `<h2>` heading.                             |
 | `.pl-c-card__body`           | Main content.                                   |
 | `.pl-c-card__footer`         | Optional action row with a top divider.         |
-| `[data-interactive]` / `<a>` | Enables hover lift + focus ring.                |
-| `[data-surface="app"]`       | Uses a tighter app-shell radius.                |
+| `[data-interactive]` / `<a>` | Enables hover border and focus ring.            |
+| `[data-surface="app"]`       | Reduces padding and gaps.                       |
 
 ## Tokens consumed
 
@@ -83,8 +78,8 @@ soft.
 | `--pl-c-card-padding` | `--pl-space-5`       | Inner padding.     |
 | `--pl-c-card-bg`      | `--pl-color-surface` | Card fill.         |
 | `--pl-c-card-border`  | `--pl-color-border`  | Border color.      |
-| `--pl-c-card-shadow`  | `--pl-shadow-1`      | Default elevation. |
-| `--pl-c-card-radius`  | `--pl-radius-xl`     | Corner radius.     |
+| `--pl-c-card-shadow`  | `none`               | Default elevation. |
+| `--pl-c-card-radius`  | `--pl-radius-lg`     | Corner radius.     |
 
 ## Container query
 

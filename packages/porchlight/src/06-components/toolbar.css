@@ -44,7 +44,6 @@
         var(--pl-color-surface),
         var(--pl-color-bg) 8%
       );
-      box-shadow: var(--pl-shadow-1);
     }
 
     :scope[data-surface="flush"] {

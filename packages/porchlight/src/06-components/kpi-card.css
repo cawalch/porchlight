@@ -1,10 +1,7 @@
 /*
  * Porchlight  -  kpi-card component
  * ===========================================================================
- * A multi-metric KPI dashboard tile  -  engineered for executive dashboards,
- * telemetry monitoring, and financial risk metrics. Distinct from .pl-c-stat:
- * .pl-c-kpi-card provides an architectural raised surface, integrated delta
- * comparison badges, value prefixes/suffixes, and sparkline slots.
+ * A metric with optional units, comparison badges, and a sparkline.
  *
  * Structure:
  *   <div class="pl-c-kpi-card">
@@ -38,9 +35,23 @@
       background: var(--pl-c-kpi-bg);
       border: 1px solid var(--pl-c-kpi-border);
       border-radius: var(--pl-c-kpi-radius);
-      box-shadow: var(--pl-shadow-1);
       container: pl-c-kpi-card / inline-size;
       position: relative;
+    }
+
+    /* A row of related metrics can share the surrounding section surface. */
+    :scope[data-surface="flush"] {
+      gap: var(--pl-space-1);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    :scope[data-surface="flush"] .pl-c-kpi-card__footer {
+      margin-block-start: 0;
+      padding-block-start: 0;
+      border: 0;
     }
 
     .pl-c-kpi-card__header {
@@ -55,18 +66,18 @@
       font-size: var(--pl-text-xs);
       font-weight: var(--pl-font-weight-medium);
       color: var(--pl-color-text-muted);
-      text-transform: uppercase;
-      letter-spacing: var(--pl-tracking-wide);
       line-height: var(--pl-leading-snug);
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
       line-clamp: 2;
       overflow: hidden;
+      overflow-wrap: anywhere;
     }
 
     .pl-c-kpi-card__metric {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       gap: var(--pl-space-1);
       min-inline-size: 0;
@@ -110,6 +121,14 @@
       color: var(--pl-color-text-muted);
       font-variant-numeric: tabular-nums;
       font-feature-settings: var(--pl-font-feature-numeric);
+    }
+
+    .pl-c-kpi-card__comparison[data-tone="danger"] {
+      color: var(--pl-color-danger-text);
+    }
+
+    .pl-c-kpi-card__comparison[data-tone="warning"] {
+      color: var(--pl-color-warning-text);
     }
 
     .pl-c-kpi-card__spark {

@@ -8,6 +8,7 @@ interface Props {
     | 'emerald'
     | 'midnight'
     | 'slate'
+    | 'forge'
     | 'zinc';
   theme?: 'auto' | 'light' | 'dark';
   density?: 'default' | 'compact' | 'dense' | 'comfortable';
@@ -34,7 +35,6 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     </a>
     <span class="pl-preview-toolbar__divider" aria-hidden="true">/</span>
     <span class="pl-preview-toolbar__title">{title}</span>
-    <span class="pl-c-badge" data-tone="neutral" data-size="sm">Preview</span>
   </div>
 
   <div class="pl-c-toolbar__group pl-preview-toolbar__controls">
@@ -46,6 +46,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <option value="crimson" selected={palette === 'crimson'}>Crimson (SecOps)</option>
         <option value="cyan" selected={palette === 'cyan'}>Cyan (Cloud)</option>
         <option value="emerald" selected={palette === 'emerald'}>Emerald (Fintech)</option>
+        <option value="forge" selected={palette === 'forge'}>Forge (Neutral)</option>
         <option value="midnight" selected={palette === 'midnight'}>Midnight (Ops)</option>
         <option value="slate" selected={palette === 'slate'}>Slate (SaaS)</option>
         <option value="zinc" selected={palette === 'zinc'}>Zinc (Studio)</option>
@@ -89,6 +90,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     padding-inline: var(--pl-space-4);
     gap: var(--pl-space-2);
     max-inline-size: 100%;
+  }
+
+  .pl-preview-toolbar {
+    margin-block-end: var(--pl-space-4);
   }
 
   .pl-preview-toolbar__meta {
@@ -154,26 +159,31 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     font-size: var(--pl-text-xs);
     padding-block: 0.25rem;
     padding-inline-start: var(--pl-space-2);
-    padding-inline-end: var(--pl-space-8);
-    background-size: 0.75rem;
-    background-position: right var(--pl-space-2) center;
+    padding-inline-end: var(--pl-space-2);
   }
 
   @media (width < 48rem) {
     .pl-preview-toolbar {
+      position: static;
       padding-inline: var(--pl-space-2);
       padding-block: var(--pl-space-1);
+    }
+    .pl-preview-toolbar__meta { inline-size: 100%; }
+    .pl-preview-toolbar__controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      inline-size: 100%;
     }
     .pl-preview-control__label {
       display: none;
     }
     .pl-preview-toolbar__title {
-      max-inline-size: 9rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      flex: 1;
     }
     .pl-preview-select {
-      /* Keep the selected value readable: "Compact (2rem)" and
-         "Midnight (Ops)" need roughly 9rem including the chevron. */
-      max-inline-size: min(100%, 10rem);
+      inline-size: 100%;
     }
   }
 </style>
@@ -184,37 +194,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     const toolbar = document.querySelector('.pl-preview-toolbar');
     if (!toolbar) return;
 
-    const paletteSelect = toolbar.querySelector<HTMLSelectElement>('[data-control="palette"]');
-    const themeSelect = toolbar.querySelector<HTMLSelectElement>('[data-control="theme"]');
-    const densitySelect = toolbar.querySelector<HTMLSelectElement>('[data-control="density"]');
-
-    const updateAttributes = () => {
-      const palette = paletteSelect?.value;
-      const theme = themeSelect?.value;
-      const density = densitySelect?.value;
-
-      if (palette) {
-        document.documentElement.setAttribute('data-pl-palette', palette);
-      } else {
-        document.documentElement.removeAttribute('data-pl-palette');
-      }
-
-      if (theme) {
-        document.documentElement.setAttribute('data-pl-theme', theme);
-      } else {
-        document.documentElement.removeAttribute('data-pl-theme');
-      }
-
-      if (density) {
-        document.documentElement.setAttribute('data-pl-density', density);
-      } else {
-        document.documentElement.removeAttribute('data-pl-density');
-      }
-    };
-
-    paletteSelect?.addEventListener('change', updateAttributes);
-    themeSelect?.addEventListener('change', updateAttributes);
-    densitySelect?.addEventListener('change', updateAttributes);
+    const root = document.documentElement;
+    for (const select of toolbar.querySelectorAll<HTMLSelectElement>('select[data-control]')) {
+      const attribute = `data-pl-${select.dataset.control}`;
+      const current = root.getAttribute(attribute) ?? '';
+      select.value = Array.from(select.options).some(option => option.value === current)
+        ? current
+        : '';
+      select.onchange = () => {
+        if (select.value) root.setAttribute(attribute, select.value);
+        else root.removeAttribute(attribute);
+      };
+    }
 
     const copyButton = toolbar.querySelector<HTMLButtonElement>('[data-copy-preview]');
     const copyStatus = toolbar.querySelector<HTMLElement>('[data-copy-status]');
@@ -239,6 +230,5 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     });
   };
 
-  initToolbar();
   document.addEventListener('astro:page-load', initToolbar);
 </script>

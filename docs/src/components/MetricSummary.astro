@@ -1,0 +1,35 @@
+---
+interface Props {
+  metrics: { label: string; value: string; unit?: string; trend: string; tone?: string }[];
+  comparison?: string;
+}
+const { metrics, comparison } = Astro.props;
+---
+<section aria-label="Key metrics" class="pl-l-stack summary">
+  {comparison && <p class="pl-u-muted-sm">{comparison}</p>}
+  <div class="pl-l-grid">
+    {metrics.map(metric => (
+      <article class="pl-c-kpi-card" data-surface="flush">
+        <header class="pl-c-kpi-card__header">
+          <span class="pl-c-kpi-card__label">{metric.label}</span>
+        </header>
+        <div class="pl-c-kpi-card__metric">
+          <span class="pl-c-kpi-card__value">{metric.value}</span>
+          {metric.unit && <span class="pl-c-kpi-card__suffix">{metric.unit}</span>}
+        </div>
+        <footer class="pl-c-kpi-card__footer">
+          <span class="pl-c-kpi-card__comparison" data-tone={metric.tone}>{metric.trend}</span>
+        </footer>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .summary {
+    --pl-l-grid-min: 8rem;
+    --pl-l-grid-gap: var(--pl-space-4);
+    --pl-l-stack-gap: var(--pl-space-2);
+  }
+  .summary p { margin: 0; }
+</style>
