@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Keep inline combobox suggestions below the input and show the active option during keyboard navigation. Bound dropdown menus on narrow screens and wrap long options.
+- Keep drawer actions reachable while scrolling. Case IDs now open their own details, and the account and case examples support keyboard sorting and synchronized selection.
+
 - Improve unchecked switch contrast in light and dark modes and keep both states visible in forced colors. Show segmented selection independently of keyboard focus, and keep nested badges free of duplicate padding and focus rings.
 
 ## [0.21.0] - 2026-12-06

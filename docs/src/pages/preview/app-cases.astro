@@ -50,7 +50,7 @@ const assignees = [
   { name: 'S. Okafor', initials: 'SO', open: cases.filter(c => c.assignee === 'S. Okafor').length },
 ];
 
-const detailCase = cases[0];
+const drawerId = (index: number) => index === 0 ? 'case-detail' : `case-detail-${index}`;
 
 const activity = [
   { tone: 'accent', title: 'Status changed to In Progress', time: '5m ago', body: 'A. Rivera updated the status.' },
@@ -189,21 +189,21 @@ const activity = [
               <thead>
                 <tr>
                   <th class="pl-c-table__check"><input type="checkbox" aria-label="Select all"/></th>
-                  <th class="pl-c-table__sticky-col" data-sort="asc">ID <span class="pl-c-table__sort-icon"></span></th>
+                  <th class="pl-c-table__sticky-col" data-sort="desc" aria-sort="descending"><button type="button">ID<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button></th>
                   <th>Title</th>
                   <th>Assignee</th>
                   <th>Priority</th>
                   <th>Status</th>
                   <th>Tags</th>
-                  <th data-align="end" data-sort>Updated <span class="pl-c-table__sort-icon"></span></th>
-                  <th data-align="center" data-sort>💬 <span class="pl-c-table__sort-icon"></span></th>
+                  <th data-align="end" data-sort><button type="button">Updated<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button></th>
+                  <th data-align="center" data-sort><button type="button">Comments<span class="pl-c-table__sort-icon" aria-hidden="true"></span></button></th>
                 </tr>
               </thead>
               <tbody>
                 {cases.map((c, i) => (
-                  <tr class="cases-row-action" aria-selected={i === 0 ? 'true' : undefined} data-popover-target="case-detail">
+                  <tr aria-selected={i === 0 ? "true" : "false"}>
                     <td class="pl-c-table__check"><input type="checkbox" checked={i === 0} aria-label={`Select ${c.id}`}/></td>
-                    <td class="pl-c-table__sticky-col"><code class="cases-code">{c.id}</code></td>
+                    <td class="pl-c-table__sticky-col"><button type="button" class="pl-c-button" data-variant="ghost" data-size="sm" popovertarget={drawerId(i)} aria-label={`View ${c.id}: ${c.title}`}><code class="cases-code">{c.id}</code></button></td>
                     <td><strong class="cases-case-title">{c.title}</strong></td>
                     <td>
                       <div class="cases-assignee">
@@ -222,7 +222,7 @@ const activity = [
                         {c.tags.map((t) => <span class="pl-c-chip cases-tag">{t}</span>)}
                       </div>
                     </td>
-                    <td data-align="end"><span class="pl-u-muted cases-text-xs">{c.updated}</span></td>
+                    <td data-align="end" data-sort-value={-parseInt(c.updated, 10) * (c.updated.includes('h ago') ? 60 : 1)}><span class="pl-u-muted cases-text-xs">{c.updated}</span></td>
                     <td data-align="center"><span class="pl-u-muted cases-text-sm">{c.comments}</span></td>
                   </tr>
                 ))}
@@ -249,100 +249,99 @@ const activity = [
   </div>
 
   <!-- Case detail drawer -->
-  <div popover="manual" class="pl-c-drawer pl-c-drawer--end" id="case-detail">
-    <div class="pl-c-drawer__header">
-      <div>
-        <p class="cases-detail-id">{detailCase.id}</p>
-        <h2 class="cases-detail-title">{detailCase.title}</h2>
+  {cases.map((detailCase, i) => (
+    <aside popover="auto" class="pl-c-drawer" id={drawerId(i)} aria-labelledby={`${drawerId(i)}-title`}>
+      <div class="pl-c-drawer__header">
+        <div>
+          <p class="cases-detail-id">{detailCase.id}</p>
+          <h2 class="cases-detail-title" id={`${drawerId(i)}-title`}>{detailCase.title}</h2>
+        </div>
+        <button class="pl-c-button" data-variant="ghost" data-size="sm" popovertarget={drawerId(i)} popovertargetaction="hide" autofocus aria-label="Close drawer">
+          <svg class="cases-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
       </div>
-      <button class="pl-c-button" data-variant="ghost" data-size="sm" popovertarget="case-detail" popovertargetaction="hide" aria-label="Close drawer">
-        <svg class="cases-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="pl-c-drawer__body">
-      <!-- Metadata property list using CSS Subgrid -->
-      <dl
-        class="pl-c-property-list"
-        data-subgrid="true"
-        data-pl-density="dense"
-        style="margin-block-end: var(--pl-space-4);"
-      >
-        <div class="pl-c-property-list__item">
-          <dt class="pl-c-property-list__key">Priority</dt>
-          <dd class="pl-c-property-list__value">
-            <span class="pl-c-badge cases-capitalize" data-tone={priorityTone(detailCase.priority)}>
-              {detailCase.priority}
-            </span>
-          </dd>
-        </div>
-        <div class="pl-c-property-list__item">
-          <dt class="pl-c-property-list__key">Status</dt>
-          <dd class="pl-c-property-list__value">
-            <span class="pl-c-badge" data-tone={statusTone(detailCase.status)}>
-              {statusLabel(detailCase.status)}
-            </span>
-          </dd>
-        </div>
-        <div class="pl-c-property-list__item">
-          <dt class="pl-c-property-list__key">Assignee</dt>
-          <dd class="pl-c-property-list__value">
-            <div class="cases-assignee">
-              <div
-                class="pl-c-avatar cases-avatar-compact cases-avatar-accent"
-                data-size="sm"
-              >
-                {detailCase.initials}
-              </div>
-              <span class="cases-text-sm">{detailCase.assignee}</span>
-            </div>
-          </dd>
-        </div>
-        <div class="pl-c-property-list__item">
-          <dt class="pl-c-property-list__key">Updated</dt>
-          <dd class="pl-c-property-list__value pl-u-tabular-nums">{detailCase.updated}</dd>
-        </div>
-      </dl>
-
-      <!-- Tags -->
-      <div class="cases-detail-tags">
-        {detailCase.tags.map((t) => <span class="pl-c-chip">{t}</span>)}
-      </div>
-
-      <!-- Description -->
-      <div class="cases-detail-section">
-        <h3 class="cases-section-title">Description</h3>
-        <p class="cases-detail-copy">
-          The production database connection pool is exhausting all available connections (limit: 100) within minutes of a deploy. Write operations are queued indefinitely, causing cascading timeouts across the API layer. Initial investigation points to a missing pool-size override in the deploy config.
-        </p>
-      </div>
-
-      <!-- Activity timeline -->
-      <div class="cases-detail-section">
-        <h3 class="cases-section-title cases-section-title-spacious">Activity</h3>
-        <ol class="pl-c-timeline">
-          {activity.map((e) => (
-            <li class="pl-c-timeline__item" data-tone={e.tone || undefined}>
-              <span class="pl-c-timeline__dot"></span>
-              <div class="pl-c-timeline__content">
-                <div class="pl-c-timeline__header">
-                  <span class="pl-c-timeline__title cases-text-sm">{e.title}</span>
-                  <time class="pl-c-timeline__time cases-text-xs">{e.time}</time>
+      <div class="pl-c-drawer__body" tabindex={i === 0 ? 0 : undefined}>
+        <!-- Metadata property list using CSS Subgrid -->
+        <dl
+          class="pl-c-property-list"
+          data-subgrid="true"
+          data-pl-density="dense"
+          style="margin-block-end: var(--pl-space-4);"
+        >
+          <div class="pl-c-property-list__item">
+            <dt class="pl-c-property-list__key">Priority</dt>
+            <dd class="pl-c-property-list__value">
+              <span class="pl-c-badge cases-capitalize" data-tone={priorityTone(detailCase.priority)}>
+                {detailCase.priority}
+              </span>
+            </dd>
+          </div>
+          <div class="pl-c-property-list__item">
+            <dt class="pl-c-property-list__key">Status</dt>
+            <dd class="pl-c-property-list__value">
+              <span class="pl-c-badge" data-tone={statusTone(detailCase.status)}>
+                {statusLabel(detailCase.status)}
+              </span>
+            </dd>
+          </div>
+          <div class="pl-c-property-list__item">
+            <dt class="pl-c-property-list__key">Assignee</dt>
+            <dd class="pl-c-property-list__value">
+              <div class="cases-assignee">
+                <div
+                  class="pl-c-avatar cases-avatar-compact cases-avatar-accent"
+                  data-size="sm"
+                >
+                  {detailCase.initials}
                 </div>
-                <p class="pl-c-timeline__body cases-text-xs">{e.body}</p>
+                <span class="cases-text-sm">{detailCase.assignee}</span>
               </div>
-            </li>
-          ))}
-        </ol>
+            </dd>
+          </div>
+          <div class="pl-c-property-list__item">
+            <dt class="pl-c-property-list__key">Updated</dt>
+            <dd class="pl-c-property-list__value pl-u-tabular-nums">{detailCase.updated}</dd>
+          </div>
+        </dl>
+
+        <!-- Tags -->
+        <div class="cases-detail-tags">
+          {detailCase.tags.map((t) => <span class="pl-c-chip">{t}</span>)}
+        </div>
+
+        {i === 0 && <>
+        <div class="cases-detail-section">
+          <h3 class="cases-section-title">Description</h3>
+          <p class="cases-detail-copy">
+            The production database connection pool is exhausting all available connections (limit: 100) within minutes of a deploy. Write operations are queued indefinitely, causing cascading timeouts across the API layer. Initial investigation points to a missing pool-size override in the deploy config.
+          </p>
+        </div>
+
+        <!-- Activity timeline -->
+        <div class="cases-detail-section">
+          <h3 class="cases-section-title cases-section-title-spacious">Activity</h3>
+          <ol class="pl-c-timeline">
+            {activity.map((e) => (
+              <li class="pl-c-timeline__item" data-tone={e.tone || undefined}>
+                <span class="pl-c-timeline__dot"></span>
+                <div class="pl-c-timeline__content">
+                  <div class="pl-c-timeline__header">
+                    <span class="pl-c-timeline__title cases-text-sm">{e.title}</span>
+                    <time class="pl-c-timeline__time cases-text-xs">{e.time}</time>
+                  </div>
+                  <p class="pl-c-timeline__body cases-text-xs">{e.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        </>}
       </div>
-    </div>
-    <div class="pl-c-drawer__footer">
-      <div class="pl-l-cluster cases-footer-actions">
-        <button class="pl-c-button" data-variant="secondary" data-size="sm">Reassign</button>
-        <button class="pl-c-button" data-variant="secondary" data-size="sm">Escalate</button>
-        <button class="pl-c-button" data-variant="primary" data-size="sm">Mark Resolved</button>
+      <div class="pl-c-drawer__footer">
+        <button type="button" class="pl-c-button" popovertarget={drawerId(i)} popovertargetaction="hide">Back to cases</button>
       </div>
-    </div>
-  </div>
+    </aside>
+  ))}
 
   <!-- Command Palette -->
   <div popover class="pl-c-command" id="cases-cmdk">
@@ -359,6 +358,10 @@ const activity = [
   </div>
 
   <script>
+    import { wireTable } from '../../scripts/preview-table';
+    const queue = document.querySelector<HTMLTableElement>('.cases-table-wrap table');
+    if (queue) wireTable(queue);
+
     document.querySelector('[data-toggle="sidebar"]')?.addEventListener('click', () => {
       const sidebar = document.getElementById('cases-sidebar');
       const nav = sidebar?.querySelector('.pl-c-nav');
@@ -479,8 +482,9 @@ const activity = [
     .cases-table-wrap {
       --pl-c-table-min: 52rem;
     }
-    .cases-row-action {
-      cursor: pointer;
+    .cases-code {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
     .cases-case-title {
       font-weight: var(--pl-font-weight-medium);
@@ -581,13 +585,6 @@ const activity = [
       font-size: var(--pl-text-sm);
       line-height: var(--pl-leading-normal);
     }
-    .cases-footer-actions {
-      justify-content: flex-end;
-    }
 
-    .pl-c-drawer--end {
-      inset-inline-end: 0;
-      inline-size: min(32rem, 90vi);
-    }
   </style>
 </BaseLayout>

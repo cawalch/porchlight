@@ -26,8 +26,8 @@ Porchlight is engineered for modular efficiency. Instead of shipping a monolithi
 | `utilities.min.css`                   | 3.0 KB   | 950 B   | 809 B   | Accessibility, typography, tabular nums, flow                       |
 | `enhancements.min.css`                | 10.0 KB  | 2.0 KB  | 1.8 KB  | Opt-in Progressive Enhancements (@supports)                         |
 | `experimental.min.css`                | 2.4 KB   | 689 B   | 574 B   | Bleeding-edge Chrome 133+ scroll-state queries                      |
-| `compat.min.css`                      | 269.6 KB | 37.9 KB | 30.0 KB | Complete framework without experimental enhancement syntax          |
-| `porchlight.min.css` / `full.min.css` | 279.5 KB | 39.1 KB | 30.8 KB | Full framework (all 68 components, layout, utilities, enhancements) |
+| `compat.min.css`                      | 270.9 KB | 38.2 KB | 30.1 KB | Complete framework without experimental enhancement syntax          |
+| `porchlight.min.css` / `full.min.css` | 280.8 KB | 39.3 KB | 31.0 KB | Full framework (all 68 components, layout, utilities, enhancements) |
 
 ### "Core + N Components" Real-World Recipes
 
@@ -37,7 +37,7 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | :---------------------------- | :------------------------------------------------------------------------- | :------ | :--------- | :--------- | :---------------- |
 | **Minimal Controls**          | `core` + `button` + `field`                                                | 31.9 KB | **6.4 KB** | **5.4 KB** | **-55% smaller**  |
 | **SaaS CRUD / Form Admin**    | `core` + `layout` + `button` + `field` + `card` + `badge` + `alert`        | 46.2 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
-| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 46.7 KB | **8.8 KB** | **7.7 KB** | **-37% smaller**  |
+| **Analytics & KPI Dashboard** | `core` + `layout` + `stat` + `kpi-card` + `badge` + `data-table` + `gauge` | 47.1 KB | **8.9 KB** | **7.7 KB** | **-36% smaller**  |
 | **Docs & Marketing Content**  | `core` + `layout` + `card` + `tabs` + `accordion` + `alert` + `code-block` | 44.1 KB | **8.5 KB** | **7.4 KB** | **-39% smaller**  |
 
 ```css
@@ -74,15 +74,15 @@ When bundled together with your application bundler (or pre-bundled via Lightnin
 | [chip](#chip)                         | `.pl-c-chip`            | 2.9 KB   | 938 B  | 769 B  | None         | A compact tag/pill with an optional remove button. Uses relative color syntax (oklch(from ...)) to derive tinted backgrounds from the accent token.                                                                                                                                                                                                                                                                                      |
 | [choice](#choice)                     | `.pl-c-choice`          | 2.7 KB   | 797 B  | 667 B  | None         | Standalone checkbox/radio rows and selectable choice cards for onboarding, plan pickers, settings, and permission matrices.                                                                                                                                                                                                                                                                                                              |
 | [code-block](#code-block)             | `.pl-c-code-block`      | 3.9 KB   | 1.1 KB | 996 B  | None         | A developer-grade code and diff viewer shell for API payloads, CLI terminal commands, config files, and audit changes. Distinct from bare <pre><code>: .pl-c-code-block provides an architectural header, integrated CSS-counter line numbers, unified diff highlights, and accessible copy actions.                                                                                                                                     |
-| [combobox](#combobox)                 | `.pl-c-combobox`        | 7.7 KB   | 1.8 KB | 1.6 KB | None         | A framework-neutral combobox/autocomplete contract for entity lookup, async search, select-only triggers, and optional multi-select chips.                                                                                                                                                                                                                                                                                               |
+| [combobox](#combobox)                 | `.pl-c-combobox`        | 7.8 KB   | 1.8 KB | 1.6 KB | None         | A framework-neutral combobox/autocomplete contract for entity lookup, async search, select-only triggers, and optional multi-select chips.                                                                                                                                                                                                                                                                                               |
 | [command-palette](#command-palette)   | `.pl-c-command-palette` | 6.6 KB   | 1.5 KB | 1.3 KB | None         | A Cmd+K quick-action search overlay. Search input at top, grouped action list below, keyboard navigation (JS responsibility). Supports both declarative Popover API (<div popover class="pl-c-command">) and native modal dialogs (<dialog class="pl-c-command-palette" closedby="any">) with zero-JS Invoker Commands:                                                                                                                  |
-| [data-table](#data-table)             | `.pl-c-table-wrap`      | 10.7 KB  | 2.3 KB | 2.0 KB | None         | An enterprise data table: sticky headers, horizontal scroll with a stable scrollbar gutter, container-query padding, hover/selection affordances, sortable columns, row selection (checkbox column), expandable detail rows, sticky first column, and density modes.                                                                                                                                                                     |
+| [data-table](#data-table)             | `.pl-c-table-wrap`      | 11.1 KB  | 2.3 KB | 2.1 KB | None         | An enterprise data table: sticky headers, horizontal scroll with a stable scrollbar gutter, container-query padding, hover/selection affordances, sortable columns, row selection (checkbox column), expandable detail rows, sticky first column, and density modes.                                                                                                                                                                     |
 | [data-viz](#data-viz)                 | `.pl-c-sparkline`       | 2.5 KB   | 827 B  | 706 B  | None         | Small, CSS-only chart primitives for dashboards. The application supplies the values; Porchlight supplies the geometry, tokens, and accessible fallback contract. This is not a charting engine: no axes, tooltips, zoom, or large dataset layout. Use a dedicated chart library when those are required.                                                                                                                                |
 | [description-list](#description-list) | `.pl-c-description`     | 1.9 KB   | 632 B  | 548 B  | None         | A label + value grid for detail panels, metadata displays, and summary cards. Wraps the native <dl> element so semantics and accessibility come for free. The #1 most-rebuilt pattern in SaaS apps after page headers.                                                                                                                                                                                                                   |
 | [dialog](#dialog)                     | `.pl-c-dialog`          | 3.3 KB   | 1.0 KB | 858 B  | None         | A modal dialog for confirmations, forms, and detail views. Uses the native <dialog> element (top-layer, modal focus trap, Esc to close). The ::backdrop pseudo-element provides the scrim.                                                                                                                                                                                                                                               |
 | [diff](#diff)                         | `.pl-c-diff`            | 2.8 KB   | 862 B  | 710 B  | None         | Unified diff viewer for config, policy, and code-review surfaces. The application supplies the line data and syntax highlighting; the CSS provides the hunk, line-number, sign, and add/remove geometry.                                                                                                                                                                                                                                 |
-| [drawer](#drawer)                     | `.pl-c-drawer`          | 3.7 KB   | 1.1 KB | 939 B  | None         | An off-canvas panel that slides in from a viewport edge. Supports both declarative Popover API (<aside popover="auto"> or <div popover>) and native modal dialogs (<dialog closedby="any">) with zero-JS Invoker Commands:                                                                                                                                                                                                               |
-| [dropdown](#dropdown)                 | `.pl-c-dropdown`        | 3.6 KB   | 1.1 KB | 940 B  | None         | A button-triggered option menu using the Popover API + anchor positioning. Use it for sort/filter/action choices that need richer rendering than a native select. For form submission, keep a native select or sync a hidden input in app JavaScript.                                                                                                                                                                                    |
+| [drawer](#drawer)                     | `.pl-c-drawer`          | 4.0 KB   | 1.2 KB | 1021 B | None         | An off-canvas panel that slides in from a viewport edge. Supports both declarative Popover API (<aside popover="auto"> or <div popover>) and native modal dialogs (<dialog closedby="any">) with zero-JS Invoker Commands:                                                                                                                                                                                                               |
+| [dropdown](#dropdown)                 | `.pl-c-dropdown`        | 4.1 KB   | 1.2 KB | 1.0 KB | None         | A button-triggered option menu using the Popover API + anchor positioning. Use it for sort/filter/action choices that need richer rendering than a native select. For form submission, keep a native select or sync a hidden input in app JavaScript.                                                                                                                                                                                    |
 | [empty-state](#empty-state)           | `.pl-c-empty`           | 2.4 KB   | 793 B  | 663 B  | None         | The "no data yet" placeholder - what users see in a table, list, or chart before there is anything to show. A centered illustration or icon, a title, a description, and an optional call-to-action. The psychological anchor that turns a blank screen into an invitation.                                                                                                                                                              |
 | [entity-inspector](#entity-inspector) | `.pl-c-inspector`       | 1.9 KB   | 671 B  | 552 B  | None         | A native non-modal record popover. popovertarget provides the implicit anchor; repeated instances need unique HTML ids, never per-instance CSS anchor names.                                                                                                                                                                                                                                                                             |
 | [field](#field)                       | `.pl-c-field`           | 9.2 KB   | 2.0 KB | 1.7 KB | None         | A labeled form control: label, native input, hint/messages, and zero-JS anchor-positioned validation balloons (.pl-c-field__balloon). Wraps native <input>/<select>/<textarea> so we inherit all their behavior (constraint validation, autofill, IME, spellcheck). No JS, no custom widgets.                                                                                                                                            |
@@ -409,7 +409,7 @@ A framework-neutral combobox/autocomplete contract for entity lookup, async sear
 - **Minified Import**: `@cawalch/porchlight/components/combobox.min.css`
 - **Dist File**: `dist/components/combobox.css`
 - **Minified Dist File**: `dist/components/combobox.min.css`
-- **Sizes**: 7.7 KB minified, 1.8 KB gzip, 1.6 KB brotli
+- **Sizes**: 7.8 KB minified, 1.8 KB gzip, 1.6 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -441,7 +441,7 @@ An enterprise data table: sticky headers, horizontal scroll with a stable scroll
 - **Minified Import**: `@cawalch/porchlight/components/data-table.min.css`
 - **Dist File**: `dist/components/data-table.css`
 - **Minified Dist File**: `dist/components/data-table.min.css`
-- **Sizes**: 10.7 KB minified, 2.3 KB gzip, 2.0 KB brotli
+- **Sizes**: 11.1 KB minified, 2.3 KB gzip, 2.1 KB brotli
 - **Dependencies**: None
 
 ```css
@@ -521,7 +521,7 @@ An off-canvas panel that slides in from a viewport edge. Supports both declarati
 - **Minified Import**: `@cawalch/porchlight/components/drawer.min.css`
 - **Dist File**: `dist/components/drawer.css`
 - **Minified Dist File**: `dist/components/drawer.min.css`
-- **Sizes**: 3.7 KB minified, 1.1 KB gzip, 939 B brotli
+- **Sizes**: 4.0 KB minified, 1.2 KB gzip, 1021 B brotli
 - **Dependencies**: None
 
 ```css
@@ -537,7 +537,7 @@ A button-triggered option menu using the Popover API + anchor positioning. Use i
 - **Minified Import**: `@cawalch/porchlight/components/dropdown.min.css`
 - **Dist File**: `dist/components/dropdown.css`
 - **Minified Dist File**: `dist/components/dropdown.min.css`
-- **Sizes**: 3.6 KB minified, 1.1 KB gzip, 940 B brotli
+- **Sizes**: 4.1 KB minified, 1.2 KB gzip, 1.0 KB brotli
 - **Dependencies**: None
 
 ```css

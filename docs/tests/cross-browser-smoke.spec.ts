@@ -444,3 +444,103 @@ test("Forge switch thumbs contrast with their tracks in both modes", async ({
       expect(contrast(track, thumb), theme).toBeGreaterThanOrEqual(3);
   }
 });
+
+test("case drawers follow the invoking record and keep the footer reachable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 440 });
+  await page.goto("./preview/app-cases/?palette=forge&theme=dark");
+  const rows = page.locator(".cases-table-wrap tbody tr");
+  for (const i of [1, 0]) {
+    const row = rows.nth(i);
+    const trigger = row.getByRole("button");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const drawer = page.locator(".pl-c-drawer:popover-open");
+    await expect(drawer.locator("h2")).toHaveText(
+      await row.locator("strong").innerText(),
+    );
+    await expect(
+      drawer.getByRole("button", { name: "Close drawer" }),
+    ).toBeFocused();
+    await expect(
+      drawer.getByRole("button", { name: "Back to cases" }),
+    ).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press(i === 0 ? "Escape" : "Enter");
+    await expect(trigger).toBeFocused();
+  }
+  const updated = page.getByRole("button", { name: "Updated", exact: true });
+  await updated.press("Enter");
+  await expect(rows.first()).toContainText("14h ago");
+  await updated.press("Space");
+  await expect(rows.first()).toContainText("5m ago");
+});
+
+test("account sorting keeps detail rows and selection with the account", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 670 });
+  await page.goto("./preview/data-table/?palette=forge&theme=light");
+  const table = page.locator("table").first();
+  const sort = table.getByRole("button", { name: "MRR" });
+  await sort.press("Space");
+  await expect(sort).toBeFocused();
+  await expect(sort).toBeInViewport({ ratio: 0.99 });
+  await expect(table.locator("th[aria-sort]")).toHaveCount(1);
+  await expect(table.locator("th[aria-sort]")).toHaveAttribute(
+    "aria-sort",
+    "ascending",
+  );
+  await expect(table.locator("tbody tr").first()).toContainText("$420");
+  await expect(
+    table.locator('tr[aria-selected=true] + tr[data-detail="0"][data-open]'),
+  ).toHaveCount(1);
+  await table.getByLabel("Select all").press("Space");
+  await expect(page.getByText("5 accounts selected")).toBeVisible();
+  await page.getByRole("button", { name: "Clear selection" }).press("Enter");
+  await expect(table.getByLabel("Select all")).toBeFocused();
+  await expect(table.locator("tbody :checked")).toHaveCount(0);
+});
+
+test("live combobox keeps the typed value visible above keyboard suggestions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 440 });
+  await page.goto("./components/combobox/");
+  const input = page.locator("#case-assignee");
+  await input.fill("Nia");
+  await input.press("ArrowDown");
+  const list = page.locator("#case-assignees");
+  await expect(list.locator("[data-active]")).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
+  const box = await input.boundingBox();
+  expect((await list.boundingBox())!.y).toBeGreaterThanOrEqual(
+    box!.y + box!.height,
+  );
+  await expect(input).toBeFocused();
+});
+
+test("long dropdown options wrap and remain keyboard reachable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 440 });
+  await page.goto("./preview/dropdown/?palette=forge&theme=dark");
+  const trigger = page.locator("#dd-trigger-1");
+  const menu = page.locator("#dd-1");
+  const last = menu.locator("button").last();
+  await last.evaluate(
+    (el) => (el.textContent = "EnterpriseProjectName".repeat(5)),
+  );
+  await trigger.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await trigger.press("Enter");
+  await page.keyboard.press("End");
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport();
+  expect(
+    await menu.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});

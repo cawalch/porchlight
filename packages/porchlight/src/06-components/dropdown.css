@@ -45,6 +45,7 @@
       color: var(--pl-color-text);
       font: inherit;
       font-size: var(--pl-text-sm);
+      overflow-wrap: anywhere;
       text-align: start;
       cursor: pointer;
       anchor-name: var(--pl-c-dropdown-anchor, none);
@@ -77,7 +78,14 @@
     .pl-c-dropdown__menu {
       margin: 0;
       padding: var(--pl-space-2);
-      min-inline-size: var(--pl-c-dropdown-min-inline);
+
+      --pl-c-dropdown-limit: calc(100vi - 2 * var(--pl-space-2));
+
+      min-inline-size: min(
+        var(--pl-c-dropdown-min-inline),
+        var(--pl-c-dropdown-limit)
+      );
+      max-inline-size: var(--pl-c-dropdown-limit);
       max-block-size: var(--pl-c-dropdown-max-block);
       overflow-block: auto;
       border: 1px solid
@@ -99,15 +107,23 @@
     @supports (position-anchor: --x) {
       .pl-c-dropdown__menu {
         inset: auto;
-        position: absolute;
+        position: fixed;
         position-anchor: var(--pl-c-dropdown-anchor, auto);
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks:
+          flip-block,
+          flip-inline,
+          flip-block flip-inline;
         margin-block-start: var(--pl-space-1);
-        inline-size: max(anchor-size(self-inline), max-content);
-        min-inline-size: max(
-          var(--pl-c-dropdown-min-inline),
-          anchor-size(self-inline)
+        inline-size: max-content;
+        max-inline-size: min(100%, var(--pl-c-dropdown-limit));
+        max-block-size: min(
+          var(--pl-c-dropdown-max-block),
+          max(8rem, calc(100% - var(--pl-space-1)))
+        );
+        min-inline-size: min(
+          var(--pl-c-dropdown-limit),
+          max(var(--pl-c-dropdown-min-inline), anchor-size(self-inline))
         );
       }
     }
@@ -140,6 +156,7 @@
     color: inherit;
     font: inherit;
     font-size: var(--pl-text-sm);
+    overflow-wrap: anywhere;
     text-align: start;
     text-decoration: none;
     cursor: pointer;
@@ -168,6 +185,11 @@
   }
 
   @media (forced-colors: active) {
+    .pl-c-dropdown__menu > :is([aria-selected="true"], [aria-checked="true"]) {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
     :where(.pl-c-dropdown__trigger) {
       border-color: ButtonBorder;
     }
