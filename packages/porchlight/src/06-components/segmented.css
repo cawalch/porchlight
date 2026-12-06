@@ -94,8 +94,9 @@
       color: var(--pl-color-text);
     }
 
-    /* Focus ring. */
-    .pl-c-segmented__item:has(input:focus-visible) span {
+    /* WebKit can move radio focus with arrow keys without matching
+       :focus-visible. Always expose the hidden input’s focus on its label. */
+    .pl-c-segmented__item:focus-within span {
       outline: var(--pl-focus-size) solid var(--pl-focus-color);
       outline-offset: var(--pl-focus-offset);
     }
