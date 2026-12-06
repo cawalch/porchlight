@@ -1,4 +1,5 @@
 ---
+import MetricSummary from '../../components/MetricSummary.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewToolbar from '../../components/PreviewToolbar.astro';
 
@@ -47,29 +48,10 @@ const audit = [
             <span class="pl-u-muted-sm">Checkout is the largest contributor. The rollback runbook is ready.</span>
           </div>
         </div>
-        <div class="pl-c-banner__actions">
-          <kbd class="pl-c-kbd">R</kbd><kbd class="pl-c-kbd">U</kbd><kbd class="pl-c-kbd">N</kbd>
-        </div>
       </div>
     </div>
 
-    <div class="pl-l-grid" style="--pl-l-grid-min: 14rem; --pl-l-grid-gap: var(--pl-space-3);">
-      {kpis.map((kpi) => (
-        <article class="pl-c-kpi-card" data-tone={kpi.tone}>
-          <header class="pl-c-kpi-card__header">
-            <span class="pl-c-kpi-card__label">{kpi.label}</span>
-            <span class="pl-c-badge" data-tone={kpi.tone}>{kpi.trend}</span>
-          </header>
-          <div class="pl-c-kpi-card__metric">
-            <span class="pl-c-kpi-card__value pl-u-tabular-nums">{kpi.value}</span>
-            {kpi.unit && <span class="pl-c-kpi-card__suffix">{kpi.unit}</span>}
-          </div>
-          <footer class="pl-c-kpi-card__footer">
-            <span class="pl-u-muted-sm">vs previous 30m</span>
-          </footer>
-        </article>
-      ))}
-    </div>
+    <MetricSummary metrics={kpis} comparison="Change from the previous 30 minutes" />
 
     <div class="pl-c-split-pane cockpit-split" data-orientation="horizontal" data-collapse="stack">
       <section class="pl-c-split-pane__pane pl-c-split-pane__pane--start">
@@ -126,10 +108,6 @@ const audit = [
             <pre class="pl-c-code-block__pre"><code class="pl-c-code-block__code"><span class="pl-c-code-block__line" data-line="1">service: checkout-api</span>
 <span class="pl-c-code-block__line" data-line="2">from: app:1.9.0</span>
 <span class="pl-c-code-block__line" data-line="3">to: app:1.8.2</span></code></pre>
-          </div>
-          <div class="pl-l-cluster" style="--pl-l-cluster-gap: var(--pl-space-2);">
-            <kbd class="pl-c-kbd">⌘</kbd><kbd class="pl-c-kbd">⇧</kbd><kbd class="pl-c-kbd">R</kbd>
-            <span class="pl-u-muted-sm">Run rollback</span>
           </div>
         </div>
       </section>

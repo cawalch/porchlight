@@ -1,6 +1,6 @@
 ---
 title: Treasury reporting dashboard
-description: A Porchlight-native fintech treasury and capital operations analytics composition with query filter builder, floating action bar, capital adequacy dials, and breakdown tables.
+description: Review liquidity, filter settlements, and select wire batches for action.
 kind: pattern
 status: stable
 since: 0.9.0
@@ -15,8 +15,9 @@ without adding dashboard-specific CSS.
 - `.pl-c-page-header` for report title, date range, refresh, and export actions.
 - `.pl-c-saved-views` and `.pl-c-query-bar` for saved report views and active
   filters.
-- `.pl-c-tabs` for summary, acquisition, retention, or forecast views.
-- `.pl-l-grid` with `.pl-c-card[data-surface="app"]` and `.pl-c-stat` for KPI tiles.
+- Section links for jumping to settlements and channel details.
+- `.pl-l-grid` with `.pl-c-kpi-card[data-surface="flush"]` for related metrics.
+- An inline `.pl-c-action-bar` beside the selected rows. Keep amounts in their original currencies.
 - `.pl-c-chart` for app-owned SVG, Canvas, or image charts with legends and
   fallback data.
 - `.pl-c-table-wrap` and `.pl-c-table` for channel, segment, or cohort breakdowns.

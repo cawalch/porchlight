@@ -274,24 +274,16 @@ test("RTL drawer and toast motion originates from the logical edge", async ({
   });
 });
 
-test("RTL select chevrons move to the padded inline-end edge", async ({
-  page,
-}) => {
+test("selects use one native arrow in both directions", async ({ page }) => {
   for (const path of ["drawer", "filter-builder"]) {
     await page.goto(`./preview/${path}`);
-    const positions = await page.evaluate(() => {
-      const select = document.querySelector(
-        "select.pl-c-field__control",
-      ) as HTMLElement;
-      const ltr = getComputedStyle(select).backgroundPositionX;
-      document.documentElement.dir = "rtl";
-      const rtl = getComputedStyle(select).backgroundPositionX;
-      return { ltr, rtl };
-    });
-
-    expect(positions.ltr).not.toBe(positions.rtl);
-    expect(positions.ltr).toContain("100%");
-    expect(positions.rtl).not.toContain("100%");
+    const select = page.locator("select.pl-c-field__control").first();
+    for (const dir of ["ltr", "rtl"]) {
+      await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
+      await expect(select).toHaveCSS("direction", dir);
+      await expect(select).toHaveCSS("appearance", "auto");
+      await expect(select).toHaveCSS("background-image", "none");
+    }
   }
 });
 

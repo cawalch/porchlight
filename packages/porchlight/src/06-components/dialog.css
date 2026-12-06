@@ -35,18 +35,11 @@
       padding: 0;
       margin: auto;
       overflow: auto;
-
-      /* Liquid Glass: no border; shadow + backdrop do the structural work. */
-      border: none;
-      border-radius: var(--pl-radius-2xl);
-      background: light-dark(
-        oklch(100% 0 0deg / 96%),
-        oklch(19% 0.01 55deg / 96%)
-      );
-      backdrop-filter: blur(var(--pl-backdrop-blur-strong))
-        saturate(var(--pl-backdrop-saturate-strong));
+      border: 1px solid var(--pl-color-border);
+      border-radius: var(--pl-radius-lg);
+      background: var(--pl-overlay-popover-bg);
       color: var(--pl-color-text);
-      box-shadow: var(--pl-shadow-3);
+      box-shadow: var(--pl-shadow-2);
 
       /* Entry/exit: asymmetric timing, enter deliberate, exit snappy. */
       opacity: 0;
@@ -75,10 +68,6 @@
       }
     }
 
-    /* Scrim  -  dim the page behind the dialog. Stronger blur + deeper tint
-       for the Liquid Glass treatment (the frosted dialog needs more contrast
-       against a busy background). Animates opacity on enter and exit with
-       allow-discrete to avoid harsh popping. */
     :scope::backdrop {
       opacity: 0;
       overflow: hidden;
@@ -111,8 +100,6 @@
       gap: var(--pl-space-3);
       min-block-size: var(--pl-control-block-size);
       padding: var(--pl-space-5);
-
-      /* Softer divider: the Liquid Glass surface is already visually separated */
       border-block-end: 1px solid
         color-mix(in oklab, var(--pl-color-border), transparent 40%);
     }

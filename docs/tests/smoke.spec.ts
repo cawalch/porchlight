@@ -255,8 +255,7 @@ test.describe("docs scaffold", () => {
     await expect(
       page.getByRole("heading", { name: "Button", exact: true }),
     ).toBeVisible();
-    // All three variants are present as real buttons.
-    for (const v of ["primary", "secondary", "ghost"]) {
+    for (const v of ["primary", "secondary", "danger", "ghost"]) {
       await expect(
         page.getByRole("button", { name: v, exact: true }),
       ).toBeVisible();
@@ -869,7 +868,7 @@ test.describe("docs scaffold", () => {
     ).toBeVisible();
     await expect(page.getByText("Find what you need")).toBeVisible();
     await expect(
-      page.getByText("Built for the app surface, not the landing page."),
+      page.getByText("How Porchlight works"),
     ).toBeVisible();
     await expect(page.getByText("See the components in use")).toBeVisible();
     await expect(
@@ -1530,7 +1529,7 @@ test.describe("docs scaffold", () => {
     await page.goto("./preview/app-marketing");
     await expect(
       page.getByRole("heading", {
-        name: "Build beautiful, accessible UI",
+        name: "CSS components for web applications",
         exact: false,
       }),
     ).toBeVisible();
@@ -1670,8 +1669,8 @@ test.describe("docs scaffold", () => {
     expect(preStyles.borderRadius).toBe("0px");
     expect(preStyles.marginTop).toBe("0px");
     expect(preStyles.marginBottom).toBe("0px");
-    // Tactile keycaps
-    expect(await page.locator(".pl-c-kbd").count()).toBeGreaterThanOrEqual(5);
+    await expect(page.getByText("Two policy findings are waiting for owner sign-off.")).toBeVisible();
+    await expect(page.locator(".pl-c-banner kbd")).toHaveCount(0);
   });
 
   // -----------------------------------------------------------------------
@@ -1761,8 +1760,8 @@ test.describe("docs scaffold", () => {
     await expect(page.locator(".pl-c-property-list")).toBeVisible();
     await expect(page.locator(".pl-c-code-block")).toBeVisible();
 
-    // Tactile keycaps
-    expect(await page.locator(".pl-c-kbd").count()).toBeGreaterThanOrEqual(4);
+    await expect(page.getByText("Error budget burn is above the 1-hour threshold.")).toBeVisible();
+    await expect(page.locator(".pl-c-banner kbd")).toHaveCount(0);
   });
 
   test("app-dense renders compact console with KPIs and event table", async ({

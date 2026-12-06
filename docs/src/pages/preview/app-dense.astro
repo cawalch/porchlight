@@ -74,11 +74,10 @@ const navSections = [
           <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round"/></svg>
         </button>
         <strong class="dense-brand">QUANTUM<span>//EXEC</span></strong>
-        <span class="pl-c-badge" data-tone="success">● NASDAQ-L2 LIVE</span>
+        <span>NASDAQ Level 2</span>
       </div>
       <div class="dense-search">
         <input class="pl-c-field__control pl-c-field__input" data-elastic="true" placeholder="Search orders, symbols, routing venues, CUSIP…" aria-label="Search" />
-        <kbd class="pl-c-kbd dense-kbd">⌘K</kbd>
       </div>
       <div class="dense-topbar__right">
         <span class="pl-c-badge" data-tone="accent">14.2µs L2</span>
@@ -110,7 +109,7 @@ const navSections = [
         <!-- KPI strip (8 metrics) -->
         <div class="dense-kpis pl-l-grid" style="--pl-l-grid-min: 130px; gap: var(--pl-space-2);">
           {metrics.map((m) => (
-            <article class="pl-c-kpi-card dense-kpi" data-tone={m.tone}>
+            <article class="pl-c-kpi-card dense-kpi" data-surface="flush" data-tone={m.tone}>
               <header class="pl-c-kpi-card__header">
                 <span class="pl-c-kpi-card__label dense-kpi__label">{m.label}</span>
               </header>
@@ -130,19 +129,7 @@ const navSections = [
           ))}
         </div>
 
-        <!-- Hotkeys Quick Strip -->
-        <div class="dense-hotkeys">
-          <div class="dense-hotkeys__group">
-            <span class="dense-hotkeys__label">Direct Access Keys:</span>
-            <span class="dense-hotkeys__item"><kbd class="pl-c-kbd">F1</kbd> Buy Limit</span>
-            <span class="dense-hotkeys__item"><kbd class="pl-c-kbd">F2</kbd> Sell Limit</span>
-            <span class="dense-hotkeys__item"><kbd class="pl-c-kbd">F4</kbd> Flatten All</span>
-            <span class="dense-hotkeys__item"><kbd class="pl-c-kbd">Space</kbd> Center Depth</span>
-          </div>
-          <div class="dense-hotkeys__status">
-            <span class="dense-pulse"></span> Matching Core 0 (Secaucus NY4)
-          </div>
-        </div>
+        <span class="pl-u-muted-sm">Matching core 0 · Secaucus NY4</span>
 
         <!-- Toolbar -->
         <div class="dense-toolbar">
@@ -163,7 +150,7 @@ const navSections = [
               Export FIX
             </button>
             <div class="pl-c-split" style="--pl-c-split-anchor: --dsb-1;">
-              <button type="button" class="pl-c-button pl-c-split__primary" data-variant="primary">Route Batch (F9)</button>
+              <button type="button" class="pl-c-button pl-c-split__primary" data-variant="primary">Route Batch</button>
               <button type="button" class="pl-c-button pl-c-split__toggle" data-variant="primary" popovertarget="dsb-1" aria-label="More actions">
                 <svg class="pl-c-split__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
@@ -171,7 +158,7 @@ const navSections = [
                 <button class="pl-c-split__option">Sweep Dark Pools</button>
                 <button class="pl-c-split__option">Rebalance Pegs</button>
                 <hr class="pl-c-menu__divider" />
-                <button class="pl-c-split__option" data-tone="danger">Cancel All Working (Esc)</button>
+                <button class="pl-c-split__option" data-tone="danger">Cancel All Working</button>
                 <button class="pl-c-split__option" data-tone="danger">Emergency Kill Switch</button>
               </div>
             </div>
@@ -299,13 +286,6 @@ const navSections = [
     outline-offset: var(--pl-focus-offset);
     border-color: var(--pl-color-accent);
   }
-  .dense-kbd {
-    position: absolute;
-    inset-inline-end: var(--pl-space-2);
-    inset-block: 0;
-    margin-block: auto;
-    block-size: fit-content;
-  }
 
   /* Body grid */
   .dense-body {
@@ -390,47 +370,6 @@ const navSections = [
     .dense-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  /* Hotkeys strip */
-  .dense-hotkeys {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--pl-space-1) var(--pl-space-2);
-    background: color-mix(in oklab, var(--pl-color-surface), transparent 50%);
-    border: 1px solid var(--pl-color-border);
-    border-radius: var(--pl-radius-sm);
-    font-size: var(--pl-text-xs);
-  }
-  .dense-hotkeys__group {
-    display: flex;
-    align-items: center;
-    gap: var(--pl-space-3);
-    flex-wrap: wrap;
-  }
-  .dense-hotkeys__label {
-    color: var(--pl-color-text-muted);
-    font-weight: var(--pl-font-weight-medium);
-  }
-  .dense-hotkeys__item {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--pl-space-1);
-    color: var(--pl-color-text);
-  }
-  .dense-hotkeys__status {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--pl-space-1);
-    color: var(--pl-color-text-muted);
-    font-family: var(--pl-font-mono);
-  }
-  .dense-pulse {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 50%;
-    background: var(--pl-color-success);
-    display: inline-block;
-  }
 
   /* Toolbar */
   .dense-toolbar {
@@ -443,6 +382,7 @@ const navSections = [
   .dense-toolbar__left,
   .dense-toolbar__right {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--pl-space-2);
   }

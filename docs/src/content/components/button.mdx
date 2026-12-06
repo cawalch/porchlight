@@ -19,6 +19,7 @@ component.
 
 - **Primary** - one per view; the main forward action ("Save", "Create").
 - **Secondary** - co-equal or alternative actions ("Cancel", "Export").
+- **Danger** - destructive actions such as deleting an account. Name what will be deleted.
 - **Ghost** - low-emphasis actions in dense toolbars, or on colored surfaces.
 
 ## Semantic HTML
@@ -44,12 +45,12 @@ component.
 | Selector           | Role                                                                             |
 | ------------------ | -------------------------------------------------------------------------------- |
 | `.pl-c-button`     | The component (native `<button>` or `<a>`).                                      |
-| `[data-variant]`   | `primary` \| `secondary` \| `ghost` (default = none, white surface with border). |
+| `[data-variant]`   | `primary` \| `secondary` \| `danger` \| `ghost` (default = none, white surface with border). |
 | `[data-icon-only]` | Square, density-aware icon button; requires an accessible name.                  |
 
 ## Tokens consumed
 
-`--pl-color-{accent,accent-text,accent-hover,surface,surface-2,text,border}`,
+`--pl-color-{accent,accent-text,accent-hover,danger-bg,danger-text,danger-border,surface,surface-2,text,border}`,
 `--pl-control-{block-size,padding-inline,gap,border-width,radius}`,
 `--pl-duration-1`, `--pl-ease-standard`.
 

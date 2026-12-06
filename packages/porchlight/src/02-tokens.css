@@ -228,10 +228,7 @@
 
     /* Overlay scrim: the modal/dialog backdrop tint. */
     --pl-color-scrim: oklch(0% 0 0deg / 55%);
-    --pl-overlay-popover-bg: light-dark(
-      oklch(100% 0 0deg),
-      oklch(19% 0.01 55deg)
-    );
+    --pl-overlay-popover-bg: var(--pl-color-surface);
 
     /* Menu rows: shared by anchored menu-like surfaces. */
     --pl-menu-row-min-block-size: 2.25rem;
@@ -260,19 +257,15 @@
        visual weight regardless of component. */
     --pl-focus-glow-opacity: 85%;
 
-    /* Backdrop blur tiers for overlay surfaces. Two semantic tiers: a strong
-       blur for centered modals (dialog, command palette) and a medium blur
-       for side-anchored panels (drawer, popover). Mobile variants use the
-       same tier (the -mobile tokens are applied under container queries). */
+    /* Blur tokens for applications that opt into translucent surfaces. */
     --pl-backdrop-blur: 12px;
     --pl-backdrop-saturate: 160%;
     --pl-backdrop-blur-strong: 20px;
     --pl-backdrop-saturate-strong: 180%;
 
-    /* Scrim (::backdrop): weaker blur for the native top-layer backdrop behind
-       frosted panels: avoids double-blur with the panel's own backdrop-filter. */
-    --pl-backdrop-blur-scrim: 4px;
-    --pl-backdrop-saturate-scrim: 80%;
+    /* Keep background context legible behind the dimmed overlay. */
+    --pl-backdrop-blur-scrim: 0px;
+    --pl-backdrop-saturate-scrim: 100%;
 
     /* Shadows  -  multi-layer with a faint warm-hue cast for spatial depth.
        The inset top-highlight on shadow-2/3 gives elevated surfaces the

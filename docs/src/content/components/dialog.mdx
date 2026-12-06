@@ -18,9 +18,9 @@ uses top-layer rendering, modal focus trapping, and native Esc-to-close. The
 </button>
 
 <!-- closedby="any" enables native backdrop click-to-dismiss -->
-<dialog class="pl-c-dialog" id="confirm" closedby="any">
+<dialog class="pl-c-dialog" id="confirm" aria-labelledby="confirm-title" closedby="any">
   <header class="pl-c-dialog__header">
-    <h2 class="pl-c-dialog__title">Delete account?</h2>
+    <h2 class="pl-c-dialog__title" id="confirm-title">Delete account?</h2>
     <button
       class="pl-c-dialog__close"
       type="button"

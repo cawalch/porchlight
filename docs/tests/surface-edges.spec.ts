@@ -34,8 +34,7 @@ for (const width of [390, 1440]) {
     ]) {
       await page.goto(`./preview/${route}`);
       if (route === "app-command-workspace") {
-        await expect(page.locator("#workspace-command")).toBeVisible();
-        await page.keyboard.press("Escape");
+        await expect(page.locator("#workspace-command")).toBeHidden();
       }
       const pane = page
         .locator(".pl-l-app-shell__main .pl-c-split-pane")

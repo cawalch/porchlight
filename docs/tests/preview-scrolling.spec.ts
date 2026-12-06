@@ -18,9 +18,10 @@ for (const width of [390, 1440]) {
     }) => {
       await page.setViewportSize({ width, height: 600 });
       await page.goto(`./preview/${preview}`);
-      // The command-workspace demo opens its command palette on load.
       const openPalette = page.locator("#workspace-command:popover-open");
       if (preview === "app-command-workspace") {
+        await expect(openPalette).toHaveCount(0);
+        await page.keyboard.press("Control+k");
         await expect(openPalette).toBeVisible();
         await page.keyboard.press("Escape");
         await expect(openPalette).toHaveCount(0);

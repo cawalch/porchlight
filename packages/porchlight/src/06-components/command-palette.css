@@ -47,18 +47,11 @@
       padding: 0;
       inline-size: var(--pl-c-command-inline);
       max-block-size: var(--pl-c-command-max-block);
-
-      /* Liquid Glass: no border; radius-2xl for centerstage prominence. */
-      border: none;
-      border-radius: var(--pl-radius-2xl);
-      background: light-dark(
-        oklch(100% 0 0deg / 96%),
-        oklch(19% 0.01 55deg / 96%)
-      );
-      backdrop-filter: blur(var(--pl-backdrop-blur-strong))
-        saturate(var(--pl-backdrop-saturate-strong));
+      border: 1px solid var(--pl-color-border);
+      border-radius: var(--pl-radius-lg);
+      background: var(--pl-overlay-popover-bg);
       color: var(--pl-color-text);
-      box-shadow: var(--pl-shadow-3);
+      box-shadow: var(--pl-shadow-2);
       overflow: hidden;
 
       /* Asymmetric: enters deliberately (scale up + fade), exits snappily. */
@@ -91,9 +84,6 @@
       }
     }
 
-    /* Scrim  -  dim the page behind the palette. Stronger tint + blur
-       for contrast against the Liquid Glass surface. Animates opacity on
-       enter and exit with allow-discrete to avoid harsh popping. */
     :scope::backdrop {
       opacity: 0;
       overflow: hidden;
@@ -189,8 +179,6 @@
       inline-size: 100%;
       padding: var(--pl-space-4);
       border: 0;
-
-      /* Softer divider on a Liquid Glass surface. */
       border-block-end: 1px solid
         color-mix(in oklab, var(--pl-color-border), transparent 40%);
       background: transparent;

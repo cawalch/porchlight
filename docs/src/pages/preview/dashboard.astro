@@ -2,14 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewToolbar from '../../components/PreviewToolbar.astro';
 import Icon from '../../components/Icon.astro';
-
-// Realistic SaaS dashboard data.
-const stats = [
-  { label: 'Monthly revenue', value: '$48,200', unit: '/mo', direction: 'up', trend: '12.4% vs last month', spark: 'M0 32 L10 28 L20 30 L30 22 L40 24 L50 14 L60 10 L70 4' },
-  { label: 'Active accounts', value: '247', unit: '', direction: 'up', trend: '8 new this week', spark: 'M0 28 L10 26 L20 24 L30 20 L40 18 L50 14 L60 12 L70 6' },
-  { label: 'Churn rate', value: '2.1', unit: '%', direction: 'down', trend: '-0.4% vs last month', spark: 'M0 8 L10 12 L20 10 L30 18 L40 16 L50 22 L60 28 L70 32' },
-  { label: 'Avg. response time', value: '142', unit: 'ms', direction: 'flat', trend: 'no change', spark: 'M0 18 L10 16 L20 20 L30 18 L40 16 L50 18 L60 20 L70 18' },
-];
+import DashboardMetrics from '../../components/DashboardMetrics.astro';
 
 const accounts = [
   ['Acme Ops', 'Enterprise', 'Active', '$2,400', 48],
@@ -27,35 +20,7 @@ const toneFor = (status: string) =>
 <BaseLayout title="Enterprise dashboard · Porchlight">
   <PreviewToolbar title="Enterprise Dashboard" />
   <h1>Enterprise dashboard</h1>
-  <p>
-    A complete SaaS dashboard composing every Porchlight component: stat tiles,
-    data table with toolbar, tabs, pagination, and an empty state, all inside
-    the app shell layout. This is the integration proof: native CSS, no JS in
-    the framework, every component composed from tokens.
-  </p>
-
-  <!-- KPI row -->
-  <section aria-labelledby="kpi-heading">
-    <h2 id="kpi-heading" class="section-title">Key metrics</h2>
-    <div class="pl-l-grid">
-      {stats.map((s) => (
-        <div class="pl-c-card">
-          <div class="pl-c-card__body">
-            <div class="pl-c-stat">
-              <span class="pl-c-stat__label">{s.label}</span>
-              <div class="pl-c-stat__value">{s.value}<span class="pl-c-stat__unit">{s.unit}</span></div>
-              <span class="pl-c-stat__trend" data-direction={s.direction}>{s.trend}</span>
-              <div class="pl-c-stat__spark">
-                <svg viewBox="0 0 70 36" width="100%" height="36" preserveAspectRatio="none" aria-hidden="true">
-                  <path d={s.spark} fill="none" stroke={s.direction === 'up' ? 'var(--pl-color-success)' : s.direction === 'down' ? 'var(--pl-color-danger)' : 'var(--pl-color-text-muted)'} stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
+  <DashboardMetrics />
 
   <!-- Data table with toolbar + tabs -->
   <section aria-labelledby="table-heading" class="table-section">
@@ -149,17 +114,14 @@ const toneFor = (status: string) =>
         <div class="pl-c-card__body dashboard-card-body">
           <div class="pl-l-stack">
             <div class="activity-item">
-              <span class="pl-c-badge" data-tone="success">created</span>
               <span>Umbrella account created</span>
               <span class="pl-u-muted">2m ago</span>
             </div>
             <div class="activity-item">
-              <span class="pl-c-badge" data-tone="warning">updated</span>
               <span>Globex plan upgraded to Pro</span>
               <span class="pl-u-muted">1h ago</span>
             </div>
             <div class="activity-item">
-              <span class="pl-c-badge" data-tone="danger">alert</span>
               <span>Initech payment past due</span>
               <span class="pl-u-muted">3h ago</span>
             </div>
@@ -214,7 +176,11 @@ const toneFor = (status: string) =>
   .dashboard-card-body {
     padding: var(--pl-space-4);
   }
+  .dashboard-tabs .pl-c-tabs__list::scroll-button(*) {
+    content: none;
+  }
   .dashboard-tabs .pl-c-tabs__list {
+    flex-wrap: wrap;
     padding-inline: var(--pl-space-3);
   }
   .dashboard-table-wrap {

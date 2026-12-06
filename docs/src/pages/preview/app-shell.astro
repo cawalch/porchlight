@@ -2,67 +2,53 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewToolbar from '../../components/PreviewToolbar.astro';
 
-// A believable desktop SaaS app shell: sticky topbar with brand + actions,
-// persistent nav sidebar, scrolling main work area. Toggles below flip the
-// sidebar between expanded / collapsed (the data-sidebar attribute) so the
-// manual-collapse rail is demonstrable without a real component.
+import Icon from '../../components/Icon.astro';
+
 const nav = [
-  ['Dashboard', '#'],
-  ['Accounts', '#'],
-  ['Billing', '#'],
-  ['Usage', '#'],
-  ['Settings', '#'],
-  ['Audit log', '#'],
+  ['Dashboard', 'grid'],
+  ['Accounts', 'accounts'],
+  ['Billing', 'billing'],
+  ['Usage', 'usage'],
+  ['Settings', 'gear'],
+  ['Audit log', 'book'],
 ] as const;
 ---
 <BaseLayout title="App shell · Porchlight">
   <PreviewToolbar title="SaaS App Shell Layout" />
   <h1>App shell</h1>
-  <p>
-    The desktop SaaS layout: sticky topbar, persistent sidebar, scrolling main
-    work area, in <code>@layer porchlight.layout</code>. This is the one place
-    the framework uses a viewport media query: below 60rem the sidebar drops
-    out so the work surface stays usable. The main region is also a query
-    container, so any <code>.pl-l-sidebar</code> nested inside it collapses at
-    narrow app widths without a manual wrapper.
-  </p>
 
   <div class="toggles">
     <button type="button" class="pl-c-button" data-variant="secondary" data-size="sm" data-toggle="collapse" aria-pressed="false">Collapse sidebar</button>
-    <span class="toggles__hint">or narrow the window below 60rem to auto-hide it</span>
+    <span class="toggles__hint">Below 60rem the sidebar shows icons only.</span>
   </div>
 
-  <!--
-    Full-height demo. The .shell fills the section; .pl-l-app-shell provides the
-    grid + topbar/sidebar/main areas. Inline styles stand in for real components.
-  -->
   <section class="shell">
     <div class="pl-l-app-shell" data-app-shell>
       <header class="pl-l-app-shell__topbar topbar">
         <div class="topbar__brand">Acme Console</div>
         <div class="pl-l-cluster topbar__actions">
-          <button type="button" class="ghost-btn">Search</button>
-          <button type="button" class="ghost-btn">Notifications</button>
-          <button type="button" class="ghost-btn ghost-btn--avatar">JD</button>
+          <button type="button" class="pl-c-button" data-variant="ghost">Search</button>
+          <button type="button" class="pl-c-button" data-variant="ghost">Notifications</button>
+          <button type="button" class="pl-c-button" data-icon-only aria-label="Account for JD">JD</button>
         </div>
       </header>
 
       <aside class="pl-l-app-shell__sidebar sidebar" data-sidebar="expanded">
-        <nav class="sidebar__nav" aria-label="Primary">
-          {nav.map(([label], i) => (
-            <a class="nav-item" href="#" aria-current={i === 0 ? 'page' : undefined}>
-              <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-              <span class="nav-item__label">{label}</span>
+        <nav class="pl-c-nav" aria-label="Primary">
+          {nav.map(([label, icon], i) => (
+            <a class="pl-c-nav__item" href="#" aria-label={label} title={label} aria-current={i === 0 ? 'page' : undefined}>
+              <span class="pl-c-nav__icon"><Icon name={icon} /></span>
+              <span class="pl-c-nav__label">{label}</span>
             </a>
           ))}
         </nav>
       </aside>
 
-      <main class="pl-l-app-shell__main main">
+      <section class="pl-l-app-shell__main main" aria-label="Dashboard">
         <div class="pl-l-stack" style="--pl-l-stack-gap: var(--pl-space-5);">
           <div class="main__header">
             <h2>Dashboard</h2>
-            <button type="button" class="primary-btn">New report</button>
+            <button type="button" class="pl-c-button" data-variant="primary">New report</button>
           </div>
 
           <!-- A nested .pl-l-sidebar inside .main collapses correctly because
@@ -77,27 +63,26 @@ const nav = [
               </ul>
             </div>
             <div class="content">
-              <p>Main work content. Narrow the <em>window</em> below ~60rem to hide the app sidebar; narrow this <em>panel</em> (not possible here, but in a real split pane) to collapse the inner filter sidebar.</p>
+              <h3>Accounts</h3>
+              <p>48 active · 6 in trial · 2 past due</p>
             </div>
           </div>
         </div>
-      </main>
+      </section>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  // Docs-only: flip data-sidebar on the rail. The framework does the rest.
-  const shell = document.querySelector('[data-app-shell]');
-  const sidebar = shell?.querySelector('.pl-l-app-shell__sidebar');
-  document.querySelector('[data-toggle="collapse"]')?.addEventListener('click', (e) => {
-    if (!sidebar) return;
-    const collapsed = sidebar.getAttribute('data-sidebar') === 'collapsed';
-    sidebar.setAttribute('data-sidebar', collapsed ? 'expanded' : 'collapsed');
-    (e.currentTarget as HTMLElement).setAttribute(
-      'aria-pressed',
-      String(!collapsed),
-    );
+  document.addEventListener('astro:page-load', () => {
+    const sidebar = document.querySelector('[data-app-shell] .pl-l-app-shell__sidebar');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-toggle="collapse"]');
+    if (!sidebar || !toggle) return;
+    toggle.onclick = () => {
+      const collapsed = sidebar.getAttribute('data-sidebar') === 'collapsed';
+      sidebar.setAttribute('data-sidebar', collapsed ? 'expanded' : 'collapsed');
+      toggle.setAttribute('aria-pressed', String(!collapsed));
+    };
   });
 </script>
 
@@ -113,27 +98,7 @@ const nav = [
     color: var(--pl-color-text-muted);
     font-size: var(--pl-text-sm);
   }
-  .ghost-btn,
-  .primary-btn {
-    min-block-size: var(--pl-control-block-size);
-    padding-inline: var(--pl-control-padding-inline);
-    border: 1px solid var(--pl-color-border);
-    border-radius: var(--pl-control-radius);
-    background: var(--pl-color-surface);
-    color: var(--pl-color-text);
-    font: inherit;
-    cursor: pointer;
-  }
-  .primary-btn {
-    background: var(--pl-color-accent);
-    border-color: var(--pl-color-accent);
-    color: var(--pl-color-accent-text);
-  }
-  .ghost-btn--avatar {
-    border-radius: var(--pl-radius-pill);
-    inline-size: var(--pl-control-block-size);
-    padding-inline: 0;
-  }
+  .shell > .pl-l-app-shell { block-size: 100%; }
 
   /* The demo shell: constrained height so the layout is visible on one screen. */
   .shell {
@@ -179,54 +144,12 @@ const nav = [
     background: var(--pl-color-surface);
     border-inline-end: 1px solid var(--pl-color-border);
   }
-  .sidebar__nav {
-    display: flex;
-    flex-direction: column;
-    gap: var(--pl-space-1);
-    padding-inline: var(--pl-space-3);
-  }
-  .nav-item {
-    display: flex;
-    align-items: center;
-    gap: var(--pl-space-3);
-    padding: var(--pl-space-2) var(--pl-space-3);
-    border-radius: var(--pl-radius-md);
-    color: var(--pl-color-text-muted);
-    text-decoration: none;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .nav-item:hover {
-    background: var(--pl-color-surface-2);
-    color: var(--pl-color-text);
-  }
-  .nav-item[aria-current='page'] {
-    background: var(--pl-color-surface-2);
-    color: var(--pl-color-accent);
-    font-weight: 600;
-  }
-  .nav-item__icon {
-    flex-shrink: 0;
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
-    color: var(--pl-color-text-muted);
-  }
-  .sidebar[data-sidebar='collapsed'] .nav-item__label {
-    display: none;
-  }
-  .sidebar[data-sidebar='collapsed'] .nav-item {
-    justify-content: center;
-    padding-inline: 0;
-  }
-  .sidebar[data-sidebar='collapsed'] .sidebar__nav {
-    padding-inline: var(--pl-space-1);
-  }
-
   .main {
     padding: var(--pl-space-5);
   }
   .main__header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--pl-space-3);

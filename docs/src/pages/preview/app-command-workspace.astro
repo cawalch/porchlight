@@ -2,11 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewToolbar from '../../components/PreviewToolbar.astro';
 
+import Icon from '../../components/Icon.astro';
+
 const navItems = [
-  ['Command center', '12', true],
-  ['Queues', '4', false],
-  ['Automations', '', false],
-  ['Audit trail', '', false],
+  ['Command center', '', true, 'grid'],
+  ['Queues', '4', false, 'file'],
+  ['Automations', '', false, 'gear'],
+  ['Audit trail', '', false, 'book'],
 ] as const;
 
 const commands = [
@@ -14,7 +16,6 @@ const commands = [
     id: 'assign-vendor',
     group: 'Route work',
     label: 'Assign priority vendor',
-    shortcut: 'A',
     tone: 'accent',
     target: 'Procurement queue',
     status: 'Ready',
@@ -25,7 +26,6 @@ const commands = [
     id: 'open-risk',
     group: 'Route work',
     label: 'Open risk exceptions',
-    shortcut: 'R',
     tone: 'warning',
     target: 'Risk desk',
     status: 'Needs review',
@@ -36,7 +36,6 @@ const commands = [
     id: 'publish-brief',
     group: 'Create',
     label: 'Publish morning brief',
-    shortcut: 'B',
     tone: 'success',
     target: 'Operations digest',
     status: 'Draft ready',
@@ -47,7 +46,6 @@ const commands = [
     id: 'freeze-export',
     group: 'Protect',
     label: 'Freeze export jobs',
-    shortcut: 'F',
     tone: 'danger',
     target: 'Exports',
     status: 'Guarded',
@@ -84,10 +82,6 @@ const groupedCommands = commands.reduce(
             </svg>
           </button>
           <strong>Ops Console</strong>
-          <span class="pl-c-badge" data-tone="success">
-            <span class="pl-c-badge__dot"></span>
-            Live
-          </span>
         </div>
         <div class="pl-c-toolbar__group">
           <button
@@ -98,6 +92,7 @@ const groupedCommands = commands.reduce(
             aria-haspopup="dialog"
             aria-controls="workspace-command"
             aria-expanded="false"
+            aria-keyshortcuts="Control+k Meta+k"
             data-command-trigger
           >
             <svg class="command-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -105,7 +100,7 @@ const groupedCommands = commands.reduce(
               <path d="m20 20-3.5-3.5"></path>
             </svg>
             Search commands
-            <span class="pl-c-badge">Cmd K</span>
+            <kbd class="pl-c-kbd">Ctrl / ⌘ K</kbd>
           </button>
           <button class="pl-c-button" data-variant="primary" type="button" data-run-selected>
             Run selected
@@ -120,14 +115,11 @@ const groupedCommands = commands.reduce(
           <span class="pl-c-nav__group-label">Workspace</span>
         </div>
         {
-          navItems.map(([label, count, current]) => (
-            <a class="pl-c-nav__item" href="#" aria-current={current ? 'page' : undefined}>
-              <svg class="pl-c-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                <path d="M8 9h8M8 13h5"></path>
-              </svg>
-              <span class="pl-c-nav__label">{label}</span>
-              {count && <span class="pl-c-badge pl-c-nav__badge" data-tone={current ? 'accent' : undefined}>{count}</span>}
+          navItems.map(([label, count, current, icon], index) => (
+            <a class="pl-c-nav__item" href="#" aria-labelledby={count ? `workspace-nav-${index} workspace-count-${index}` : `workspace-nav-${index}`} title={label} aria-current={current ? 'page' : undefined}>
+              <span class="pl-c-nav__icon"><Icon name={icon} /></span>
+              <span id={`workspace-nav-${index}`} class="pl-c-nav__label">{label}</span>{" "}
+              {count && <span id={`workspace-count-${index}`} class="pl-c-badge pl-c-nav__badge" data-tone={current ? 'accent' : undefined}>{count}</span>}
             </a>
           ))
         }
@@ -145,11 +137,11 @@ const groupedCommands = commands.reduce(
             </span>
           </div>
           <div class="pl-c-nav__actions">
-            <button class="pl-c-nav__action" type="button" popovertarget="workspace-command">
+            <button class="pl-c-nav__action" type="button" aria-label="Open commands" popovertarget="workspace-command">
               <svg class="pl-c-nav__action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" stroke-linecap="round"></path>
               </svg>
-              <span class="pl-c-nav__action-label">New command</span>
+              <span class="pl-c-nav__action-label">Open commands</span>
             </button>
           </div>
         </div>
@@ -161,7 +153,6 @@ const groupedCommands = commands.reduce(
         <div class="pl-c-page-header">
           <div class="pl-c-page-header__heading">
             <h1 class="pl-c-page-header__title">Command center</h1>
-            <p class="pl-c-page-header__subtitle">Search, select, inspect, and run workspace actions from one surface.</p>
           </div>
           <div class="pl-c-page-header__actions">
             <span class="pl-c-chip">Queue: Vendor onboarding</span>
@@ -188,7 +179,6 @@ const groupedCommands = commands.reduce(
               </div>
               <div class="pl-c-combobox__popup" id="workspace-scope" role="listbox" hidden></div>
             </div>
-            <span class="pl-u-muted-sm">12 runnable commands</span>
           </div>
           <div class="pl-c-toolbar__group">
             <button class="pl-c-button" data-variant="ghost" data-size="sm" type="button">Needs review</button>
@@ -207,7 +197,7 @@ const groupedCommands = commands.reduce(
                 <h2 class="pl-c-split-pane__title" id="workspace-results-title">Command results</h2>
                 <p class="pl-c-split-pane__description">Best matches from the active queue</p>
               </div>
-              <span class="pl-c-badge" data-tone="accent">4 groups</span>
+              <span class="pl-c-badge" data-tone="accent">{commands.length} commands</span>
             </header>
             <div class="pl-c-split-pane__pane-inner">
               <div class="pl-l-stack command-results-stack">
@@ -255,7 +245,6 @@ const groupedCommands = commands.reduce(
                 <article class="pl-c-card" data-surface="app">
                   <div class="pl-c-card__header">
                     <h3 class="pl-c-card__title">Command detail</h3>
-                    <span class="pl-c-badge" data-detail-shortcut>{commands[0].shortcut}</span>
                   </div>
                   <div class="pl-c-card__body">
                     <p data-detail-impact>{commands[0].impact}</p>
@@ -273,7 +262,6 @@ const groupedCommands = commands.reduce(
                 <section class="pl-c-card" data-surface="app" aria-labelledby="recent-commands-title">
                   <div class="pl-c-card__header">
                     <h3 class="pl-c-card__title" id="recent-commands-title">Recent commands</h3>
-                    <span class="pl-c-badge">Live</span>
                   </div>
                   <div class="pl-c-card__body">
                     <div class="pl-c-chip-group" data-recent-commands>
@@ -284,15 +272,6 @@ const groupedCommands = commands.reduce(
                   </div>
                 </section>
 
-                <section class="pl-c-card" data-surface="app" aria-labelledby="feedback-title">
-                  <div class="pl-c-card__header">
-                    <h3 class="pl-c-card__title" id="feedback-title">Action feedback</h3>
-                    <span class="pl-c-badge" data-tone="success">Ready</span>
-                  </div>
-                  <div class="pl-c-card__body">
-                    <p data-feedback>Palette opened. Choose a command or press Run selected.</p>
-                  </div>
-                </section>
               </div>
             </div>
           </section>
@@ -334,6 +313,7 @@ const groupedCommands = commands.reduce(
   <div popover class="pl-c-command" id="workspace-command" role="dialog" aria-labelledby="workspace-command-title">
     <h2 id="workspace-command-title" class="pl-u-sr-only">Workspace commands</h2>
     <input
+      autofocus
       class="pl-c-command__search"
       role="combobox"
       aria-expanded="true"
@@ -351,6 +331,10 @@ const groupedCommands = commands.reduce(
               <button
                 class="pl-c-command__item"
                 id={command.id}
+                data-target={command.target}
+                data-status={command.status}
+                data-impact={command.impact}
+                data-tone={command.tone}
                 type="button"
                 role="option"
                 aria-selected={command.id === commands[0].id ? 'true' : 'false'}
@@ -361,13 +345,13 @@ const groupedCommands = commands.reduce(
                   <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
                 <span>{command.label}</span>
-                <span class="pl-c-command__shortcut">{command.shortcut}</span>
               </button>
             ))}
           </div>
         ))
       }
     </div>
+    <p class="pl-u-muted" data-no-results hidden>No matching commands.</p>
     <footer class="pl-c-command__footer">
       <span>Arrow keys navigate</span>
       <span>Enter selects</span>
@@ -376,218 +360,152 @@ const groupedCommands = commands.reduce(
   </div>
 
   <div class="pl-c-toast-stack" role="region" aria-label="Notifications">
-    <div class="pl-c-toast" data-tone="success" data-visible role="status" data-toast>
+    <div class="pl-c-toast" data-tone="success" inert role="status" data-toast>
       <span class="pl-c-toast__icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
       </span>
       <div class="pl-c-toast__content">
-        <span class="pl-c-toast__title" data-toast-title>Command ready</span>
-        <span class="pl-c-toast__body" data-toast-body>Assign priority vendor is selected.</span>
+        <span class="pl-c-toast__title" data-toast-title>Command preview</span>
+        <span class="pl-c-toast__body" data-toast-body></span>
       </div>
       <button class="pl-c-toast__close" type="button" aria-label="Close" data-toast-dismiss>Close</button>
     </div>
   </div>
 
   <script>
-    const commandData = new Map([
-      [
-        'assign-vendor',
-        {
-          label: 'Assign priority vendor',
-          shortcut: 'A',
-          tone: 'accent',
-          target: 'Procurement queue',
-          status: 'Ready',
-          impact: 'Moves 14 vendor checks to Maya Patel with SLA watch enabled.',
-          feedback: '14 vendor checks are staged for assignment.',
-        },
-      ],
-      [
-        'open-risk',
-        {
-          label: 'Open risk exceptions',
-          shortcut: 'R',
-          tone: 'warning',
-          target: 'Risk desk',
-          status: 'Needs review',
-          impact: 'Filters the workspace to high-value exceptions blocked on risk.',
-          feedback: 'Risk exceptions are loaded in the results pane.',
-        },
-      ],
-      [
-        'publish-brief',
-        {
-          label: 'Publish morning brief',
-          shortcut: 'B',
-          tone: 'success',
-          target: 'Operations digest',
-          status: 'Draft ready',
-          impact: "Builds a shareable summary from today's queue movement.",
-          feedback: 'The morning brief draft is ready to publish.',
-        },
-      ],
-      [
-        'freeze-export',
-        {
-          label: 'Freeze export jobs',
-          shortcut: 'F',
-          tone: 'danger',
-          target: 'Exports',
-          status: 'Guarded',
-          impact: 'Pauses scheduled exports until the incident window is closed.',
-          feedback: 'Export jobs are guarded until you confirm.',
-        },
-      ],
-    ]);
+    document.addEventListener('astro:page-load', () => {
+      const palette = document.getElementById('workspace-command');
+      if (!palette) return;
 
-    const palette = document.getElementById('workspace-command');
-    const search = palette?.querySelector('.pl-c-command__search');
-    const opener = document.querySelector('[data-command-trigger]');
-    const items = () => Array.from(palette?.querySelectorAll('.pl-c-command__item') ?? []);
-    let selectedIndex = 0;
-    let selectedCommand = 'assign-vendor';
+      const search = palette.querySelector('input')!;
+      const options = Array.from(palette.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+      const empty = palette.querySelector<HTMLElement>('[data-no-results]')!;
+      const toast = document.querySelector<HTMLElement>('[data-toast]')!;
+      const recent = document.querySelector('[data-recent-commands]')!;
+      let selected = options[0];
+      let active: HTMLButtonElement | undefined;
+      let matches = options;
 
-    function setText(selector: string, value: string) {
-      const element = document.querySelector(selector);
-      if (element) element.textContent = value;
-    }
-
-    function showToast(title: string, body: string, tone = 'success') {
-      const toast = document.querySelector('[data-toast]');
-      if (!toast) return;
-      toast.removeAttribute('data-visible');
-      toast.setAttribute('data-tone', tone);
-      setText('[data-toast-title]', title);
-      setText('[data-toast-body]', body);
-      requestAnimationFrame(() => toast.setAttribute('data-visible', ''));
-    }
-
-    function updateSelection(commandId: string, shouldClose = false) {
-      const command = commandData.get(commandId);
-      if (!command) return;
-      selectedCommand = commandId;
-
-      document.querySelectorAll('[data-command-card]').forEach((card) => {
-        card.setAttribute('aria-pressed', String(card.getAttribute('data-command') === commandId));
-      });
-
-      items().forEach((item, itemIndex) => {
-        const selected = item.getAttribute('data-command') === commandId;
-        item.toggleAttribute('data-selected', selected);
-        item.setAttribute('aria-selected', String(selected));
-        if (selected) selectedIndex = itemIndex;
-      });
-
-      if (search) search.setAttribute('aria-activedescendant', commandId);
-      setText('[data-detail-title]', command.label);
-      setText('[data-detail-target]', command.target);
-      setText('[data-detail-status]', command.status);
-      setText('[data-detail-shortcut]', command.shortcut);
-      setText('[data-detail-impact]', command.impact);
-      setText('[data-feedback]', command.feedback);
-      document.querySelector('[data-detail-status]')?.setAttribute('data-tone', command.tone);
-
-      const recent = document.querySelector('[data-recent-commands]');
-      if (recent) {
-        const chip = document.createElement('span');
-        chip.className = 'pl-c-chip';
-        chip.setAttribute('data-tone', command.tone);
-        chip.textContent = command.label;
-        recent.prepend(chip);
-        while (recent.children.length > 4) recent.lastElementChild?.remove();
+      function highlight(option?: HTMLButtonElement) {
+        active = option;
+        for (const item of options) {
+          item.toggleAttribute('data-selected', item === active);
+          item.setAttribute('aria-selected', String(item === active));
+        }
+        if (option) search.setAttribute('aria-activedescendant', option.id);
+        else search.removeAttribute('aria-activedescendant');
       }
 
-      showToast('Command selected', command.feedback, command.tone);
-      if (shouldClose) palette?.hidePopover();
-    }
-
-    function setPaletteSelection(index: number) {
-      const commands = items();
-      if (!commands.length) return;
-      selectedIndex = (index + commands.length) % commands.length;
-      const selected = commands[selectedIndex];
-      updateSelection(selected.getAttribute('data-command') ?? selectedCommand);
-      selected.scrollIntoView({ block: 'nearest' });
-    }
-
-    document.addEventListener('keydown', (event) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        palette?.showPopover();
+      function filter() {
+        const query = search.value.trim().toLowerCase();
+        matches = options.filter(item => {
+          const text = [item.textContent, item.dataset.target].join(' ').toLowerCase();
+          item.hidden = !text.includes(query);
+          return !item.hidden;
+        });
+        for (const group of palette!.querySelectorAll<HTMLElement>('[role="group"]')) {
+          group.hidden = !group.querySelector('[role="option"]:not([hidden])');
+        }
+        empty.hidden = matches.length > 0;
+        highlight(matches.includes(selected) ? selected : matches[0]);
       }
-    });
 
-    palette?.addEventListener('toggle', () => {
-      const open = palette.matches(':popover-open');
-      opener?.setAttribute('aria-expanded', String(open));
-      if (open && search instanceof HTMLInputElement) {
-        search.focus();
-        setPaletteSelection(selectedIndex);
+      function select(option: HTMLButtonElement) {
+        selected = option;
+        for (const card of document.querySelectorAll('[data-command-card]')) {
+          card.setAttribute('aria-pressed', String(card.getAttribute('data-command') === option.id));
+        }
+        document.querySelector('[data-detail-title]')!.textContent = option.textContent!.trim();
+        document.querySelector('[data-detail-target]')!.textContent = option.dataset.target!;
+        document.querySelector('[data-detail-impact]')!.textContent = option.dataset.impact!;
+        const status = document.querySelector<HTMLElement>('[data-detail-status]')!;
+        status.textContent = option.dataset.status!;
+        status.dataset.tone = option.dataset.tone;
+        if (palette!.matches(':popover-open')) palette!.hidePopover();
       }
-    });
 
-    search?.addEventListener('keydown', (event) => {
-      if (!(event instanceof KeyboardEvent)) return;
+      const listeners = new AbortController();
+      document.addEventListener('astro:before-swap', () => listeners.abort(), { once: true });
+      document.addEventListener('keydown', event => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          palette.showPopover();
+        }
+      }, { signal: listeners.signal });
 
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        setPaletteSelection(selectedIndex + 1);
-      } else if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        setPaletteSelection(selectedIndex - 1);
-      } else if (event.key === 'Enter') {
-        event.preventDefault();
-        updateSelection(selectedCommand, true);
-      } else if (event.key === 'Escape') {
-        palette?.hidePopover();
+      palette.addEventListener('beforetoggle', event => {
+        if (event.newState === 'open') {
+          search.value = '';
+          filter();
+        }
+      });
+      palette.addEventListener('toggle', () => {
+        const open = palette.matches(':popover-open');
+        document.querySelector('[data-command-trigger]')?.setAttribute('aria-expanded', String(open));
+        if (open) search.focus();
+      });
+      search.oninput = filter;
+      search.onkeydown = event => {
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          if (active) select(active);
+        } else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && matches.length) {
+          event.preventDefault();
+          const step = event.key === 'ArrowDown' ? 1 : -1;
+          const index = active ? matches.indexOf(active) : 0;
+          const next = matches[(index + step + matches.length) % matches.length];
+          highlight(next);
+          next.scrollIntoView({ block: 'nearest' });
+        }
+      };
+      for (const option of options) {
+        option.onpointerenter = () => highlight(option);
+        option.onclick = () => select(option);
       }
-    });
+      for (const card of document.querySelectorAll<HTMLElement>('[data-command-card]')) {
+        const option = options.find(item => item.id === card.dataset.command);
+        if (option) card.onclick = () => select(option);
+      }
+      for (const button of document.querySelectorAll<HTMLElement>('[data-run-selected]')) {
+        button.onclick = () => {
+          const label = selected.textContent!.trim();
+          for (const chip of Array.from(recent.children)) {
+            if (chip.textContent === label) chip.remove();
+          }
+          const chip = document.createElement('span');
+          chip.className = 'pl-c-chip';
+          chip.textContent = label;
+          recent.prepend(chip);
+          while (recent.children.length > 4) recent.lastElementChild?.remove();
+          toast.querySelector('[data-toast-body]')!.textContent = label + ' · Sample data only';
+          toast.inert = false;
+          toast.setAttribute('data-visible', '');
+        };
+      }
+      toast.querySelector<HTMLButtonElement>('[data-toast-dismiss]')!.onclick = () => {
+        toast.removeAttribute('data-visible');
+        toast.inert = true;
+      };
 
-    items().forEach((item, index) => {
-      item.addEventListener('pointerenter', () => setPaletteSelection(index));
-      item.addEventListener('click', () => {
-        updateSelection(item.getAttribute('data-command') ?? selectedCommand, true);
+      document.querySelector('[data-toggle="sidebar"]')?.addEventListener('click', () => {
+        const sidebar = document.querySelector('.command-sidebar');
+        const nav = sidebar?.querySelector('.pl-c-nav');
+        const collapsed = sidebar?.getAttribute('data-sidebar') === 'collapsed';
+        sidebar?.setAttribute('data-sidebar', collapsed ? 'expanded' : 'collapsed');
+        if (collapsed) {
+          nav?.removeAttribute('data-variant');
+        } else {
+          nav?.setAttribute('data-variant', 'icons');
+        }
       });
     });
-
-    document.querySelectorAll('[data-command-card]').forEach((card) => {
-      card.addEventListener('click', () => {
-        updateSelection(card.getAttribute('data-command') ?? selectedCommand);
-      });
-    });
-
-    document.querySelectorAll('[data-run-selected]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const command = commandData.get(selectedCommand);
-        if (!command) return;
-        showToast('Command run', command.feedback, command.tone);
-        setText('[data-feedback]', `Ran: ${command.feedback}`);
-      });
-    });
-
-    document.querySelector('[data-toggle="sidebar"]')?.addEventListener('click', () => {
-      const sidebar = document.querySelector('.command-sidebar');
-      const nav = sidebar?.querySelector('.pl-c-nav');
-      const collapsed = sidebar?.getAttribute('data-sidebar') === 'collapsed';
-      sidebar?.setAttribute('data-sidebar', collapsed ? 'expanded' : 'collapsed');
-      if (collapsed) {
-        nav?.removeAttribute('data-variant');
-      } else {
-        nav?.setAttribute('data-variant', 'icons');
-      }
-    });
-
-    document.querySelector('[data-toast-dismiss]')?.addEventListener('click', () => {
-      document.querySelector('[data-toast]')?.removeAttribute('data-visible');
-    });
-
-    requestAnimationFrame(() => palette?.showPopover());
   </script>
 </BaseLayout>
 
 <style>
+  #workspace-command [hidden] { display: none; }
   .command-shell {
     --pl-app-sidebar-size: 15rem;
   }
@@ -598,7 +516,7 @@ const groupedCommands = commands.reduce(
   }
 
   .command-sidebar {
-    padding: var(--pl-space-3);
+    padding-block: var(--pl-space-3);
     border-inline-end: 1px solid var(--pl-color-border);
     background: var(--pl-color-surface);
   }

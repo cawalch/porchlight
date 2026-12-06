@@ -6,7 +6,7 @@
  * default to framework semantic tokens, so an app can theme one button or all
  * of them without leaving the component.
  *
- * Variants: [data-variant="primary" | "secondary" | "ghost"] (default = none,
+ * Variants: [data-variant="primary" | "secondary" | "danger" | "ghost"] (default = none,
  * white surface with border). States: hover, active, aria-pressed, disabled / aria-disabled,
  * focus-visible (inherited outline from base, never removed). Density comes
  * for free from --pl-control-* (set [data-pl-density] on an ancestor).
@@ -63,6 +63,12 @@
       --pl-c-button-fg: var(--pl-color-accent-text);
       --pl-c-button-border: var(--pl-color-accent);
       --pl-c-button-highlight: oklch(100% 0 0deg / 14%);
+    }
+
+    :scope[data-variant="danger"] {
+      --pl-c-button-bg: var(--pl-color-danger-bg);
+      --pl-c-button-fg: var(--pl-color-danger-text);
+      --pl-c-button-border: var(--pl-color-danger-border);
     }
 
     /* Secondary  -  a raised surface (surface-2) with a border. */

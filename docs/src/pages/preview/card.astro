@@ -13,11 +13,7 @@ const accounts = [
 <BaseLayout title="Card · Porchlight">
   <h1>Card</h1>
   <p>
-    A raised surface grouping related content: the workhorse of SaaS
-    dashboards. Header + body (+ optional footer) slots. The header adapts to
-    the card's OWN width via a container query: it stacks vertically when the
-    card is narrow, even on a wide screen (resize the demo panels). Elevation
-    comes from a soft shadow, not a heavy bg shift.
+    Resize a panel to see the header stack when the card gets narrow.
   </p>
 
   <h2>Standard card</h2>
@@ -49,7 +45,7 @@ const accounts = [
   </div>
 
   <h2>App surface</h2>
-  <p>Use <code>data-surface="app"</code> when cards live in dense desktop app shells and need a tighter, more operational corner radius.</p>
+  <p>Use <code>data-surface="app"</code> for smaller gaps and padding.</p>
   <div class="pl-l-grid" style="--pl-l-grid-min: 16rem;">
     {accounts.map(([name, plan, mrr, status]) => (
       <section class="pl-c-card" data-surface="app">
@@ -65,7 +61,7 @@ const accounts = [
   </div>
 
   <h2>Interactive (clickable) cards</h2>
-  <p>Add <code>data-interactive</code> (or use an <code>&lt;a class="pl-c-card"&gt;</code>) for a hover lift + focus ring. Use these for navigation tiles and selectable list items.</p>
+  <p>Add <code>data-interactive</code> (or use an <code>&lt;a class="pl-c-card"&gt;</code>) for a hover border and focus ring. Use these for navigation tiles and selectable list items.</p>
   <div class="pl-l-grid" style="--pl-l-grid-min: 16rem;">
     {accounts.map(([name, plan, mrr, status]) => (
       <a class="pl-c-card" href="#">
@@ -133,6 +129,21 @@ const accounts = [
       </footer>
     </section>
   </div>
+  <h2>Inset content</h2>
+  <section class="pl-c-card" data-variant="inset" data-surface="app">
+    <header class="pl-c-card__header">
+      <h3 class="pl-c-card__title">Recent accounts</h3>
+      <span class="pl-u-muted-sm">Monthly billing</span>
+    </header>
+    <dl class="pl-c-card__body pl-l-stack">
+      {accounts.map(([name, plan, amount]) => (
+        <div class="pl-l-cluster">
+          <dt>{name} <span class="pl-u-muted-sm">{plan}</span></dt>
+          <dd class="pl-u-tabular-nums" style="margin-inline-start: auto;">{amount}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 </BaseLayout>
 
 <style>

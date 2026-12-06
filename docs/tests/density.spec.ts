@@ -91,6 +91,9 @@ async function reach(page: Page, preview: PreviewPage) {
       }),
     ).toBeVisible();
   }
+  if (preview.root === "#workspace-command") {
+    await page.keyboard.press("Control+k");
+  }
   await expect(page.locator(preview.root).first()).toBeVisible();
 }
 

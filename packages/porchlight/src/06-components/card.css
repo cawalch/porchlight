@@ -1,19 +1,17 @@
 /*
  * Porchlight  -  card component
  * ===========================================================================
- * A raised surface grouping related content  -  the workhorse of SaaS dashboards
+ * A bordered surface grouping related content  -  the workhorse of SaaS dashboards
  * (KPI tiles, list items, settings sections, detail panels). Header + body
  * slots; the header adapts to the card's OWN width via a container query (not
  * the viewport), so a card in a narrow split pane stacks its header even on a
  * wide screen.
  *
- * Elevation comes from shadow, not bg contrast  -  surface is intentionally close
- * to bg (a ~2% step); the border + a soft shadow define the card. This is the
- * modern approach (subtle depth over heavy fill differences).
+ * Use data-elevated for floating surfaces.
  *
  * Interactive variant: add [data-interactive] (or use
- * <a class="pl-c-card">) to get a hover lift + focus ring - for clickable
- * cards (recent items, navigation tiles). Motion respects --pl-motion-scale.
+ * <a class="pl-c-card">) to get a hover border and focus ring - for clickable
+ * cards (recent items, navigation tiles).
  *
  * Token-driven via --pl-c-card-* aliases. Density comes from --pl-space-*.
  */
@@ -23,8 +21,8 @@
       --pl-c-card-padding: var(--pl-space-5);
       --pl-c-card-bg: var(--pl-color-surface);
       --pl-c-card-border: var(--pl-color-border);
-      --pl-c-card-shadow: var(--pl-shadow-1);
-      --pl-c-card-radius: var(--pl-radius-2xl);
+      --pl-c-card-shadow: none;
+      --pl-c-card-radius: var(--pl-radius-lg);
 
       container: pl-c-card / inline-size;
       display: grid;
@@ -49,13 +47,31 @@
       --pl-c-card-shadow: var(--pl-shadow-2);
     }
 
-    /* App surface  -  tighter corners and disciplined padding for dense desktop products
-       where a 24px radius and 32px padding read too soft and bloated. */
+    /* Compact application spacing. */
     :scope[data-surface="app"] {
-      --pl-c-card-radius: var(--pl-radius-lg);
       --pl-c-card-padding: var(--pl-space-4);
 
       gap: var(--pl-space-3);
+    }
+
+    /* One inset content well for a group of related records. */
+    :scope[data-variant="inset"] {
+      gap: 0;
+      padding: var(--pl-space-1);
+      background: color-mix(in oklab, var(--pl-c-card-bg), var(--pl-color-bg));
+    }
+
+    :scope[data-variant="inset"] > :is(.pl-c-card__header, .pl-c-card__footer) {
+      padding: var(--pl-space-2) var(--pl-space-3);
+    }
+
+    :scope[data-variant="inset"] > .pl-c-card__body {
+      min-inline-size: 0;
+      padding: var(--pl-space-3);
+      border: 1px solid var(--pl-c-card-border);
+      border-radius: max(0px, calc(var(--pl-c-card-radius) - var(--pl-space-1)));
+      background: var(--pl-c-card-bg);
+      color: var(--pl-color-text);
     }
 
     /* Flush variant  -  edge-to-edge content container (data tables, toolbars,
@@ -302,33 +318,17 @@
       }
     }
 
-    /* Interactive cards  -  asymmetric hover: the default (resting/exit) state
-       uses the fast accelerate curve so moving away feels snappy; the :hover
-       state overrides the transition with the slower decelerate curve so
-       entering feels deliberate. This is the correct split-transition trick
-       for asymmetric CSS hover without JS. */
     :scope[data-interactive],
     :scope[href] {
       cursor: pointer;
       text-decoration: none;
       color: inherit;
-
-      /* Exit transition: fast and clean. */
-      transition:
-        transform var(--pl-duration-exit) var(--pl-ease-accelerate),
-        box-shadow var(--pl-duration-exit) var(--pl-ease-accelerate);
     }
 
     :scope[data-interactive]:is(:hover, [data-hover]),
     :scope[href]:is(:hover, [data-hover]) {
-      /* Enter transition: overrides the exit on hover. */
-      transition:
-        transform var(--pl-duration-enter) var(--pl-ease-decelerate),
-        box-shadow var(--pl-duration-enter) var(--pl-ease-decelerate);
-      transform: translateY(-3px);
-      box-shadow:
-        var(--pl-shadow-2),
-        0 0 0 1px color-mix(in oklab, var(--pl-color-accent), transparent 88%);
+      outline: 1px solid var(--pl-color-accent);
+      outline-offset: -1px;
     }
 
     :scope[data-interactive]:focus-visible,

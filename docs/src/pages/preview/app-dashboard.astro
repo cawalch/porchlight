@@ -1,13 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewToolbar from '../../components/PreviewToolbar.astro';
-
-const stats = [
-  { label: 'Monthly revenue', value: '$48,200', unit: '/mo', direction: 'up', trend: '12.4%', spark: 'M0 32 L10 28 L20 30 L30 22 L40 24 L50 14 L60 10 L70 4' },
-  { label: 'Active accounts', value: '247', unit: '', direction: 'up', trend: '8 new', spark: 'M0 28 L10 26 L20 24 L30 20 L40 18 L50 14 L60 12 L70 6' },
-  { label: 'Churn rate', value: '2.1', unit: '%', direction: 'down', trend: '-0.4%', spark: 'M0 8 L10 12 L20 10 L30 18 L40 16 L50 22 L60 28 L70 32' },
-  { label: 'Response time', value: '142', unit: 'ms', direction: 'flat', trend: 'stable', spark: 'M0 18 L10 16 L20 20 L30 18 L40 16 L50 18 L60 20 L70 18' },
-];
+import DashboardMetrics from '../../components/DashboardMetrics.astro';
 
 const accounts = [
   { name: 'Acme Ops', plan: 'Enterprise', status: 'Active', mrr: '$2,400', seats: 48 },
@@ -104,44 +98,10 @@ const toneFor = (status: string) =>
         <div class="pl-c-page-header">
           <div class="pl-c-page-header__heading">
             <h1 class="pl-c-page-header__title">Dashboard</h1>
-            <span class="pl-c-page-header__subtitle">Overview of your workspace activity</span>
-          </div>
-          <div class="pl-c-page-header__actions">
-            <div class="pl-c-segmented" role="radiogroup" aria-label="Time range">
-              <label class="pl-c-segmented__item"><input type="radio" name="range" /><span>Day</span></label>
-              <label class="pl-c-segmented__item"><input type="radio" name="range" checked /><span>Week</span></label>
-              <label class="pl-c-segmented__item"><input type="radio" name="range" /><span>Month</span></label>
-            </div>
           </div>
         </div>
 
-        <div class="pl-l-grid" style="--pl-l-grid-min: 14rem; --pl-l-grid-gap: var(--pl-space-3);">
-          {stats.map((s) => (
-            <article class="pl-c-kpi-card" data-tone={s.direction === 'up' ? 'success' : s.direction === 'down' ? 'danger' : 'accent'}>
-              <header class="pl-c-kpi-card__header">
-                <span class="pl-c-kpi-card__label">{s.label}</span>
-                <span class="pl-c-badge" data-tone={s.direction === 'up' ? 'success' : s.direction === 'down' ? 'danger' : 'accent'}>
-                  {s.direction === 'up' ? 'Growth' : s.direction === 'down' ? 'Dip' : 'Stable'}
-                </span>
-              </header>
-              <div class="pl-c-kpi-card__metric">
-                <span class="pl-c-kpi-card__value pl-u-tabular-nums">{s.value}</span>
-                {s.unit && <span class="pl-c-kpi-card__suffix">{s.unit}</span>}
-              </div>
-              <footer class="pl-c-kpi-card__footer">
-                <span class="pl-c-kpi-card__delta" data-tone={s.direction === 'up' ? 'success' : s.direction === 'down' ? 'danger' : 'accent'} data-direction={s.direction}>
-                  {s.trend}
-                </span>
-                <span class="pl-c-kpi-card__comparison">vs prev 7d</span>
-              </footer>
-              <div class="pl-c-kpi-card__sparkline" aria-hidden="true">
-                <svg viewBox="0 0 70 36" preserveAspectRatio="none" width="100%" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d={s.spark} stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </div>
-            </article>
-          ))}
-        </div>
+        <DashboardMetrics />
 
         <div class="pl-c-card" data-surface="app" data-variant="flush">
           <div class="pl-c-toolbar">
