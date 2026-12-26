@@ -266,8 +266,12 @@ for (const [preview, name, width, dir] of [
           ? -node.scrollWidth
           : node.scrollWidth;
     });
-    await expect.poll(offset).toBeCloseTo(range, 0);
+    // The two integer widths can round independently of the scroll offset.
+    await expect
+      .poll(async () => Math.abs(range - (await offset())))
+      .toBeLessThanOrEqual(1);
     await expect.poll(mask).not.toBe(middle);
+    expect(await mask()).toContain("linear-gradient");
     expect(await mask()).not.toBe(start);
     await page.emulateMedia({ forcedColors: "active" });
     await expect(wrap).toHaveCSS("mask-image", "none");
