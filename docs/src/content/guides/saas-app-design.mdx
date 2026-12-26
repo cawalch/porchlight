@@ -6,7 +6,7 @@ order: 1.7
 
 ## Design for the decision
 
-In the [security console](/porchlight/preview/app-siem/), an analyst scans
+In the <a href={import.meta.env.BASE_URL + "preview/app-siem/"}>security console</a>, an analyst scans
 severity, identifies the affected system, then checks who needs to act.
 Use that sequence to decide which values deserve emphasis.
 
@@ -48,6 +48,8 @@ When choosing components for a screen, follow this decision matrix:
 ## Responsive search and multi-filter toolbar pattern
 
 Group search and filters together. Let view controls and actions wrap as a unit, then show active filters below.
+The app handles menu keyboard navigation and keeps checked options, chips,
+and result counts in sync. Show a shortcut only when the app handles it.
 
 ```html
 <div class="pl-c-card" data-surface="app" style="overflow: visible;">
@@ -57,7 +59,7 @@ Group search and filters together. Let view controls and actions wrap as a unit,
     <div class="pl-c-toolbar__group">
       <!-- Search Input with Keyboard Shortcut -->
       <div class="pl-c-field pl-c-field--search">
-        <span class="pl-u-sr-only">Search tickets</span>
+        <label class="pl-u-sr-only" for="ticket-search">Search tickets</label>
         <div class="pl-c-input-group pl-c-input-group--search">
           <span class="pl-c-input-group__addon" aria-hidden="true">
             <svg
@@ -73,9 +75,10 @@ Group search and filters together. Let view controls and actions wrap as a unit,
             </svg>
           </span>
           <input
+            id="ticket-search"
             type="search"
             class="pl-c-field__control"
-            placeholder="Search tickets, IDs, or syntax (is:open)..."
+            placeholder="Search tickets or IDs"
           />
           <span class="pl-c-input-group__addon">
             <kbd class="pl-c-kbd">⌘K</kbd>
@@ -103,7 +106,13 @@ Group search and filters together. Let view controls and actions wrap as a unit,
             <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
-        <div popover class="pl-c-dropdown__menu" id="demo-status-menu">
+        <div
+          popover
+          class="pl-c-dropdown__menu"
+          id="demo-status-menu"
+          role="menu"
+          aria-label="Status"
+        >
           <button
             class="pl-c-dropdown__option"
             role="menuitemradio"
@@ -135,7 +144,7 @@ Group search and filters together. Let view controls and actions wrap as a unit,
           class="pl-c-dropdown__trigger"
           popovertarget="demo-priority-menu"
         >
-          <span>Priority</span>
+          <span>Priority: <strong>Urgent</strong></span>
           <svg
             class="pl-c-dropdown__chevron"
             viewBox="0 0 24 24"
@@ -148,14 +157,32 @@ Group search and filters together. Let view controls and actions wrap as a unit,
             <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
-        <div popover class="pl-c-dropdown__menu" id="demo-priority-menu">
-          <button class="pl-c-dropdown__option" role="menuitemcheckbox">
+        <div
+          popover
+          class="pl-c-dropdown__menu"
+          id="demo-priority-menu"
+          role="menu"
+          aria-label="Priority"
+        >
+          <button
+            class="pl-c-dropdown__option"
+            role="menuitemcheckbox"
+            aria-checked="true"
+          >
             <span class="pl-c-badge" data-tone="danger">Urgent (P0)</span>
           </button>
-          <button class="pl-c-dropdown__option" role="menuitemcheckbox">
+          <button
+            class="pl-c-dropdown__option"
+            role="menuitemcheckbox"
+            aria-checked="false"
+          >
             <span class="pl-c-badge" data-tone="warning">High (P1)</span>
           </button>
-          <button class="pl-c-dropdown__option" role="menuitemcheckbox">
+          <button
+            class="pl-c-dropdown__option"
+            role="menuitemcheckbox"
+            aria-checked="false"
+          >
             <span class="pl-c-badge" data-tone="accent">Medium (P2)</span>
           </button>
         </div>
@@ -229,70 +256,48 @@ Group search and filters together. Let view controls and actions wrap as a unit,
 
 ---
 
-## 2026 GitHub pull request readiness pattern
+## Show what blocks a merge
 
-In 2026, GitHub re-engineered the pull request interface to combat alert fatigue and speed up review velocity. Rather than hiding merge readiness at the bottom of long comment streams, modern applications display a **distilled readiness summary** immediately below the header:
+Put the decision beside the action. When a check fails, name the failing
+check and link to its log. When everything passes, a single sentence covers
+the routine details.
 
 ```html
-<section
-  class="pl-c-card"
-  data-surface="app"
-  style="border-inline-start: 4px solid var(--pl-color-success);"
->
-  <div
-    class="pl-c-card__body pl-l-cluster"
-    style="--pl-l-cluster-justify: space-between;"
-  >
-    <div class="pl-l-cluster" style="--pl-l-cluster-gap: var(--pl-space-4);">
-      <!-- Checks Passed -->
-      <div class="pl-l-cluster" style="--pl-l-cluster-gap: var(--pl-space-2);">
-        <span class="pl-c-badge" data-tone="success">✓ 12/12</span>
-        <span
-          style="font-weight: var(--pl-font-weight-medium); font-size: var(--pl-text-sm);"
-          >Checks passing</span
-        >
-      </div>
-
-      <!-- Approvals -->
-      <div class="pl-l-cluster" style="--pl-l-cluster-gap: var(--pl-space-2);">
-        <span class="pl-c-badge" data-tone="success">2 Approvals</span>
-        <span class="pl-u-muted-sm">@sarah, @alex</span>
-      </div>
-
-      <!-- Conversations -->
-      <div class="pl-l-cluster" style="--pl-l-cluster-gap: var(--pl-space-2);">
-        <span class="pl-c-badge" data-tone="accent">0 Unresolved</span>
-        <span class="pl-u-muted-sm">All threads closed</span>
-      </div>
-    </div>
-
-    <!-- Immediate Action -->
-    <button class="pl-c-button" data-variant="primary" data-size="sm">
+<section class="pl-c-card" data-surface="app" aria-label="Merge review">
+  <div class="pl-c-card__body pl-l-cluster">
+    <p>All 12 checks passed. Two reviewers approved. No open threads.</p>
+    <button class="pl-c-button" type="button" data-variant="primary">
       Squash and merge
     </button>
   </div>
 </section>
 ```
 
----
+## Implementation checklist
 
-## Anti-hallucination guardrails & token rules
-
-When generating or editing markup with Porchlight:
-
-1. **Never inject Tailwind utility classes**: Do not output `flex`, `items-center`, `justify-between`, `p-4`, `bg-gray-100`, `text-sm`, or `rounded-md`. Porchlight uses semantic component classes (`.pl-c-*`), layout primitives (`.pl-l-*`), and utilities (`.pl-u-*`).
-2. **Never write raw CSS colors or spacing in `style=""`**: Do not write `style="padding: 12px; background: #fff;"`. If inline tuning is needed, consume tokens: `style="padding: var(--pl-space-3); background: var(--pl-color-surface);"`.
-3. **Always use real table semantics**: Tables must be `<table>` wrapped inside `<div class="pl-c-table-wrap">`. Do not construct div-based tables.
-4. **Use density modes for power-user screens**: On triage views, logs, or multi-column data grids, add `data-pl-density="dense"` to the container.
-
----
+- Use the layout, component and utility classes in the component reference.
+- Set spacing and colors with Porchlight tokens so theme changes carry through.
+- Wrap a native table in `.pl-c-table-wrap` to keep column headers associated with their cells.
+- Try `data-pl-density="dense"` on long queues. Check that controls remain easy to target on touch screens.
 
 ## Useful references
 
-- [Composition recipes](/guides/composition-recipes)
-- [Layout primitives](/guides/layout)
-- [Toolbar component](/components/toolbar)
-- [Data table component](/components/data-table)
-- [Filter builder component](/components/filter-builder)
-- [Case review preview](/preview/app-cases)
-- [Security SIEM preview](/preview/app-siem)
+- <a href={import.meta.env.BASE_URL + "guides/composition-recipes"}>
+    Composition recipes
+  </a>
+- <a href={import.meta.env.BASE_URL + "guides/layout"}>Layout primitives</a>
+- <a href={import.meta.env.BASE_URL + "components/toolbar"}>
+    Toolbar component
+  </a>
+- <a href={import.meta.env.BASE_URL + "components/data-table"}>
+    Data table component
+  </a>
+- <a href={import.meta.env.BASE_URL + "components/filter-builder"}>
+    Filter builder component
+  </a>
+- <a href={import.meta.env.BASE_URL + "preview/app-cases"}>
+    Case review preview
+  </a>
+- <a href={import.meta.env.BASE_URL + "preview/app-siem"}>
+    Security SIEM preview
+  </a>
