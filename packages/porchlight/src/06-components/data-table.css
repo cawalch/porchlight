@@ -1,13 +1,13 @@
 /*
  * Porchlight  -  data table component
  * ===========================================================================
- * An enterprise data table: sticky headers, horizontal scroll with a stable
- * scrollbar gutter, container-query padding, hover/selection affordances,
+ * An enterprise data table: sticky headers, horizontal scroll with edge
+ * fades, container-query padding, hover/selection affordances,
  * sortable columns, row selection (checkbox column), expandable detail rows,
  * sticky first column, and density modes.
  *
  * Structure: .pl-c-table-wrap (the scroll container + query container) wraps a
- * native <table class="pl-c-table">. The wrap handles overflow + the gutter; the
+ * native <table class="pl-c-table">. The wrap handles overflow; the
  * table sets column min-widths and cell geometry. Sticky headers stay pinned
  * while the body scrolls.
  *
@@ -20,6 +20,61 @@
  *   comfortable (default): standard spacing
  */
 @layer porchlight.components {
+  /* A fitting table has no active inline timeline, so it gets no mask.
+     Keep the scrollport geometry intact, including sticky cells and captions.
+     Explicit scroll regions supply their own indicators in experimental.css. */
+  @media screen and (forced-colors: none) {
+    @supports (animation-timeline: scroll(self inline)) and
+      (mask-image: linear-gradient(black, transparent)) {
+      .pl-c-table-wrap:not(.pl-c-scroll-region) {
+        --pl-c-table-edge: color-mix(in srgb, black 25%, transparent);
+
+        animation-name: pl-c-table-edges;
+        animation-duration: auto;
+        animation-timeline: scroll(self inline);
+        animation-fill-mode: both;
+
+        &:dir(rtl) {
+          animation-direction: reverse;
+        }
+
+        /* Keep the keyboard ring inside the mask bounds. */
+        &:focus-visible {
+          outline-offset: calc(-1 * var(--pl-space-1));
+        }
+      }
+    }
+  }
+
+  @keyframes pl-c-table-edges {
+    0% {
+      mask-image: linear-gradient(
+        to left,
+        var(--pl-c-table-edge),
+        black var(--pl-space-4)
+      );
+    }
+
+    1%,
+    99% {
+      mask-image: linear-gradient(
+        to right,
+        var(--pl-c-table-edge),
+        black var(--pl-space-4),
+        black calc(100% - var(--pl-space-4)),
+        var(--pl-c-table-edge)
+      );
+    }
+
+    100% {
+      mask-image: linear-gradient(
+        to right,
+        var(--pl-c-table-edge),
+        black var(--pl-space-4)
+      );
+    }
+  }
+
   @scope (.pl-c-table-wrap, .pl-c-chart__table) {
     :scope {
       --pl-c-table-cell-pad: var(--pl-space-3) var(--pl-space-4);

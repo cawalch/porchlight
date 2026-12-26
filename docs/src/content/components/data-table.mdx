@@ -6,7 +6,7 @@ since: 0.1.0
 ---
 
 The `.pl-c-table-wrap` + `.pl-c-table` pair is an enterprise data table: sticky
-headers, horizontal scroll with a stable scrollbar gutter, container-query
+headers, horizontal scroll with edge cues, container-query
 padding, sortable columns, row selection, expandable detail rows, sticky
 first column, density modes, and loading states.
 
@@ -15,7 +15,7 @@ first column, density modes, and loading states.
 ### Basic table
 
 ```html
-<div class="pl-c-table-wrap" tabindex="0">
+<div class="pl-c-table-wrap" role="region" aria-label="Accounts" tabindex="0">
   <table class="pl-c-table">
     <thead>
       <tr>
@@ -36,6 +36,12 @@ first column, density modes, and loading states.
 `tabindex="0"` on the wrap makes the horizontal scroll region keyboard
 operable (WCAG 2.1.1, essential on mobile/tablet widths where the table
 overflows). Omit it only when the table can never overflow horizontally.
+
+Name the region for the records it contains. With the wrapper focused, use
+the arrow keys to reach columns outside the pane. Browsers with inline scroll
+timelines fade the edge where more columns are available. The fade clears at
+the boundary. Forced colors and browsers without scroll timelines retain
+native scrolling. Explicit `.pl-c-scroll-region` wrappers keep their own indicators.
 
 ### Sortable headers
 
