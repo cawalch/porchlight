@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+- Indicate hidden table columns with scroll-driven edge fades, including in right-to-left layouts. Keep native scrolling in forced colors.
+- Tighten toolbar groups inside narrow panes. Clarify alert severity and sort order in the security console.
+
 ## [0.21.1] - 2026-12-06
 
 ### Fixed

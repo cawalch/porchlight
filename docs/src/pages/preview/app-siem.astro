@@ -179,10 +179,10 @@ const eventFeed = [
               <!-- Filter toolbar -->
               <div class="pl-c-toolbar siem-filter-toolbar">
                 <div class="pl-c-toolbar__group">
-                  <span class="pl-c-chip" data-tone="danger">{severityCount('critical')} critical</span>
-                  <span class="pl-c-chip" data-tone="warning">{severityCount('high')} high</span>
-                  <span class="pl-c-chip" data-tone="accent">{severityCount('medium')} medium</span>
-                  <span class="pl-c-chip">{severityCount('low')} low</span>
+                  <span class="pl-c-badge" data-tone="danger">{severityCount('critical')} critical</span>
+                  <span class="pl-c-badge" data-tone="warning">{severityCount('high')} high</span>
+                  <span class="pl-u-muted-sm">{severityCount('medium')} medium</span>
+                  <span class="pl-u-muted-sm">{severityCount('low')} low</span>
                 </div>
                 <div class="pl-c-toolbar__group">
                   <div class="pl-c-field siem-filter-field">
@@ -196,18 +196,18 @@ const eventFeed = [
               </div>
 
               <!-- Data table -->
-              <div class="pl-c-table-wrap siem-alert-table" tabindex="0">
+              <div class="pl-c-table-wrap siem-alert-table" role="region" aria-label="Alert queue" tabindex="0">
                 <table class="pl-c-table">
                   <thead>
                     <tr>
                       <th class="pl-c-table__check"><input type="checkbox" aria-label="Select all"/></th>
-                      <th class="pl-c-table__sticky-col" data-sort="asc">ID <span class="pl-c-table__sort-icon"></span></th>
+                      <th class="pl-c-table__sticky-col" data-sort="desc" aria-sort="descending">ID <span class="pl-c-table__sort-icon"></span></th>
                       <th>Severity</th>
-                      <th data-sort>Rule <span class="pl-c-table__sort-icon"></span></th>
+                      <th>Rule</th>
                       <th>Source IP</th>
                       <th>Destination</th>
                       <th>Status</th>
-                      <th data-align="end" data-sort>Time <span class="pl-c-table__sort-icon"></span></th>
+                      <th data-align="end">Time</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -222,12 +222,9 @@ const eventFeed = [
                         <td><code class="siem-code">{a.sourceIp}</code></td>
                         <td><span class="siem-destination">{a.dest}</span></td>
                         <td>
-                          {a.status === 'Open' && <span class="pl-c-badge" data-tone="danger">{a.status}</span>}
-                          {a.status === 'Investigating' && <span class="pl-c-badge" data-tone="warning">{a.status}</span>}
-                          {a.status === 'Contained' && <span class="pl-c-badge" data-tone="accent">{a.status}</span>}
-                          {a.status === 'Resolved' && <span class="pl-c-badge" data-tone="success">{a.status}</span>}
+                          {a.status}
                         </td>
-                        <td data-align="end"><span class="pl-u-muted siem-time">{a.time}</span></td>
+                        <td data-align="end"><span class="pl-u-muted pl-u-tabular-nums siem-time">{a.time}</span></td>
                       </tr>
                     ))}
                   </tbody>
@@ -275,7 +272,6 @@ const eventFeed = [
                       <div class="pl-c-audit-stream__body">
                         <div class="pl-c-audit-stream__header">
                           <span class="pl-c-audit-stream__actor" style="font-size: var(--pl-text-xs);">{e.title}</span>
-                          <span class="pl-c-badge" data-tone={e.tone} data-size="sm">{e.tone.toUpperCase()}</span>
                           <time class="pl-c-audit-stream__time pl-u-tabular-nums">{e.time}</time>
                         </div>
                         <div class="pl-c-audit-stream__target">

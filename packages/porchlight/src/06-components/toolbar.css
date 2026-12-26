@@ -69,7 +69,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: var(--pl-space-2);
-      min-inline-size: var(--pl-c-toolbar-min);
+      min-inline-size: min(100%, var(--pl-c-toolbar-min));
 
       /* The first group can grow to push the trailing group to the right. */
       flex: 1 1 auto;
@@ -104,11 +104,10 @@
       font-size: var(--pl-text-xs);
     }
 
-    /* Tighten padding when the toolbar is narrow (container query). */
+    /* A toolbar can query its own width for descendants only. */
     @container pl-c-toolbar (inline-size < 36rem) {
-      :scope {
-        --pl-c-toolbar-pad: var(--pl-space-2);
-        --pl-c-toolbar-gap: var(--pl-space-2);
+      .pl-c-toolbar__group {
+        gap: var(--pl-space-1);
       }
     }
   }

@@ -225,3 +225,80 @@ test("narrow inbox keeps dates visible and wraps long identifiers", async ({
     await wrap.evaluate((el) => el.scrollWidth - el.clientWidth),
   ).toBeLessThanOrEqual(1);
 });
+
+for (const [preview, name, width, dir] of [
+  ["app-siem", "Alert queue", 1440, "ltr"],
+  ["app-dense", "Orders", 390, "rtl"],
+] as const) {
+  test(`${preview} indicates only the edges with hidden columns`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`./preview/${preview}`);
+    const wrap = page.getByRole("region", { name, exact: true });
+    await wrap.evaluate((node, direction) => {
+      node.setAttribute("dir", direction);
+    }, dir);
+    const mask = () =>
+      wrap.evaluate((node) => getComputedStyle(node).maskImage);
+    const offset = () => wrap.evaluate((node) => Math.abs(node.scrollLeft));
+    const range = await wrap.evaluate(
+      (node) => node.scrollWidth - node.clientWidth,
+    );
+    expect(range).toBeGreaterThan(10);
+    await expect.poll(mask).toContain("linear-gradient");
+    const start = await mask();
+    await wrap.focus();
+    await page.keyboard.press(dir === "ltr" ? "ArrowRight" : "ArrowLeft");
+    await expect.poll(offset).toBeGreaterThan(0);
+    await wrap.evaluate((node) => {
+      node.scrollLeft =
+        (node.scrollWidth - node.clientWidth) *
+        (node.getAttribute("dir") === "rtl" ? -0.5 : 0.5);
+    });
+    await expect.poll(mask).not.toBe(start);
+    const middle = await mask();
+    expect(middle).toContain("linear-gradient");
+    await wrap.evaluate((node) => {
+      node.scrollLeft =
+        node.getAttribute("dir") === "rtl"
+          ? -node.scrollWidth
+          : node.scrollWidth;
+    });
+    await expect.poll(offset).toBeCloseTo(range, 0);
+    await expect.poll(mask).not.toBe(middle);
+    expect(await mask()).not.toBe(start);
+    await page.emulateMedia({ forcedColors: "active" });
+    await expect(wrap).toHaveCSS("mask-image", "none");
+  });
+}
+
+test("table edges clear when all columns fit", async ({ page }) => {
+  await page.goto("./preview/data-table");
+  const wrap = page.locator(".pl-c-table-wrap").first();
+  await wrap.evaluate((node) => {
+    node.style.inlineSize = "20rem";
+  });
+  await expect(wrap).toHaveCSS("mask-image", /linear-gradient/);
+  await wrap.evaluate((node) => {
+    node.style.inlineSize = "100rem";
+  });
+  await expect(wrap).toHaveCSS("mask-image", "none");
+});
+
+test("toolbar groups tighten with the pane at a fixed viewport", async ({
+  page,
+}) => {
+  await page.goto("./preview/toolbar");
+  const toolbar = page.locator(".pl-c-toolbar").first();
+  const gapAt = (width: string) =>
+    toolbar.evaluate((node, size) => {
+      node.style.inlineSize = size;
+      return Number.parseFloat(
+        getComputedStyle(node.querySelector(".pl-c-toolbar__group")!).columnGap,
+      );
+    }, width);
+  const wide = await gapAt("48rem");
+  expect(await gapAt("22rem")).toBeLessThan(wide);
+});
