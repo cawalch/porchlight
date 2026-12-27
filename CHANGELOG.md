@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [0.21.2] - 2026-12-26
+
 ### Fixed
 
 - Indicate hidden table columns with scroll-driven edge fades, including in right-to-left layouts. Keep native scrolling in forced colors.
